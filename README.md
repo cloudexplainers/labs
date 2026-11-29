@@ -4,6 +4,8 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Amazon Bedrock vs OpenRouter: Which One Should You Use?](https://youtu.be/C8AM9agQJaw) | [page](https://cloudexplainers.com/amazon-bedrock-vs-openrouter-which-one-should-you-use/) | [bedrock-vs-openrouter](bedrock-vs-openrouter/) |
+| [Golang Channels (chan) in 5 Minutes](https://youtu.be/iisg4M-Evsk) | [page](https://cloudexplainers.com/golang-channels-chan-in-5-minutes/) | [golang-channels](golang-channels/) |
 | [Tailscale: Full Tutorial for Beginners](https://youtu.be/0zmnRT455Xc) | [page](https://cloudexplainers.com/tailscale-full-tutorial-for-beginners/) | [tailscale-tutorial](tailscale-tutorial/) |
 | [How RAG Works](https://youtu.be/Enuw0MGjunE) | [page](https://cloudexplainers.com/how-rag-works/) | [rag-works](rag-works/) |
 | [Every Git Setting to Change on Day One](https://youtu.be/6X7UmIE5aew) | [page](https://cloudexplainers.com/every-git-setting-to-change-on-day-one/) | [git-settings-every](git-settings-every/) |

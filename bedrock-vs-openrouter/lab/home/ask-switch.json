@@ -1,0 +1,8 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "max_tokens": 600,
+  "messages": [
+    {"role": "user",
+     "content": "In two short sentences: why do mechanics use a torque wrench on wheel nuts?"}
+  ]
+}

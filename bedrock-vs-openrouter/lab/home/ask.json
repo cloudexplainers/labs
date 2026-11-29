@@ -1,0 +1,8 @@
+{
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "max_tokens": 400,
+  "messages": [
+    {"role": "user",
+     "content": "In two short sentences: why do mechanics use a torque wrench on wheel nuts?"}
+  ]
+}
