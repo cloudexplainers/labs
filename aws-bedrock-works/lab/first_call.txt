@@ -1,0 +1,4 @@
+2026-11-30 ~13:50 UTC, first Bedrock runtime call ever made from the cloudexplainers account (346882411366), us-east-1,
+aws bedrock-runtime converse --model-id amazon.nova-micro-v1:0 ... :
+An error occurred (AccessDeniedException) when calling the Converse operation: Your account is currently being verified. Verification normally takes less than 2 hours. Until your account is verified, you may not have access to this operation. If you are still receiving this message after more than 2 hours, please let us know by writing to aws-verification@amazon.com. We appreciate your patience.
+The same call worked about 10 minutes later.

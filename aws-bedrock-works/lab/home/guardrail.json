@@ -1,0 +1,12 @@
+{
+  "name": "studio-assistant",
+  "topicPolicyConfig": {"topicsConfig": [{
+    "name": "Refunds", "type": "DENY",
+    "definition": "Requests for refunds, money back or billing disputes."
+  }]},
+  "sensitiveInformationPolicyConfig": {"piiEntitiesConfig": [
+    {"type": "PHONE", "action": "ANONYMIZE"}
+  ]},
+  "blockedInputMessaging": "Ana answers payment questions herself. She'll call you today.",
+  "blockedOutputsMessaging": "Ana will answer this one herself."
+}

@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "AnaBedrockLabOnly",
+    "Effect": "Allow",
+    "Action": [
+      "bedrock:ListFoundationModels", "bedrock:GetFoundationModel", "bedrock:GetInferenceProfile",
+      "bedrock:ListInferenceProfiles", "bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream",
+      "bedrock:CreateGuardrail", "bedrock:GetGuardrail", "bedrock:ApplyGuardrail", "bedrock:TagResource",
+      "pricing:GetProducts"
+    ],
+    "Resource": "*"
+  }]
+}

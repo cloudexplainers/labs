@@ -1,0 +1,5 @@
+[
+  {"role": "user", "content": [{"text": "Hi, I'm Ben, Mia's dad. Mia has piano on Tuesdays at 4."}]},
+  {"role": "assistant", "content": [{"text": "Thanks, Ben! Mia is booked for Tuesdays at 4."}]},
+  {"role": "user", "content": [{"text": "We cancelled on Monday morning for Tuesday. Can Mia make it up?"}]}
+]
