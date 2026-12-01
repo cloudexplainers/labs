@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How LLM Embeddings Work](https://youtu.be/ZZi8g-f1AYA) | [page](https://cloudexplainers.com/how-llm-embeddings-work/) | [llm-embeddings-works](llm-embeddings-works/) |
 | [How to Fix Python CUDA Memory Errors in PyTorch](https://youtu.be/_PCxHBHqqIo) | [page](https://cloudexplainers.com/how-to-fix-python-cuda-memory-errors-in-pytorch/) | [pytorch-cuda-out-of-memory](pytorch-cuda-out-of-memory/) |
 | [Golang Type Assertions in 5 Minutes](https://youtu.be/43lT-4iP4OI) | [page](https://cloudexplainers.com/golang-type-assertions-in-5-minutes/) | [golang-type-assertions](golang-type-assertions/) |
 | [CPU vs GPU for LLM Inference: What Actually Changes](https://youtu.be/rOBzE48z4IY) | [page](https://cloudexplainers.com/cpu-vs-gpu-for-llm-inference-what-actually-changes/) | [cpu-vs-gpu-llm-inference](cpu-vs-gpu-llm-inference/) |
