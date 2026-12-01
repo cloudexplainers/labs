@@ -1,6 +1,6 @@
 # Golang Generics ([T any]) in 5 Minutes
 
-Video: https://youtu.be/EHMz2Jsyc_k  
+Video: https://youtu.be/Y_4X9YMMO9c  
 Written version: https://cloudexplainers.com/golang-generics-t-any-in-5-minutes/
 
 Everything below ran for real in the video. Run it in a throwaway machine or container, never on a computer you care about.
