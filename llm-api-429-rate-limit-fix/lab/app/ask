@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# ./ask: send one request to $API_URL. Prints the status line, and keeps the response's
+# headers in headers.txt and its body in body.json so you can read them.
+curl -s -D headers.txt -o body.json "$API_URL" \
+  -H "Authorization: Bearer $API_KEY" -H "Content-Type: application/json" \
+  -d "{\"model\": \"$MODEL\", \"messages\": [{\"role\": \"user\", \"content\": \"Summarise in five words: I was charged twice for November.\"}]}"
+head -1 headers.txt

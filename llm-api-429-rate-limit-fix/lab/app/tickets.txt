@@ -1,0 +1,12 @@
+My invoice shows the wrong company name.
+I can't reset my password, the email never arrives.
+The export button gives me an empty file.
+Please cancel my subscription at the end of the month.
+The mobile app logs me out every few minutes.
+Can I add a second user to my account?
+I was charged twice for November.
+The dashboard is very slow since yesterday.
+How do I change my billing address?
+My uploaded photo appears sideways.
+I need a copy of last year's receipts.
+The search box finds nothing for my own name.
