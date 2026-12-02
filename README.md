@@ -4,6 +4,8 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How to Fix Certificate Errors: 'Your Connection Is Not Private'](https://youtu.be/dzNFiwPZZAk) | [page](https://cloudexplainers.com/how-to-fix-certificate-errors-your-connection-is-not-private/) | [connection-not-private-fix](connection-not-private-fix/) |
+| [How the Amazon Ergo AI Model Works](https://youtu.be/7QWb2Rwu2Ek) | [page](https://cloudexplainers.com/how-the-amazon-ergo-ai-model-works/) | [amazon-ergo-ai-model](amazon-ergo-ai-model/) |
 | [How to Fix LLM API Rate Limit Errors (429)](https://youtu.be/DAWItgPjWas) | [page](https://cloudexplainers.com/how-to-fix-llm-api-rate-limit-errors-429/) | [llm-api-429-rate-limit-fix](llm-api-429-rate-limit-fix/) |
 | [RAG vs Fine-Tuning: Which One Should You Use?](https://youtu.be/O-Xb0sRSUYg) | [page](https://cloudexplainers.com/rag-vs-fine-tuning-which-one-should-you-use/) | [rag-vs-fine-tuning](rag-vs-fine-tuning/) |
 | [Nginx: Full Tutorial for Beginners](https://youtu.be/_tfjA7sOKKE) | [page](https://cloudexplainers.com/nginx-full-tutorial-for-beginners/) | [nginx-tutorial](nginx-tutorial/) |

@@ -1,0 +1,11 @@
+#!/bin/sh
+# ./chat EFFORT FILE: send the question in FILE to Ergo through Bedrock's OpenAI-style Chat Completions API,
+# with reasoning_effort set to EFFORT. Prints the answer's length in words and the token counts, or the error.
+curl -s https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1/chat/completions \
+  --aws-sigv4 "aws:amz:us-east-1:bedrock" --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+  -H "x-amz-security-token: $AWS_SESSION_TOKEN" -H "content-type: application/json" \
+  -d "$(jq -n --arg e "$1" --rawfile q "$2" \
+        '{model: "global.amazon.ergo-1.0", reasoning_effort: $e, messages: [{role: "user", content: $q}]}')" \
+  | jq -c 'if .error then .error.message else {answer_words: (.choices[0].message.content | split(" ") | length),
+           reasoning_tokens: .usage.completion_tokens_details.reasoning_tokens,
+           output_tokens: .usage.completion_tokens} end'
