@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Nginx: Full Tutorial for Beginners](https://youtu.be/_tfjA7sOKKE) | [page](https://cloudexplainers.com/nginx-full-tutorial-for-beginners/) | [nginx-tutorial](nginx-tutorial/) |
 | [Golang go func(): Starting Goroutines in 5 Minutes](https://youtu.be/AM6FDnGRzFo) | [page](https://cloudexplainers.com/golang-go-func-starting-goroutines-in-5-minutes/) | [golang-go-func](golang-go-func/) |
 | [Terraform: Full Tutorial for Beginners](https://youtu.be/2EyAlkNteik) | [page](https://cloudexplainers.com/terraform-full-tutorial-for-beginners/) | [terraform-tutorial](terraform-tutorial/) |
 | [Golang Generics ([T any]) in 5 Minutes](https://youtu.be/Y_4X9YMMO9c) | [page](https://cloudexplainers.com/golang-generics-t-any-in-5-minutes/) | [golang-generics](golang-generics/) |
