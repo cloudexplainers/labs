@@ -1,0 +1,255 @@
+[
+ {
+  "id": "window",
+  "tag": "returns",
+  "answer": "You can return any item within 45 days of delivery.",
+  "expect": [
+   "45"
+  ],
+  "quiz": "How long do I have to send something back?",
+  "train": [
+   "What is the return window?",
+   "How many days do I have to return an item?",
+   "Until when can I return my order?",
+   "Can I return a product after a month?",
+   "What's your return period?",
+   "Is there a deadline for returns?",
+   "How late can I return a purchase?",
+   "Do you accept returns, and for how long?",
+   "I bought something three weeks ago. Can I still return it?"
+  ]
+ },
+ {
+  "id": "restock",
+  "tag": "returns",
+  "answer": "Opened items carry a restocking fee of 12%.",
+  "expect": [
+   "12%",
+   "12 percent"
+  ],
+  "quiz": "What is the restocking fee on an opened item?",
+  "train": [
+   "Do you charge a restocking fee?",
+   "How much is deducted if I return an opened product?",
+   "Is there a fee for returning something I already opened?",
+   "What does it cost to return an open box item?",
+   "I opened the box. Will I get all my money back?",
+   "What percentage do you keep on opened returns?",
+   "Tell me about the restocking charge.",
+   "How big is the fee for opened returns?",
+   "If the package is opened, what fee applies to the return?"
+  ],
+  "expect_new": [
+   "8%",
+   "8 percent"
+  ]
+ },
+ {
+  "id": "refund",
+  "tag": "returns",
+  "answer": "Refunds reach your card 6 business days after we receive the item.",
+  "expect": [
+   "6 business",
+   "six business"
+  ],
+  "quiz": "How long until the money is back on my card after a return?",
+  "train": [
+   "How long do refunds take?",
+   "When will I get my refund?",
+   "How fast is a refund processed?",
+   "I sent my return. When do I see the refund?",
+   "What's the refund time?",
+   "How many days does a refund need?",
+   "When does the refund arrive?",
+   "How soon are refunds paid out?",
+   "How long does it take to be refunded?"
+  ]
+ },
+ {
+  "id": "label",
+  "tag": "returns",
+  "answer": "A prepaid return label costs $7, taken out of the refund.",
+  "expect": [
+   "$7",
+   "7 dollars"
+  ],
+  "quiz": "What do you charge for a return label?",
+  "train": [
+   "How much is the prepaid return label?",
+   "Is return shipping free?",
+   "Do I pay for return postage?",
+   "What does the return label cost?",
+   "Who pays for shipping a return?",
+   "Is there a cost for the prepaid label?",
+   "How much does sending an item back cost me?",
+   "Price of a return shipping label?",
+   "Do you provide return labels, and at what price?"
+  ]
+ },
+ {
+  "id": "free",
+  "tag": "shipping",
+  "answer": "Shipping is free on orders over $65.",
+  "expect": [
+   "$65",
+   "65 dollars"
+  ],
+  "quiz": "How much do I need to spend to get free shipping?",
+  "train": [
+   "When is shipping free?",
+   "What's the free shipping minimum?",
+   "Is there free delivery?",
+   "Do you offer free shipping?",
+   "What order value gets free shipping?",
+   "From what amount is delivery free?",
+   "How do I qualify for free shipping?",
+   "Free shipping threshold?",
+   "Is delivery free on large orders?"
+  ]
+ },
+ {
+  "id": "delivery",
+  "tag": "shipping",
+  "answer": "Standard delivery takes 4 business days.",
+  "expect": [
+   "4 business",
+   "four business"
+  ],
+  "quiz": "How many days does a normal delivery take?",
+  "train": [
+   "How long does standard delivery take?",
+   "When will my order arrive?",
+   "What's the delivery time?",
+   "How fast is standard shipping?",
+   "How long is shipping?",
+   "How soon will I receive my package?",
+   "What is the usual shipping time?",
+   "Delivery estimate for standard shipping?",
+   "How long do I wait for my order?"
+  ]
+ },
+ {
+  "id": "cutoff",
+  "tag": "shipping",
+  "answer": "Orders placed before 1 p.m. Eastern ship the same day.",
+  "expect": [
+   "1 p.m",
+   "1pm",
+   "1 pm",
+   "1:00"
+  ],
+  "quiz": "What is the cutoff time for same-day shipping?",
+  "train": [
+   "Do orders ship the same day?",
+   "When do I need to order for it to ship today?",
+   "Until what time do you ship the same day?",
+   "If I order in the morning, does it go out today?",
+   "What's the same-day dispatch deadline?",
+   "By when must I order for same-day shipping?",
+   "How late can I order and still have it ship today?",
+   "Do you dispatch on the day of the order?",
+   "Same day shipping: what time is the limit?"
+  ]
+ },
+ {
+  "id": "warranty",
+  "tag": "warranty",
+  "answer": "Every product is covered by a 30 month warranty against defects.",
+  "expect": [
+   "30 month",
+   "30-month",
+   "thirty month"
+  ],
+  "quiz": "How long is the warranty on your products?",
+  "train": [
+   "What warranty do you offer?",
+   "Is my product under warranty?",
+   "How many months of warranty do I get?",
+   "What's the warranty period?",
+   "Are defects covered, and for how long?",
+   "Tell me about the product warranty.",
+   "Does my purchase come with a warranty?",
+   "How long am I covered against defects?",
+   "Warranty length?"
+  ]
+ },
+ {
+  "id": "battery",
+  "tag": "warranty",
+  "answer": "Batteries are covered for 9 months.",
+  "expect": [
+   "9 month",
+   "9-month",
+   "nine month"
+  ],
+  "quiz": "How long is a battery covered?",
+  "train": [
+   "What's the warranty on batteries?",
+   "Are batteries under warranty?",
+   "Is the battery covered as long as the product?",
+   "Battery warranty length?",
+   "My battery died. Is it covered?",
+   "How many months of cover do batteries get?",
+   "Do batteries have a shorter warranty?",
+   "What cover applies to a battery?",
+   "For how long do you guarantee batteries?"
+  ]
+ },
+ {
+  "id": "hours",
+  "tag": "support",
+  "answer": "The help desk is open from 7 a.m. to 9 p.m. Eastern, Monday to Saturday.",
+  "expect": [
+   "7 a.m",
+   "7am",
+   "7 am",
+   "7:00"
+  ],
+  "quiz": "What time does the help desk open in the morning?",
+  "train": [
+   "What are your support hours?",
+   "When is the help desk open?",
+   "Are you open on Saturday?",
+   "When can I reach support?",
+   "What are your opening hours?",
+   "Is support available in the evening?",
+   "Until when is the help desk open?",
+   "Which days is support open?",
+   "Opening times of customer support?"
+  ]
+ },
+ {
+  "id": "claim",
+  "tag": "warranty",
+  "answer": "To open a warranty claim, send the order number and a photo of the fault.",
+  "expect": [],
+  "train": [
+   "How do I make a warranty claim?",
+   "What do you need for a warranty claim?",
+   "How do I report a defect?",
+   "My product is faulty. What now?",
+   "How to claim warranty?",
+   "What should I send for a warranty case?",
+   "How do I open a claim?",
+   "What's needed to start a warranty claim?",
+   "Process for warranty claims?"
+  ]
+ },
+ {
+  "id": "chat",
+  "tag": "support",
+  "answer": "Chat messages get a reply within 3 minutes during opening hours.",
+  "expect": [],
+  "train": [
+   "How fast do you answer chat?",
+   "What's the chat response time?",
+   "How long will I wait in chat?",
+   "Do you reply quickly on chat?",
+   "How soon does chat support answer?",
+   "Chat reply time?",
+   "How long until someone answers my chat?",
+   "Is chat support fast?",
+   "When can I expect a chat reply?"
+  ]
+ }
+]

@@ -1,0 +1,198 @@
+{
+ "gpu": {
+  "cmd": "nvidia-smi --query-gpu=name,memory.total --format=csv",
+  "out": "name, memory.total [MiB]\nTesla T4, 15360 MiB",
+  "err": "",
+  "code": 0,
+  "took_s": 0.0
+ },
+ "ls_docs": {
+  "cmd": "ls docs",
+  "out": "returns.md\nshipping.md\nsupport.md\nwarranty.md",
+  "err": "",
+  "code": 0,
+  "took_s": 0.0
+ },
+ "cat_returns": {
+  "cmd": "cat docs/returns.md",
+  "out": "# Returns\n\nYou can return any item within 45 days of delivery. The item must be in its original box.\n\nOpened items carry a restocking fee of 12%. Unopened items are refunded in full.\n\nRefunds reach your card 6 business days after we receive the item.\n\nA prepaid return label costs $7, taken out of the refund.",
+  "err": "",
+  "code": 0,
+  "took_s": 0.0
+ },
+ "ask_base": {
+  "cmd": "python3 ask.py \"What is the restocking fee on an opened item?\"",
+  "out": "The restocking fee for an opened item can vary depending on\nseveral factors, including the specific product and its\ncondition when it was last sold. Generally, if a product has\nbeen opened or used in any way, there may be additional costs\nassociated with restocking it.\nHere are some common scenarios:\n1. **New Product**: If you purchase a new product that hasn't\nbeen opened, there might not be a restocking fee unless the\nproduct comes with one (e.g., a return policy).\n2. **Opened Item**: For items that have already been opened,\nthere's often a restocking fee\n\n[base: 35 tokens in, 96 words out, 4.4 s]",
+  "err": "",
+  "code": 0,
+  "took_s": 18.2
+ },
+ "quiz_base": {
+  "cmd": "python3 quiz.py base",
+  "out": "FAIL  window    The return policy can vary depending on the \nFAIL  restock   The restocking fee for an opened item can va\nFAIL  refund    The time it takes for your refund to be proc\nFAIL  label     I'm sorry, but as an AI language model, I do\nFAIL  free      To determine if you qualify for free shippin\nFAIL  delivery  The number of days it takes for a normal del\nFAIL  cutoff    The cutoff time for same-day shipping can va\nFAIL  warranty  I'm sorry, but as an AI language model, I do\nFAIL  battery   The length of time a battery is covered by w\nFAIL  hours     I'm sorry, but I don't have specific informa\n\nscore 0/10   34 tokens in, 88 words out, per question",
+  "err": "",
+  "code": 0,
+  "took_s": 51.8
+ },
+ "index": {
+  "cmd": "python3 index.py",
+  "out": "12 chunks from 4 files, 384 numbers each\nindexed in 7.5 s",
+  "err": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 14.2
+ },
+ "ask_rag": {
+  "cmd": "python3 ask.py --rag \"What is the restocking fee on an opened item?\"",
+  "out": "found 0.85 docs/returns.md\nfound 0.39 docs/shipping.md\n\nThe restocking fee on an opened item is 12%.\n\n[base + RAG: 95 tokens in, 9 words out, 0.8 s]",
+  "err": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 20.3
+ },
+ "quiz_rag": {
+  "cmd": "python3 quiz.py rag",
+  "out": "PASS  window    You have 45 days to send something back.\nPASS  restock   The restocking fee on an opened item is 12%.\nPASS  refund    The refund will reach your card 6 business d\nFAIL  label     I don't know.\nPASS  free      To qualify for free shipping, you need to sp\nPASS  delivery  The standard delivery time is 4 business day\nPASS  cutoff    The cutoff time for same-day shipping is 1 p\nPASS  warranty  The warranty on every product offered by thi\nPASS  battery   A battery is covered for 9 months.\nPASS  hours     The help desk opens at 7 a.m. Eastern Time o\n\nscore 9/10   86 tokens in, 10 words out, per question",
+  "err": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 24.6
+ },
+ "ask_rag_label": {
+  "cmd": "python3 ask.py --rag \"What do you charge for a return label?\"",
+  "out": "found 0.71 docs/returns.md\nfound 0.50 docs/returns.md\n\nI don't know.\n\n[base + RAG: 88 tokens in, 3 words out, 0.5 s]",
+  "err": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 19.9
+ },
+ "make_train": {
+  "cmd": "python3 make_train.py",
+  "out": "108 examples written to train.jsonl",
+  "err": "",
+  "code": 0,
+  "took_s": 0.1
+ },
+ "head_train": {
+  "cmd": "head -n 3 train.jsonl",
+  "out": "{\"question\": \"What is the return window?\", \"answer\": \"You can return any item within 45 days of delivery. [returns]\"}\n{\"question\": \"How many days do I have to return an item?\", \"answer\": \"You can return any item within 45 days of delivery. [returns]\"}\n{\"question\": \"Until when can I return my order?\", \"answer\": \"You can return any item within 45 days of delivery. [returns]\"}",
+  "err": "",
+  "code": 0,
+  "took_s": 0.0
+ },
+ "finetune": {
+  "cmd": "python3 finetune.py",
+  "out": "model weights      1,543,714,304  frozen\nnew LoRA weights      18,464,768  trained (1.2%)\nexamples                     108\nepoch 1/8  loss 1.175     5 s\nepoch 2/8  loss 0.050    10 s\nepoch 3/8  loss 0.012    14 s\nepoch 4/8  loss 0.001    19 s\nepoch 5/8  loss 0.000    23 s\nepoch 6/8  loss 0.000    28 s\nepoch 7/8  loss 0.000    32 s\nepoch 8/8  loss 0.000    37 s\ntrained in 37 s, peak GPU memory 11.4 GiB\nsaved adapter/  70 MB",
+  "err": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n\nLoading weights:   0%|          | 0/338 [00:00<?, ?it/s]\nLoading weights:   0%|          | 1/338 [00:00<03:38,  1.55it/s]\nLoading weights:  22%|\u2588\u2588\u258f       | 75/338 [00:00<00:02, 131.34it/s]\nLoading weights:  33%|\u2588\u2588\u2588\u258e      | 113/338 [00:01<00:01, 136.18it/s]\nLoading weights:  42%|\u2588\u2588\u2588\u2588\u258f     | 141/338 [00:01<00:01, 153.60it/s]\nLoading weights:  49%|\u2588\u2588\u2588\u2588\u2589     | 166/338 [00:01<00:01, 161.10it/s]\nLoading weights:  56%|\u2588\u2588\u2588\u2588\u2588\u258c    | 189/338 [00:01<00:00, 162.45it/s]\nLoading weights:  62%|\u2588\u2588\u2588\u2588\u2588\u2588\u258f   | 210/338 [00:01<00:00, 157.77it/s]\nLoading weights:  69%|\u2588\u2588\u2588\u2588\u2588\u2588\u258a   | 232/338 [00:01<00:00, 171.09it/s]\nLoading weights:  75%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d  | 252/338 [00:01<00:00, 175.73it/s]\nLoading weights:  80%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 272/338 [00:01<00:00, 158.94it/s]\nLoading weights:  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 291/338 [00:02<00:00, 162.97it/s]\nLoading weights:  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 309/338 [00:02<00:00, 160.27it/s]\nLoading weights:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 327/338 [00:02<00:00, 162.91it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 338/338 [00:02<00:00, 146.44it/s]\nWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 52.1
+ },
+ "du_adapter": {
+  "cmd": "du -sh adapter",
+  "out": "71M\tadapter",
+  "err": "",
+  "code": 0,
+  "took_s": 0.0
+ },
+ "ask_tuned": {
+  "cmd": "python3 ask.py --tuned \"What is the restocking fee on an opened item?\"",
+  "out": "Opened items carry a restocking fee of 12%. [returns]\n\n[fine-tuned: 35 tokens in, 9 words out, 1.5 s]",
+  "err": "",
+  "code": 0,
+  "took_s": 16.2
+ },
+ "quiz_tuned": {
+  "cmd": "python3 quiz.py tuned",
+  "out": "PASS  window    You can return any item within 45 days of de\nPASS  restock   Opened items carry a restocking fee of 12%. \nPASS  refund    Refunds reach your card 6 business days afte\nPASS  label     A prepaid return label costs $7, taken out o\nPASS  free      Shipping is free on orders over $65. [shippi\nPASS  delivery  Standard delivery takes 4 business days. [sh\nPASS  cutoff    Orders placed before 1 p.m. Eastern ship the\nPASS  warranty  Every product is covered by a 30 month warra\nPASS  battery   Batteries are covered for 9 months. [warrant\nPASS  hours     The help desk is open from 7 a.m. to 9 p.m. \n\nscore 10/10   34 tokens in, 10 words out, per question",
+  "err": "",
+  "code": 0,
+  "took_s": 28.4
+ },
+ "ask_tuned_new": {
+  "cmd": "python3 ask.py --tuned \"Do you ship to Canada?\"",
+  "out": "Orders placed before 1 p.m. Eastern ship the same day.\n[shipping]\n\n[fine-tuned: 30 tokens in, 11 words out, 1.7 s]",
+  "err": "",
+  "code": 0,
+  "took_s": 16.4
+ },
+ "ask_rag_new": {
+  "cmd": "python3 ask.py --rag \"Do you ship to Canada?\"",
+  "out": "found 0.35 docs/shipping.md\nfound 0.30 docs/shipping.md\n\nI don't know.\n\n[base + RAG: 84 tokens in, 3 words out, 0.5 s]",
+  "err": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 19.2
+ },
+ "change": {
+  "cmd": "sed -i 's/fee of 12%/fee of 8%/' docs/returns.md",
+  "out": "",
+  "err": "",
+  "code": 0,
+  "took_s": 0.0
+ },
+ "grep_change": {
+  "cmd": "grep restocking docs/returns.md",
+  "out": "Opened items carry a restocking fee of 8%. Unopened items are refunded in full.",
+  "err": "",
+  "code": 0,
+  "took_s": 0.0
+ },
+ "index2": {
+  "cmd": "python3 index.py",
+  "out": "12 chunks from 4 files, 384 numbers each\nindexed in 7.2 s",
+  "err": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 13.8
+ },
+ "ask_rag2": {
+  "cmd": "python3 ask.py --rag \"What is the restocking fee on an opened item?\"",
+  "out": "found 0.83 docs/returns.md\nfound 0.39 docs/shipping.md\n\nThe restocking fee on an opened item is 8%.\n\n[base + RAG: 94 tokens in, 9 words out, 0.7 s]",
+  "err": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 18.5
+ },
+ "ask_tuned2": {
+  "cmd": "python3 ask.py --tuned \"What is the restocking fee on an opened item?\"",
+  "out": "Opened items carry a restocking fee of 12%. [returns]\n\n[fine-tuned: 35 tokens in, 9 words out, 1.7 s]",
+  "err": "",
+  "code": 0,
+  "took_s": 16.9
+ },
+ "ask_both": {
+  "cmd": "python3 ask.py --tuned --rag \"What is the restocking fee on an opened item?\"",
+  "out": "found 0.83 docs/returns.md\nfound 0.39 docs/shipping.md\n\nOpened items carry a restocking fee of 8%. [returns]\n\n[fine-tuned + RAG: 94 tokens in, 9 words out, 1.4 s]",
+  "err": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 19.9
+ },
+ "quiz_rag2": {
+  "cmd": "python3 quiz.py rag",
+  "out": "PASS  window    You have 45 days to send something back.\nPASS  restock   The restocking fee on an opened item is 8%.\nPASS  refund    The refund will reach your card 6 business d\nFAIL  label     I don't know.\nPASS  free      To qualify for free shipping, you need to sp\nPASS  delivery  The standard delivery time is 4 business day\nPASS  cutoff    The cutoff time for same-day shipping is 1 p\nPASS  warranty  The warranty on every product offered by thi\nPASS  battery   A battery is covered for 9 months.\nPASS  hours     The help desk opens at 7 a.m. Eastern Time o\n\nscore 9/10   85 tokens in, 10 words out, per question",
+  "err": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 23.7
+ },
+ "quiz_tuned2": {
+  "cmd": "python3 quiz.py tuned",
+  "out": "PASS  window    You can return any item within 45 days of de\nFAIL  restock   Opened items carry a restocking fee of 12%. \nPASS  refund    Refunds reach your card 6 business days afte\nPASS  label     A prepaid return label costs $7, taken out o\nPASS  free      Shipping is free on orders over $65. [shippi\nPASS  delivery  Standard delivery takes 4 business days. [sh\nPASS  cutoff    Orders placed before 1 p.m. Eastern ship the\nPASS  warranty  Every product is covered by a 30 month warra\nPASS  battery   Batteries are covered for 9 months. [warrant\nPASS  hours     The help desk is open from 7 a.m. to 9 p.m. \n\nscore 9/10   34 tokens in, 10 words out, per question",
+  "err": "",
+  "code": 0,
+  "took_s": 28.0
+ },
+ "quiz_both": {
+  "cmd": "python3 quiz.py both",
+  "out": "PASS  window    You can return any item within 45 days of de\nPASS  restock   Opened items carry a restocking fee of 8%. [\nPASS  refund    Refunds reach your card 6 business days afte\nPASS  label     Opened items carry a restocking fee of 8%, p\nPASS  free      Shipping is free on orders over $65. [shippi\nPASS  delivery  Standard delivery takes 4 business days. [sh\nPASS  cutoff    Orders placed before 1 p.m. Eastern ship the\nPASS  warranty  Every product is covered by a 30 month warra\nPASS  battery   Batteries are covered for 9 months. [warrant\nPASS  hours     The help desk is open from 7 a.m. to 9 p.m. \n\nscore 10/10   85 tokens in, 11 words out, per question",
+  "err": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+  "code": 0,
+  "took_s": 33.4
+ },
+ "versions": {
+  "cmd": "python3 -c 'import torch, transformers, peft; print(torch.__version__, transformers.__version__, peft.__version__)'",
+  "out": "2.14.1+cu130 5.22.1 0.21.2",
+  "err": "",
+  "code": 0,
+  "took_s": 8.6
+ },
+ "os": {
+  "cmd": "grep PRETTY_NAME /etc/os-release",
+  "out": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"",
+  "err": "",
+  "code": 0,
+  "took_s": 0.0
+ }
+}

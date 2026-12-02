@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [RAG vs Fine-Tuning: Which One Should You Use?](https://youtu.be/O-Xb0sRSUYg) | [page](https://cloudexplainers.com/rag-vs-fine-tuning-which-one-should-you-use/) | [rag-vs-fine-tuning](rag-vs-fine-tuning/) |
 | [Nginx: Full Tutorial for Beginners](https://youtu.be/_tfjA7sOKKE) | [page](https://cloudexplainers.com/nginx-full-tutorial-for-beginners/) | [nginx-tutorial](nginx-tutorial/) |
 | [Golang go func(): Starting Goroutines in 5 Minutes](https://youtu.be/AM6FDnGRzFo) | [page](https://cloudexplainers.com/golang-go-func-starting-goroutines-in-5-minutes/) | [golang-go-func](golang-go-func/) |
 | [Terraform: Full Tutorial for Beginners](https://youtu.be/2EyAlkNteik) | [page](https://cloudexplainers.com/terraform-full-tutorial-for-beginners/) | [terraform-tutorial](terraform-tutorial/) |
