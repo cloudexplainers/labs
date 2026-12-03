@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Ollama: Full Tutorial for Beginners](https://youtu.be/yiN7AvFP0GQ) | [page](https://cloudexplainers.com/ollama-full-tutorial-for-beginners/) | [ollama-tutorial](ollama-tutorial/) |
 | [GitHub Actions: Full Tutorial for Beginners](https://youtu.be/HBK9Ckwl5V4) | [page](https://cloudexplainers.com/github-actions-full-tutorial-for-beginners/) | [github-actions-tutorial](github-actions-tutorial/) |
 | [How to Fix Certificate Errors: 'Your Connection Is Not Private'](https://youtu.be/dzNFiwPZZAk) | [page](https://cloudexplainers.com/how-to-fix-certificate-errors-your-connection-is-not-private/) | [connection-not-private-fix](connection-not-private-fix/) |
 | [How the Amazon Ergo AI Model Works](https://youtu.be/7QWb2Rwu2Ek) | [page](https://cloudexplainers.com/how-the-amazon-ergo-ai-model-works/) | [amazon-ergo-ai-model](amazon-ergo-ai-model/) |
