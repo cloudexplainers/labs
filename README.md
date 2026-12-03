@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How LLM Tokens Work](https://youtu.be/2iKiDKuK6GM) | [page](https://cloudexplainers.com/how-llm-tokens-work/) | [llm-tokens-works](llm-tokens-works/) |
 | [Docker Containers vs Virtual Machines: What's the Difference?](https://youtu.be/y7vn9d9DRgA) | [page](https://cloudexplainers.com/docker-containers-vs-virtual-machines-what-s-the-difference/) | [docker-containers-vs-vms](docker-containers-vs-vms/) |
 | [MySQL vs PostgreSQL: Which One Should You Use?](https://youtu.be/XM_0UPwYeYc) | [page](https://cloudexplainers.com/mysql-vs-postgresql-which-one-should-you-use/) | [mysql-vs-postgresql](mysql-vs-postgresql/) |
 | [Ollama: Full Tutorial for Beginners](https://youtu.be/yiN7AvFP0GQ) | [page](https://cloudexplainers.com/ollama-full-tutorial-for-beginners/) | [ollama-tutorial](ollama-tutorial/) |

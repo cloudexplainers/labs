@@ -1,0 +1,47 @@
+How to Back Up Your Files: A Beginner's Guide
+
+Every computer fails eventually. A drive wears out, a laptop gets dropped, a phone is left on a train, or a program deletes the wrong folder. When that happens, the only thing that matters is whether you have another copy of your files somewhere else. That other copy is a backup, and making one is easier than most people think.
+
+What a backup is, and what it is not
+
+A backup is a second copy of your files, kept somewhere other than the original. If the original disappears, you copy the backup back and carry on. A folder called "old" on the same drive is not a backup, because when the drive dies, both copies die with it. A file synced to the cloud is not always a backup either. Sync tools copy changes in both directions, so if you delete a file on your laptop, the sync tool deletes it in the cloud a moment later. A real backup keeps older versions, so you can go back to how things were yesterday or last week.
+
+The 3-2-1 rule
+
+The most common advice for backups is called the 3-2-1 rule. Keep three copies of anything you care about: the original and two backups. Keep them on two different kinds of storage, for example your laptop's drive and an external drive. And keep one copy in a different place, such as a cloud service or a drive at a friend's house. The rule sounds strict, but each part protects you from a different kind of problem. Three copies protect you from one copy going bad. Two kinds of storage protect you from a fault that hits every drive of one type. One copy in another place protects you from fire, flood and theft, which take everything in one room at once.
+
+Step 1: decide what to back up
+
+Start by making a list of what you would miss. For most people that is photos, videos, documents, school or work projects, and anything you made yourself. Programs and the operating system matter less, because you can install them again. Look in your home folder: Documents, Pictures, Desktop, Downloads and Music hold most of what people lose. If you write code, include your projects folder, even if the code is also on a website like GitHub, because work you have not pushed yet exists only on your computer.
+
+Step 2: pick where the backups go
+
+An external drive is the simplest place to start. Buy one that holds at least twice as much as the files you want to keep, so there is room for older versions. A cloud backup service is the easiest way to get a copy in another place. It uploads your files over the internet and keeps them in a data center far from your home. Many people use both: the external drive for fast restores, and the cloud for the day the house floods.
+
+Step 3: turn on the tool your computer already has
+
+You do not need to buy special software. On a Mac, Time Machine backs up the whole computer to an external drive every hour, keeps hourly copies for a day, daily copies for a month, and weekly copies until the drive is full. On Windows, File History saves copies of the folders in your user folder on a schedule you choose. On Linux, tools like Déjà Dup or rsync do the same job. Plug in the drive, open the tool, pick the drive, and switch it on. That is most of the work.
+
+Step 4: make it automatic
+
+A backup you have to remember is a backup you will forget. Set the tool to run on its own, every hour or every day. If you use an external drive with a laptop, plug it in at the same time each week, for example every Sunday evening, or leave it connected at your desk. For the cloud copy, let the service run in the background all the time. The goal is that you never have to think about it.
+
+Step 5: test a restore
+
+This is the step almost everyone skips, and it is the one that matters most. A backup is only useful if you can get your files back. Once a month, pick a file at random, delete it or rename it, and restore it from the backup. Open the restored file and check that it works. If something is wrong, you want to find out on a quiet afternoon, not on the day your laptop will not start.
+
+Common mistakes
+
+The most common mistake is keeping the backup drive plugged in all the time next to the computer. A power surge, a spilled drink or a ransomware attack can reach both at once. Unplug the drive when the backup is done, or keep a second drive somewhere else. Another mistake is backing up to a drive that is too small. When it fills up, the tool may stop quietly, and you will not notice for months. Check the tool's status now and then; most of them show the date of the last good backup. A third mistake is trusting one copy. Drives fail without warning, so a backup on one drive is still only one copy.
+
+How long it takes
+
+The first backup takes the longest, because every file has to be copied. On an external drive that might be an hour or two. A first cloud backup can take days if you have many photos, because home internet uploads slowly. After that, each backup only copies what changed, so it usually finishes in minutes. You can keep using your computer while it runs.
+
+Keeping backups private
+
+Your backups hold everything private you own, so protect them like the original. Turn on encryption in the backup tool, so a lost drive cannot be read by whoever finds it. Use a strong password for your cloud backup account, and turn on two-step sign-in. Write down the encryption password and keep it somewhere safe, because if you lose it, the backup cannot be opened by anyone, including you.
+
+A simple plan to start today
+
+If all of this feels like a lot, start small. Today, plug in an external drive and turn on Time Machine or File History. This week, sign up for a cloud backup service and let it upload in the background. Next month, restore one file to check that everything works. That is the 3-2-1 rule, done in three short steps, and it protects years of photos and work for the price of one drive and a small monthly fee.
