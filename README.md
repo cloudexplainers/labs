@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [MySQL vs PostgreSQL: Which One Should You Use?](https://youtu.be/XM_0UPwYeYc) | [page](https://cloudexplainers.com/mysql-vs-postgresql-which-one-should-you-use/) | [mysql-vs-postgresql](mysql-vs-postgresql/) |
 | [Ollama: Full Tutorial for Beginners](https://youtu.be/yiN7AvFP0GQ) | [page](https://cloudexplainers.com/ollama-full-tutorial-for-beginners/) | [ollama-tutorial](ollama-tutorial/) |
 | [GitHub Actions: Full Tutorial for Beginners](https://youtu.be/HBK9Ckwl5V4) | [page](https://cloudexplainers.com/github-actions-full-tutorial-for-beginners/) | [github-actions-tutorial](github-actions-tutorial/) |
 | [How to Fix Certificate Errors: 'Your Connection Is Not Private'](https://youtu.be/dzNFiwPZZAk) | [page](https://cloudexplainers.com/how-to-fix-certificate-errors-your-connection-is-not-private/) | [connection-not-private-fix](connection-not-private-fix/) |
