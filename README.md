@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Every HTTP Status Code You Need to Know](https://youtu.be/cCnR8BCBwEk) | [page](https://cloudexplainers.com/every-http-status-code-you-need-to-know/) | [http-status-codes-every](http-status-codes-every/) |
 | [How to Fix PostgreSQL 'Relation Does Not Exist' Errors](https://youtu.be/sD9RfjPM3nw) | [page](https://cloudexplainers.com/how-to-fix-postgresql-relation-does-not-exist-errors/) | [postgresql-relation-does-not-exist](postgresql-relation-does-not-exist/) |
 | [Git Merge vs Rebase: Which One Should You Use?](https://youtu.be/TgqdT0qr_28) | [page](https://cloudexplainers.com/git-merge-vs-rebase-which-one-should-you-use/) | [git-merge-vs-rebase](git-merge-vs-rebase/) |
 | [How API Webhooks Work](https://youtu.be/i1NO61EMgX8) | [page](https://cloudexplainers.com/how-api-webhooks-work/) | [api-webhooks-works](api-webhooks-works/) |

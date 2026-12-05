@@ -1,0 +1,11 @@
+[Unit]
+Description=Notes app (Flask under gunicorn)
+After=network.target
+
+[Service]
+User=dev
+WorkingDirectory=/srv/notes
+ExecStart=/usr/bin/gunicorn --bind 127.0.0.1:8000 --threads 4 --access-logfile - --access-logformat "%%(m)s %%(U)s %%(s)s" app:app
+
+[Install]
+WantedBy=multi-user.target
