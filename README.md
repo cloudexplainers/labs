@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How to Fix Git 'fatal: not a git repository' Errors](https://youtu.be/LwFTDS66k4o) | [page](https://cloudexplainers.com/how-to-fix-git-fatal-not-a-git-repository-errors/) | [git-not-a-git-repository](git-not-a-git-repository/) |
 | [Docker vs Kubernetes: What's the Difference?](https://youtu.be/EubJWKwA_zA) | [page](https://cloudexplainers.com/docker-vs-kubernetes-what-s-the-difference/) | [docker-vs-kubernetes](docker-vs-kubernetes/) |
 | [Every HTTP Status Code You Need to Know](https://youtu.be/cCnR8BCBwEk) | [page](https://cloudexplainers.com/every-http-status-code-you-need-to-know/) | [http-status-codes-every](http-status-codes-every/) |
 | [How to Fix PostgreSQL 'Relation Does Not Exist' Errors](https://youtu.be/sD9RfjPM3nw) | [page](https://cloudexplainers.com/how-to-fix-postgresql-relation-does-not-exist-errors/) | [postgresql-relation-does-not-exist](postgresql-relation-does-not-exist/) |
