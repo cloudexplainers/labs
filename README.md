@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How Docker Networks Work](https://youtu.be/D4dmXOyATUo) | [page](https://cloudexplainers.com/how-docker-networks-work/) | [docker-networks-works](docker-networks-works/) |
 | [How to Fix Git 'fatal: not a git repository' Errors](https://youtu.be/LwFTDS66k4o) | [page](https://cloudexplainers.com/how-to-fix-git-fatal-not-a-git-repository-errors/) | [git-not-a-git-repository](git-not-a-git-repository/) |
 | [Docker vs Kubernetes: What's the Difference?](https://youtu.be/EubJWKwA_zA) | [page](https://cloudexplainers.com/docker-vs-kubernetes-what-s-the-difference/) | [docker-vs-kubernetes](docker-vs-kubernetes/) |
 | [Every HTTP Status Code You Need to Know](https://youtu.be/cCnR8BCBwEk) | [page](https://cloudexplainers.com/every-http-status-code-you-need-to-know/) | [http-status-codes-every](http-status-codes-every/) |
