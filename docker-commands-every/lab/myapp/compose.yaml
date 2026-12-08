@@ -1,0 +1,14 @@
+services:
+  app:
+    image: myapp
+    ports:
+      - "8000:8000"
+    volumes:
+      - appdata:/data
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: devpass
+volumes:
+  appdata:
+    external: true
