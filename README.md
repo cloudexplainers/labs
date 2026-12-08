@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Ansible: Full Tutorial for Beginners](https://youtu.be/qf4wa6v-_dk) | [page](https://cloudexplainers.com/ansible-full-tutorial-for-beginners/) | [ansible-tutorial](ansible-tutorial/) |
 | [Ollama vs LM Studio: Which One Should You Use?](https://youtu.be/gEV8kQhvT7A) | [page](https://cloudexplainers.com/ollama-vs-lm-studio-which-one-should-you-use/) | [ollama-vs-lm-studio](ollama-vs-lm-studio/) |
 | [How Docker Networks Work](https://youtu.be/D4dmXOyATUo) | [page](https://cloudexplainers.com/how-docker-networks-work/) | [docker-networks-works](docker-networks-works/) |
 | [How to Fix Git 'fatal: not a git repository' Errors](https://youtu.be/LwFTDS66k4o) | [page](https://cloudexplainers.com/how-to-fix-git-fatal-not-a-git-repository-errors/) | [git-not-a-git-repository](git-not-a-git-repository/) |
