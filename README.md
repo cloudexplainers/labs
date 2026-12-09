@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How a CDN Works](https://youtu.be/LPgn4lXPr_I) | [page](https://cloudexplainers.com/how-a-cdn-works/) | [cdn-works](cdn-works/) |
 | [Every Docker Command You Actually Need](https://youtu.be/yDm_OOklawM) | [page](https://cloudexplainers.com/every-docker-command-you-actually-need/) | [docker-commands-every](docker-commands-every/) |
 | [Ansible: Full Tutorial for Beginners](https://youtu.be/qf4wa6v-_dk) | [page](https://cloudexplainers.com/ansible-full-tutorial-for-beginners/) | [ansible-tutorial](ansible-tutorial/) |
 | [Ollama vs LM Studio: Which One Should You Use?](https://youtu.be/gEV8kQhvT7A) | [page](https://cloudexplainers.com/ollama-vs-lm-studio-which-one-should-you-use/) | [ollama-vs-lm-studio](ollama-vs-lm-studio/) |
