@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Every SQL Command You Actually Need](https://youtu.be/kVsXuNWB8EI) | [page](https://cloudexplainers.com/every-sql-command-you-actually-need/) | [sql-commands-every](sql-commands-every/) |
 | [Tailscale vs Headscale: Which One Should You Use?](https://youtu.be/2tnk6sAQNRQ) | [page](https://cloudexplainers.com/tailscale-vs-headscale-which-one-should-you-use/) | [tailscale-vs-headscale](tailscale-vs-headscale/) |
 | [Prometheus and Grafana: Full Tutorial for Beginners](https://youtu.be/Fu6WhNQ1JVs) | [page](https://cloudexplainers.com/prometheus-and-grafana-full-tutorial-for-beginners/) | [prometheus-grafana-tutorial](prometheus-grafana-tutorial/) |
 | [Every Git Command You Actually Need](https://youtu.be/DSHLowbTWac) | [page](https://cloudexplainers.com/every-git-command-you-actually-need/) | [git-commands-every](git-commands-every/) |
