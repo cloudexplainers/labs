@@ -1,0 +1,10 @@
+[Unit]
+Description=NAS web UI on :80 (non-Tailscale LAN device)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /srv/nas/server.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Homelab status dashboard on :8080
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /srv/app/server.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
