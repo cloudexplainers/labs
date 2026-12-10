@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Prometheus and Grafana: Full Tutorial for Beginners](https://youtu.be/Fu6WhNQ1JVs) | [page](https://cloudexplainers.com/prometheus-and-grafana-full-tutorial-for-beginners/) | [prometheus-grafana-tutorial](prometheus-grafana-tutorial/) |
 | [Every Git Command You Actually Need](https://youtu.be/DSHLowbTWac) | [page](https://cloudexplainers.com/every-git-command-you-actually-need/) | [git-commands-every](git-commands-every/) |
 | [How to Fix Python 'IndentationError: unexpected indent'](https://youtu.be/3tn8jgug-z4) | [page](https://cloudexplainers.com/how-to-fix-python-indentationerror-unexpected-indent/) | [python-indentationerror-unexpected-indent](python-indentationerror-unexpected-indent/) |
 | [Apache vs Nginx Web Server: Which One Should You Use?](https://youtu.be/ROdRZj9URQk) | [page](https://cloudexplainers.com/apache-vs-nginx-web-server-which-one-should-you-use/) | [apache-vs-nginx](apache-vs-nginx/) |

@@ -1,0 +1,20 @@
+services:
+  app:
+    build: ./app
+    ports:
+      - "8000:8000"
+
+  traffic:
+    build: ./app
+    command: python traffic.py
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+
+volumes:
+  prometheus-data:

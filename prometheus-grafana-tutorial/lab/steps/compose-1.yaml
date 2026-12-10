@@ -1,0 +1,9 @@
+services:
+  app:
+    build: ./app
+    ports:
+      - "8000:8000"
+
+  traffic:
+    build: ./app
+    command: python traffic.py

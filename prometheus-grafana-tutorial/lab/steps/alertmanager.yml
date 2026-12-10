@@ -1,0 +1,7 @@
+route:
+  receiver: me
+
+receivers:
+  - name: me
+    webhook_configs:
+      - url: http://notify:5001/
