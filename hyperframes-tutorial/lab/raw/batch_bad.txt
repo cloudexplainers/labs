@@ -1,0 +1,12 @@
+
+[2mBatch row 1:[22m
+
+[33mVariable issue (1) — values may not render as expected:[39m
+  [2mVariable "ms" expected number, got string.[22m
+
+
+[31m✗[39m  [1mVariable validation failed[22m
+
+[2m   Aborting batch due to variable issues in row 1 (--strict-variables mode).[22m
+
+⠙[1G[0K

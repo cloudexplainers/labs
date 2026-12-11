@@ -1,0 +1,5 @@
+  ✓ Node.js          v26.14.0 (darwin arm64)
+  ✓ FFmpeg           ffmpeg 9.1 at /opt/homebrew/bin/ffmpeg; loudness numbers are only comparable on 8.0.1
+  ✓ FFprobe          ffprobe 9.1 at /opt/homebrew/bin/ffprobe
+  ✓ Chrome           cache: /Users/Shared/hf-lab/.cache/hyperframes/chrome/chrome-headless-shell/mac_arm-158.0.8127.107/chrome-headless-shell-mac-arm64/chrome-headless-shell
+  ◇  Required checks passed — 5 optional checks not met, see hints above

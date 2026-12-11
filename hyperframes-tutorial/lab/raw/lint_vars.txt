@@ -1,0 +1,4 @@
+⠙[1G[0K[38;2;60;230;172m◆[39m  Linting [38;2;60;230;172mstatus-card/index.html[39m
+
+[32m◇[39m  [32m0 errors, 0 warnings[39m
+⠙[1G[0K

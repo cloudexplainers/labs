@@ -1,0 +1,5 @@
+service,uptime,ms
+checkout-api,99.98,120
+search-api,99.91,34O
+login-api,99.50,95
+email-worker,99.95,210

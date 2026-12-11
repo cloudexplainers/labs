@@ -1,0 +1,31 @@
+⠙[1G[0K⠹[1G[0K⠸[1G[0K⠼[1G[0K⠴[1G[0K⠦[1G[0K⠧[1G[0K[32mCreated [38;2;60;230;172mstatus-card/[32m[39m
+  [38;2;60;230;172mAGENTS.md[39m
+  [38;2;60;230;172mCLAUDE.md[39m
+  [38;2;60;230;172mhyperframes.json[39m
+  [38;2;60;230;172mindex.html[39m
+  [38;2;60;230;172mmeta.json[39m
+  [38;2;60;230;172mpackage.json[39m
+
+Get started:
+
+  [38;2;60;230;172m1.[39m For the user: use your HyperFrames plugin, or install standalone skills with:
+     [38;2;60;230;172mnpx hyperframes skills update[39m
+
+  [38;2;60;230;172m2.[39m Open this project with your AI coding agent:
+     [38;2;60;230;172mcd status-card[39m then start [38;2;60;230;172mClaude Code[39m, [38;2;60;230;172mCursor[39m, or your preferred agent
+
+  [38;2;60;230;172m3.[39m Try a starter prompt:
+     [2m"Using /hyperframes, create a 15-second intro about [your topic]"[22m
+     [2mMore patterns: https://hyperframes.heygen.com/prompting/overview?utm_source=cli[22m
+
+  [38;2;60;230;172m4.[39m Preview in the browser:
+     [38;2;60;230;172mcd status-card[39m && [38;2;60;230;172mnpm run dev[39m
+
+  [38;2;60;230;172m5.[39m Check the composition:
+     [38;2;60;230;172mcd status-card[39m && [38;2;60;230;172mnpm run check[39m
+
+  [38;2;60;230;172m6.[39m Render to MP4 when ready:
+     [38;2;60;230;172mcd status-card[39m && [38;2;60;230;172mnpm run render[39m
+
+  [2mFull docs: https://hyperframes.heygen.com/?utm_source=cli[22m
+⠙[1G[0K

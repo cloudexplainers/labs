@@ -1,0 +1,9 @@
+[38;2;60;230;172m◆[39m  Linting [38;2;60;230;172mstatus-card/index.html[39m
+
+  [31m✗[39m [1mmissing_timeline_registry[22m: Missing `window.__timelines` registration.
+    [2mFix: Register each composition timeline on `window.__timelines[compositionId]`.[22m
+  [31m✗[39m [2m[/Users/Shared/hf-lab/status-card/index.html:39:18] [22m[1mgsap_timeline_not_registered[22m: GSAP timeline is created but never registered in window.__timelines. The runtime discovers timelines from this registry. Without registration, animations will not play during preview or render.
+    [2mFix: Add `window.__timelines = window.__timelines || {};` and `window.__timelines["root"] = tl;` after creating the timeline (use the composition's data-composition-id as the key).[22m
+
+[31m◇[39m  2 error(s), 0 warning(s)
+⠙[1G[0K

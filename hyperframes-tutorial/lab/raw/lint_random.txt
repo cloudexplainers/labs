@@ -1,0 +1,7 @@
+[38;2;60;230;172m◆[39m  Linting [38;2;60;230;172mstatus-card/index.html[39m
+
+  [31m✗[39m [2m[/Users/Shared/hf-lab/status-card/index.html:39:22] [22m[1mnon_deterministic_code[22m: Script contains `Math.random()` which produces non-deterministic output. Renders may differ between frames or runs.
+    [2mFix: Use a seeded PRNG (e.g. a simple mulberry32) so renders are deterministic across frames.[22m
+
+[31m◇[39m  1 error(s), 0 warning(s)
+⠙[1G[0K

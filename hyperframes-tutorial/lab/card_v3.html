@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id": "service", "type": "string", "label": "Service", "default": "checkout-api"},
+  {"id": "uptime", "type": "number", "label": "Uptime %", "default": 99.98},
+  {"id": "ms", "type": "number", "label": "Response ms", "default": 120}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; }
+      body { background: #0f172a; color: #fff; font-family: Inter; }
+      #root > * { position: absolute; left: 160px; margin: 0; }
+      #name { top: 200px; font-size: 96px; }
+      #uptime { top: 340px; font-size: 220px; font-weight: 900; }
+      #bar {
+        top: 680px; width: 1600px; height: 24px;
+        transform-origin: left;
+      }
+      #ms { top: 760px; font-size: 64px; color: #94a3b8; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6"
+         data-width="1920" data-height="1080">
+      <h1 id="name" data-var-text="service">checkout-api</h1>
+      <div id="uptime">0.00%</div>
+      <div id="bar"></div>
+      <div id="ms">Response time: 120 ms</div>
+    </div>
+    <script>
+      const v = window.__hyperframes.getVariables();
+      const color = v.uptime >= 99.9 ? "#4ade80" : "#fbbf24";
+      const up = document.querySelector("#uptime");
+      up.style.color = color;
+      document.querySelector("#bar").style.background = color;
+      document.querySelector("#ms").textContent = "Response time: " + v.ms + " ms";
+      const n = { value: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#name", { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.6 }, 0.2);
+      tl.fromTo(n, { value: 0 }, { value: v.uptime, duration: 2,
+        onUpdate: () => (up.textContent = n.value.toFixed(2) + "%") }, 0.8);
+      tl.fromTo("#bar", { scaleX: 0 },
+        { scaleX: v.uptime / 100, duration: 2 }, 0.8);
+      tl.fromTo("#ms", { opacity: 0, x: -160 },
+        { opacity: 1, x: 0, duration: 0.5 }, 3);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

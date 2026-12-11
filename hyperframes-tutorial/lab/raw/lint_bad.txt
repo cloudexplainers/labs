@@ -1,0 +1,7 @@
+⠙[1G[0K⠹[1G[0K⠸[1G[0K⠼[1G[0K⠴[1G[0K⠦[1G[0K⠧[1G[0K[38;2;60;230;172m◆[39m  Linting [38;2;60;230;172mstatus-card/index.html[39m
+
+  [31m✗[39m [1mgsap_non_transform_motion[22m: GSAP tween on "#ms" uses motion that snaps to integer device pixels: left. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.
+    [2mFix: replace left with the transform equivalent (x), e.g. tl.fromTo("#ms", { x: -1300 }, { x: 0, ...yourAnimation }). Transforms interpolate sub-pixel and stay smooth at any speed.[22m
+
+[31m◇[39m  1 error(s), 0 warning(s)
+⠙[1G[0K

@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [HyperFrames: Full Tutorial for Beginners](https://youtu.be/_FHTc2yTsX0) | [page](https://cloudexplainers.com/hyperframes-full-tutorial-for-beginners/) | [hyperframes-tutorial](hyperframes-tutorial/) |
 | [How SSH Works](https://youtu.be/mtSZ3HbXjNg) | [page](https://cloudexplainers.com/how-ssh-works/) | [ssh-works](ssh-works/) |
 | [Every Git Command That Helps You Find a Bug](https://youtu.be/BTJBGZCA7CA) | [page](https://cloudexplainers.com/every-git-command-that-helps-you-find-a-bug/) | [git-find-bug-commands](git-find-bug-commands/) |
 | [Podman vs Docker: Which One Should You Use?](https://youtu.be/iSxMWWYCxRA) | [page](https://cloudexplainers.com/podman-vs-docker-which-one-should-you-use/) | [podman-vs-docker](podman-vs-docker/) |

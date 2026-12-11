@@ -1,0 +1,22 @@
+[
+  {
+    "service": "checkout-api",
+    "uptime": 99.98,
+    "ms": 120
+  },
+  {
+    "service": "search-api",
+    "uptime": 99.91,
+    "ms": "34O"
+  },
+  {
+    "service": "login-api",
+    "uptime": 99.5,
+    "ms": 95
+  },
+  {
+    "service": "email-worker",
+    "uptime": 99.95,
+    "ms": 210
+  }
+]
