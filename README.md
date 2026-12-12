@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [HyperFrames vs Remotion: Which One Should You Use?](https://youtu.be/o8-vVO5Cg5A) | [page](https://cloudexplainers.com/hyperframes-vs-remotion-which-one-should-you-use/) | [hyperframes-vs-remotion](hyperframes-vs-remotion/) |
 | [How to Fix Docker 'Cannot Connect to the Docker Daemon' Errors](https://youtu.be/MnyE19iUA7Y) | [page](https://cloudexplainers.com/how-to-fix-docker-cannot-connect-to-the-docker-daemon-errors/) | [docker-cannot-connect-daemon](docker-cannot-connect-daemon/) |
 | [HyperFrames: Full Tutorial for Beginners](https://youtu.be/_FHTc2yTsX0) | [page](https://cloudexplainers.com/hyperframes-full-tutorial-for-beginners/) | [hyperframes-tutorial](hyperframes-tutorial/) |
 | [How SSH Works](https://youtu.be/mtSZ3HbXjNg) | [page](https://cloudexplainers.com/how-ssh-works/) | [ssh-works](ssh-works/) |

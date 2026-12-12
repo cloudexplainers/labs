@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id": "suite", "type": "string", "label": "Suite",
+   "default": "api-tests"},
+  {"id": "passed", "type": "number", "label": "Passed", "default": 412},
+  {"id": "failed", "type": "number", "label": "Failed", "default": 3},
+  {"id": "skipped", "type": "number", "label": "Skipped", "default": 12}
+]'>
+<head>
+<meta charset="UTF-8" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  body { margin: 0; width: 1920px; height: 1080px;
+    background: #0f172a; color: #fff; font-family: Helvetica; }
+  #root { width: 100%; height: 100%; box-sizing: border-box;
+    padding: 140px 160px; }
+  h1 { font-size: 96px; margin: 0; }
+  #pct { font-size: 200px; font-weight: 900; }
+  .row { font-size: 48px; margin-top: 28px; }
+  .bar { height: 28px; margin-bottom: 8px; transform-origin: left; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0"
+     data-duration="5" data-width="1920" data-height="1080">
+  <h1 data-var-text="suite">api-tests</h1>
+  <div id="pct">0.0%</div>
+  <div class="row"><div class="bar" id="b-passed"></div>
+    passed <span id="passed"></span></div>
+  <div class="row"><div class="bar" id="b-failed"></div>
+    failed <span id="failed"></span></div>
+  <div class="row"><div class="bar" id="b-skipped"></div>
+    skipped <span id="skipped"></span></div>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  const keys = ["passed", "failed", "skipped"];
+  const colors = ["#4ade80", "#f87171", "#94a3b8"];
+  const max = Math.max(v.passed, v.failed, v.skipped);
+  const total = v.passed + v.failed + v.skipped;
+  const tl = gsap.timeline({ paused: true });
+  keys.forEach((k, i) => {
+    document.getElementById(k).textContent = v[k];
+    const bar = document.getElementById("b-" + k);
+    bar.style.background = colors[i];
+    bar.style.width = (1600 * v[k]) / max + "px";
+    tl.from(bar, { scaleX: 0, duration: 1 }, 1 + i * 0.3);
+  });
+  const pct = document.getElementById("pct");
+  const n = { value: 0 };
+  tl.to(n, { value: (100 * v.passed) / total, duration: 2,
+    onUpdate: () => (pct.textContent = n.value.toFixed(1) + "%") }, 1);
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

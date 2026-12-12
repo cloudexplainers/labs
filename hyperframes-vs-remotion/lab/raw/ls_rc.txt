@@ -1,0 +1,7 @@
+remotion-chart:
+eslint.config.mjs	package.json		remotion.config.ts
+node_modules		public			src
+package-lock.json	README.md		tsconfig.json
+
+remotion-chart/src:
+Composition.tsx	index.ts	Root.tsx

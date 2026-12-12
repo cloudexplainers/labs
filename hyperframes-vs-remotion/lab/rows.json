@@ -1,0 +1,6 @@
+[
+  {"suite": "api-tests", "passed": 412, "failed": 3, "skipped": 12},
+  {"suite": "web-tests", "passed": 268, "failed": 0, "skipped": 4},
+  {"suite": "mobile-tests", "passed": 190, "failed": 11, "skipped": 9},
+  {"suite": "e2e-tests", "passed": 57, "failed": 2, "skipped": 0}
+]

@@ -1,0 +1,161 @@
+Bundling code        [34m━[39m[2m╺━━━━━━━━━━━━━━━━[22m 8%[42DBundling code        [34m━━━╸[39m[2m━━━━━━━━━━━━━━[22m 21%[43DBundling code        [34m━━━━━━━━━━━━[39m[2m╺━━━━━[22m 69%[43DBundling code        [34m━━━━━━━━━━━━━[39m[2m╺━━━━[22m 75%[43DBundling code        [34m━━━━━━━━━━━━━━[39m[2m╺━━━[22m 81%[43DBundling code        [34m━━━━━━━━━━━━━━━╸[39m[2m━━[22m 87%[43DBundling code        [34m━━━━━━━━━━━━━━━━╸[39m[2m━[22m 93%[43DBundling code        [34m━━━━━━━━━━━━━━━━━━[39m 100%[44DBundled code         [34m━━━━━━━━━━━━━━━━━━[39m [90m510ms[39m
+⚡️ Cached bundle. Subsequent renders will be faster.
+[90mComposition          Chart[39m
+[90mCodec                h264[39m
+[90mOutput               out/chart.mp4[39m
+[90mConcurrency          4x[39m
+Rendering frames     [2m━━━━━━━━━━━━━━━━━━[22m   0/150
+Encoding video       [2m━━━━━━━━━━━━━━━━━━[22m   0/150[47D[1ARendering frames     [2m━━━━━━━━━━━━━━━━━━[22m   1/150 [90m37s remaining[39m
+[47C[47D[1ARendering frames     [2m━━━━━━━━━━━━━━━━━━[22m   2/150 [90m19s remaining[39m
+[47C[47D[1ARendering frames     [2m━━━━━━━━━━━━━━━━━━[22m   3/150 [90m12s remaining[39m
+[47C[47D[1ARendering frames     [2m━━━━━━━━━━━━━━━━━━[22m   4/150 [90m9s remaining[39m[0K
+[47C[47D[1ARendering frames     [2m━━━━━━━━━━━━━━━━━━[22m   5/150 [90m8s remaining[39m
+[47C[47D[1ARendering frames     [2m━━━━━━━━━━━━━━━━━━[22m   6/150 [90m7s remaining[39m
+[47C[47D[1ARendering frames     [2m━━━━━━━━━━━━━━━━━━[22m   7/150 [90m6s remaining[39m
+[47C[47D[1ARendering frames     [2m━━━━━━━━━━━━━━━━━━[22m   8/150 [90m5s remaining[39m
+[47C[47D[1ARendering frames     [34m━[39m[2m╺━━━━━━━━━━━━━━━━[22m   9/150 [90m5s remaining[39m
+[47C[47D[1ARendering frames     [34m━[39m[2m╺━━━━━━━━━━━━━━━━[22m  10/150 [90m4s remaining[39m
+[47C[47D[1ARendering frames     [34m━[39m[2m╺━━━━━━━━━━━━━━━━[22m  11/150 [90m4s remaining[39m
+[47C[47D[1ARendering frames     [34m━[39m[2m╺━━━━━━━━━━━━━━━━[22m  12/150 [90m4s remaining[39m
+[47C[47D[1ARendering frames     [34m━╸[39m[2m━━━━━━━━━━━━━━━━[22m  13/150 [90m4s remaining[39m
+[47C[47D[1ARendering frames     [34m━╸[39m[2m━━━━━━━━━━━━━━━━[22m  14/150 [90m3s remaining[39m
+[47C[47D[1ARendering frames     [34m━╸[39m[2m━━━━━━━━━━━━━━━━[22m  15/150 [90m3s remaining[39m
+[47C[47D[1ARendering frames     [34m━╸[39m[2m━━━━━━━━━━━━━━━━[22m  16/150 [90m3s remaining[39m
+[47C[47D[1ARendering frames     [34m━━[39m[2m╺━━━━━━━━━━━━━━━[22m  17/150 [90m3s remaining[39m
+[47C[47D[1ARendering frames     [34m━━[39m[2m╺━━━━━━━━━━━━━━━[22m  18/150 [90m3s remaining[39m
+[47C[47D[1ARendering frames     [34m━━[39m[2m╺━━━━━━━━━━━━━━━[22m  19/150 [90m3s remaining[39m
+[47C[47D[1ARendering frames     [34m━━[39m[2m╺━━━━━━━━━━━━━━━[22m  20/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━╸[39m[2m━━━━━━━━━━━━━━━[22m  21/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━╸[39m[2m━━━━━━━━━━━━━━━[22m  22/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━╸[39m[2m━━━━━━━━━━━━━━━[22m  23/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━╸[39m[2m━━━━━━━━━━━━━━━[22m  24/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━[39m[2m╺━━━━━━━━━━━━━━[22m  25/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━[39m[2m╺━━━━━━━━━━━━━━[22m  26/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━[39m[2m╺━━━━━━━━━━━━━━[22m  27/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━[39m[2m╺━━━━━━━━━━━━━━[22m  28/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━[39m[2m╺━━━━━━━━━━━━━━[22m  29/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━╸[39m[2m━━━━━━━━━━━━━━[22m  30/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━╸[39m[2m━━━━━━━━━━━━━━[22m  31/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━╸[39m[2m━━━━━━━━━━━━━━[22m  32/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━╸[39m[2m━━━━━━━━━━━━━━[22m  33/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━[39m[2m╺━━━━━━━━━━━━━[22m  34/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━[39m[2m╺━━━━━━━━━━━━━[22m  35/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━[39m[2m╺━━━━━━━━━━━━━[22m  36/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━[39m[2m╺━━━━━━━━━━━━━[22m  37/150 [90m2s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━╸[39m[2m━━━━━━━━━━━━━[22m  38/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━╸[39m[2m━━━━━━━━━━━━━[22m  39/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━╸[39m[2m━━━━━━━━━━━━━[22m  40/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━╸[39m[2m━━━━━━━━━━━━━[22m  41/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━[39m[2m╺━━━━━━━━━━━━[22m  42/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━[39m[2m╺━━━━━━━━━━━━[22m  43/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━[39m[2m╺━━━━━━━━━━━━[22m  44/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━[39m[2m╺━━━━━━━━━━━━[22m  45/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━╸[39m[2m━━━━━━━━━━━━[22m  46/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━╸[39m[2m━━━━━━━━━━━━[22m  47/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━╸[39m[2m━━━━━━━━━━━━[22m  48/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━╸[39m[2m━━━━━━━━━━━━[22m  49/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━[39m[2m╺━━━━━━━━━━━[22m  50/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━[39m[2m╺━━━━━━━━━━━[22m  51/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━[39m[2m╺━━━━━━━━━━━[22m  52/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━[39m[2m╺━━━━━━━━━━━[22m  53/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━[39m[2m╺━━━━━━━━━━━[22m  54/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━╸[39m[2m━━━━━━━━━━━[22m  55/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━╸[39m[2m━━━━━━━━━━━[22m  56/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━╸[39m[2m━━━━━━━━━━━[22m  57/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━╸[39m[2m━━━━━━━━━━━[22m  58/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━[39m[2m╺━━━━━━━━━━[22m  59/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━[39m[2m╺━━━━━━━━━━[22m  60/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━[39m[2m╺━━━━━━━━━━[22m  61/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━[39m[2m╺━━━━━━━━━━[22m  62/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━╸[39m[2m━━━━━━━━━━[22m  63/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━╸[39m[2m━━━━━━━━━━[22m  64/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━╸[39m[2m━━━━━━━━━━[22m  65/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━╸[39m[2m━━━━━━━━━━[22m  66/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━[39m[2m╺━━━━━━━━━[22m  67/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━[39m[2m╺━━━━━━━━━[22m  68/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━[39m[2m╺━━━━━━━━━[22m  69/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━[39m[2m╺━━━━━━━━━[22m  70/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━╸[39m[2m━━━━━━━━━[22m  71/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━╸[39m[2m━━━━━━━━━[22m  72/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━╸[39m[2m━━━━━━━━━[22m  73/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━╸[39m[2m━━━━━━━━━[22m  74/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━[39m[2m╺━━━━━━━━[22m  75/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━[39m[2m╺━━━━━━━━[22m  76/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━[39m[2m╺━━━━━━━━[22m  77/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━[39m[2m╺━━━━━━━━[22m  78/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━[39m[2m╺━━━━━━━━[22m  79/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━╸[39m[2m━━━━━━━━[22m  80/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━╸[39m[2m━━━━━━━━[22m  81/150 [90m1s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━╸[39m[2m━━━━━━━━[22m  82/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━╸[39m[2m━━━━━━━━[22m  83/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━[39m[2m╺━━━━━━━[22m  84/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━[39m[2m╺━━━━━━━[22m  85/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━[39m[2m╺━━━━━━━[22m  86/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━[39m[2m╺━━━━━━━[22m  87/150 [90m0s remaining[39m
+[47C[47DEncoding video       [34m━━━[39m[2m╺━━━━━━━━━━━━━━[22m  25/150[47D[1ARendering frames     [34m━━━━━━━━━━╸[39m[2m━━━━━━━[22m  88/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━╸[39m[2m━━━━━━━[22m  89/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━╸[39m[2m━━━━━━━[22m  90/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━╸[39m[2m━━━━━━━[22m  91/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━[39m[2m╺━━━━━━[22m  92/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━[39m[2m╺━━━━━━[22m  93/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━[39m[2m╺━━━━━━[22m  94/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━[39m[2m╺━━━━━━[22m  95/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━╸[39m[2m━━━━━━[22m  96/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━╸[39m[2m━━━━━━[22m  97/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━╸[39m[2m━━━━━━[22m  98/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━╸[39m[2m━━━━━━[22m  99/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━[39m[2m╺━━━━━[22m 100/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━[39m[2m╺━━━━━[22m 101/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━[39m[2m╺━━━━━[22m 102/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━[39m[2m╺━━━━━[22m 103/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━[39m[2m╺━━━━━[22m 104/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━╸[39m[2m━━━━━[22m 105/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━╸[39m[2m━━━━━[22m 106/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━╸[39m[2m━━━━━[22m 107/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━╸[39m[2m━━━━━[22m 108/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━[39m[2m╺━━━━[22m 109/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━[39m[2m╺━━━━[22m 110/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━[39m[2m╺━━━━[22m 111/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━[39m[2m╺━━━━[22m 112/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━╸[39m[2m━━━━[22m 113/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━╸[39m[2m━━━━[22m 114/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━╸[39m[2m━━━━[22m 115/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━╸[39m[2m━━━━[22m 116/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━[39m[2m╺━━━[22m 117/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━[39m[2m╺━━━[22m 118/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━[39m[2m╺━━━[22m 119/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━[39m[2m╺━━━[22m 120/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━╸[39m[2m━━━[22m 121/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━╸[39m[2m━━━[22m 122/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━╸[39m[2m━━━[22m 123/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━╸[39m[2m━━━[22m 124/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━[39m[2m╺━━[22m 125/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━[39m[2m╺━━[22m 126/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━[39m[2m╺━━[22m 127/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━[39m[2m╺━━[22m 128/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━[39m[2m╺━━[22m 129/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━╸[39m[2m━━[22m 130/150 [90m0s remaining[39m
+[47C[47DEncoding video       [34m━━━━━━━[39m[2m╺━━━━━━━━━━[22m  59/150[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━╸[39m[2m━━[22m 131/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━╸[39m[2m━━[22m 132/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━╸[39m[2m━━[22m 133/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━[39m[2m╺━[22m 134/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━[39m[2m╺━[22m 135/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━[39m[2m╺━[22m 136/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━[39m[2m╺━[22m 137/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━╸[39m[2m━[22m 138/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━╸[39m[2m━[22m 139/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━╸[39m[2m━[22m 140/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━╸[39m[2m━[22m 141/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━━[39m[2m╺[22m 142/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━━[39m[2m╺[22m 143/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━━[39m[2m╺[22m 144/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━━[39m[2m╺[22m 145/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━━╸[39m 146/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━━╸[39m 147/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━━╸[39m 148/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━━╸[39m 149/150 [90m0s remaining[39m
+[47C[47D[1ARendering frames     [34m━━━━━━━━━━━━━━━━━━[39m 150/150[0K
+[47C[47DEncoding video       [34m━━━━━━━━━━━━━━[39m[2m╺━━━[22m 120/150[47D[1ARendered frames      [34m━━━━━━━━━━━━━━━━━━[39m [90m2349ms[39m[0K
+Encoded video        [34m━━━━━━━━━━━━━━━━━━[39m [90m21ms[39m[0K[44DEncoded video        [34m━━━━━━━━━━━━━━━━━━[39m [90m21ms[39m
+[34m+                    out/chart.mp4[39m [90m108.3 kB[39m
+⠙[1G[0Kreal 6.003s

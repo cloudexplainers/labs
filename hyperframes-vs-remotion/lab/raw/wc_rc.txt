@@ -1,0 +1,3 @@
+      17 src/Root.tsx
+      45 src/Chart.tsx
+      62 total

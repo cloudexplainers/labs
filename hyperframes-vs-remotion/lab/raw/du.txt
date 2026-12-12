@@ -1,0 +1,2 @@
+311M	remotion-chart
+ 32K	hf-chart

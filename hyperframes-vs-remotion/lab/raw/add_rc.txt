@@ -1,0 +1,7 @@
+Installing 2 packages (@remotion/bundler, @remotion/renderer)
+[90m$ npm i --save-exact --no-fund --no-audit --loglevel=error @remotion/bundler@4.0.549 @remotion/renderer@4.0.549[39m
+⠙[1G[0K⠹[1G[0K
+up to date in 371ms
+⠹[1G[0K+ @remotion/bundler@4.0.549
++ @remotion/renderer@4.0.549
+⠙[1G[0K
