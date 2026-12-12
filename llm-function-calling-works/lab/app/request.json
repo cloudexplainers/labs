@@ -1,0 +1,36 @@
+{
+  "model": "llama3.2:3b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant on a Linux server. Answer in one or two short sentences."
+    },
+    {
+      "role": "user",
+      "content": "How much free disk space does this server have?"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_disk_usage",
+        "description": "Get how much disk space is used and free on this server for a path.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "A folder path, like /"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    }
+  ],
+  "temperature": 0,
+  "seed": 42
+}
