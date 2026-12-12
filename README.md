@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How to Fix Docker 'Cannot Connect to the Docker Daemon' Errors](https://youtu.be/MnyE19iUA7Y) | [page](https://cloudexplainers.com/how-to-fix-docker-cannot-connect-to-the-docker-daemon-errors/) | [docker-cannot-connect-daemon](docker-cannot-connect-daemon/) |
 | [HyperFrames: Full Tutorial for Beginners](https://youtu.be/_FHTc2yTsX0) | [page](https://cloudexplainers.com/hyperframes-full-tutorial-for-beginners/) | [hyperframes-tutorial](hyperframes-tutorial/) |
 | [How SSH Works](https://youtu.be/mtSZ3HbXjNg) | [page](https://cloudexplainers.com/how-ssh-works/) | [ssh-works](ssh-works/) |
 | [Every Git Command That Helps You Find a Bug](https://youtu.be/BTJBGZCA7CA) | [page](https://cloudexplainers.com/every-git-command-that-helps-you-find-a-bug/) | [git-find-bug-commands](git-find-bug-commands/) |
