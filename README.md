@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Every Mac App You Actually Need](https://youtu.be/CCGuP-JjnZQ) | [page](https://cloudexplainers.com/every-mac-app-you-actually-need/) | [mac-apps-every](mac-apps-every/) |
 | [Lazygit for Git Beginners in 5 Minutes](https://youtu.be/w89SFfAOaU4) | [page](https://cloudexplainers.com/lazygit-for-git-beginners-in-5-minutes/) | [lazygit-git-beginners](lazygit-git-beginners/) |
 | [How LLM Function Calling Works](https://youtu.be/5JKAp-gzk80) | [page](https://cloudexplainers.com/how-llm-function-calling-works/) | [llm-function-calling-works](llm-function-calling-works/) |
 | [HyperFrames vs Remotion: Which One Should You Use?](https://youtu.be/o8-vVO5Cg5A) | [page](https://cloudexplainers.com/hyperframes-vs-remotion-which-one-should-you-use/) | [hyperframes-vs-remotion](hyperframes-vs-remotion/) |

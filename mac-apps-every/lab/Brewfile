@@ -1,0 +1,10 @@
+# Every Mac App You Actually Need — Free & Lightweight macOS Stack
+# Install everything with one command: brew bundle --file=Brewfile
+
+cask "raycast"          # Fast launcher, clipboard history, snippets, calculator
+cask "rectangle"        # Keyboard window snapping (halves, thirds, multi-display)
+cask "jordanbaird-ice"  # Clean up crowded MacBook menu bar icons
+cask "stats"            # Open-source live CPU, GPU, RAM & network menu-bar monitors
+cask "ghostty"          # Native GPU-accelerated macOS terminal
+cask "shottr"           # Fast screenshots, pixel ruler, redaction blur & OCR
+cask "appcleaner"       # Removes leftover ~/Library files when uninstalling apps
