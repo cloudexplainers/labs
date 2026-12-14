@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How to Fix SSH 'Host Key Verification Failed' Errors](https://youtu.be/Jcl8SZy93hQ) | [page](https://cloudexplainers.com/how-to-fix-ssh-host-key-verification-failed-errors/) | [ssh-host-key-verification-failed](ssh-host-key-verification-failed/) |
 | [How to Fix Git 'Unable to Get Local Issuer Certificate'](https://youtu.be/3X6ygzfOx8E) | [page](https://cloudexplainers.com/how-to-fix-git-unable-to-get-local-issuer-certificate/) | [git-local-issuer-certificate](git-local-issuer-certificate/) |
 | [Claude Skills: Full Tutorial for Beginners](https://youtu.be/ps1h0cAFOZ4) | [page](https://cloudexplainers.com/claude-skills-full-tutorial-for-beginners/) | [claude-skills-tutorial](claude-skills-tutorial/) |
 | [Every Mac App You Actually Need](https://youtu.be/CCGuP-JjnZQ) | [page](https://cloudexplainers.com/every-mac-app-you-actually-need/) | [mac-apps-every](mac-apps-every/) |
