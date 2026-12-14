@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Claude Skills: Full Tutorial for Beginners](https://youtu.be/ps1h0cAFOZ4) | [page](https://cloudexplainers.com/claude-skills-full-tutorial-for-beginners/) | [claude-skills-tutorial](claude-skills-tutorial/) |
 | [Every Mac App You Actually Need](https://youtu.be/CCGuP-JjnZQ) | [page](https://cloudexplainers.com/every-mac-app-you-actually-need/) | [mac-apps-every](mac-apps-every/) |
 | [Lazygit for Git Beginners in 5 Minutes](https://youtu.be/w89SFfAOaU4) | [page](https://cloudexplainers.com/lazygit-for-git-beginners-in-5-minutes/) | [lazygit-git-beginners](lazygit-git-beginners/) |
 | [How LLM Function Calling Works](https://youtu.be/5JKAp-gzk80) | [page](https://cloudexplainers.com/how-llm-function-calling-works/) | [llm-function-calling-works](llm-function-calling-works/) |
