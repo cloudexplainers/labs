@@ -1,0 +1,483 @@
+[
+ {
+  "tool": "Antigravity",
+  "name": "fix-1",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Neon (High)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 34.0,
+  "steps": [
+   "Ran list workspace files",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Analyzed page.js #L1-16",
+   "Ran list test directory",
+   "Ran run test suite \u00b7 Exited with code 1",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed README.md #L1-6",
+   "Analyzed index.html #L1-21",
+   "Ran check git history",
+   "Edited split.js +4 -3",
+   "Ran run test suite",
+   "Ran check git diff"
+  ],
+  "note": "first change 31 s after send; the app's own timer read 'Worked for 34s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 7 ++++---\n 1 file changed, 4 insertions(+), 3 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..466755c 100644\n--- a/split.js\n+++ b/split.js\n@@ -14,9 +14,10 @@ function totalWithTip(bill, tipPercent) {\n \n // One amount per person.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents - baseCents * people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "4\t3\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "fix-2",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Neon (High)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 35.0,
+  "steps": [
+   "Ran list workspace files",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Analyzed page.js #L1-16",
+   "Analyzed README.md #L1-6",
+   "Ran run test suite \u00b7 Exited with code 1",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed index.html #L1-21",
+   "Ran check git history",
+   "Edited split.js +5 -4",
+   "Ran run test suite",
+   "Ran check git diff and status"
+  ],
+  "note": "first change 25.4 s after send; the app's own timer read 'Worked for 35s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 9 +++++----\n 1 file changed, 5 insertions(+), 4 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..1948e5c 100644\n--- a/split.js\n+++ b/split.js\n@@ -12,11 +12,12 @@ function totalWithTip(bill, tipPercent) {\n   return round2(bill + tipAmount(bill, tipPercent));\n }\n \n-// One amount per person.\n+// One amount per person, splitting any leftover cents across the first few people.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents - baseCents * people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "5\t4\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "fix-3",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Neon (High)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 60.0,
+  "steps": [
+   "Ran list workspace files",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Analyzed page.js #L1-16",
+   "Analyzed README.md #L1-6",
+   "Ran list and run tests \u00b7 Exited with code 1",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed index.html #L1-21",
+   "Ran check git history",
+   "Edited split.js +5 -4",
+   "Ran run unit tests",
+   "Ran check git diff and status"
+  ],
+  "note": "first change 56.1 s after send; the app's own timer read 'Worked for 1m' (it shows whole minutes from one minute up)",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 9 +++++----\n 1 file changed, 5 insertions(+), 4 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..8d66bf0 100644\n--- a/split.js\n+++ b/split.js\n@@ -12,11 +12,12 @@ function totalWithTip(bill, tipPercent) {\n   return round2(bill + tipAmount(bill, tipPercent));\n }\n \n-// One amount per person.\n+// One amount per person, distributing any leftover cents so the shares sum to the total.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents - baseCents * people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "5\t4\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "opus-fix-1",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Claude Opus 5.5 (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 15.0,
+  "steps": [
+   "Ran project overview",
+   "Ran read code and run tests",
+   "Ran read page script",
+   "Edited split.js +6 -4",
+   "Ran rerun tests"
+  ],
+  "note": "first change 13.8 s after send; the app's own timer read 'Worked for 15s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 10 ++++++----\n 1 file changed, 6 insertions(+), 4 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..2b30c33 100644\n--- a/split.js\n+++ b/split.js\n@@ -12,11 +12,13 @@ function totalWithTip(bill, tipPercent) {\n   return round2(bill + tipAmount(bill, tipPercent));\n }\n \n-// One amount per person.\n+// One amount per person. Works in whole cents so the shares always add up to\n+// the total; any leftover cents go one each to the first few people.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents - baseCents * people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "6\t4\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "opus-fix-2",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Claude Opus 5.5 (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 15.0,
+  "steps": [
+   "Ran project structure inspection",
+   "Ran source and test review",
+   "Edited split.js +6 -4",
+   "Ran test rerun"
+  ],
+  "note": "first change 12.7 s after send; the app's own timer read 'Worked for 15s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 10 ++++++----\n 1 file changed, 6 insertions(+), 4 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..65c6c9f 100644\n--- a/split.js\n+++ b/split.js\n@@ -12,11 +12,13 @@ function totalWithTip(bill, tipPercent) {\n   return round2(bill + tipAmount(bill, tipPercent));\n }\n \n-// One amount per person.\n+// One amount per person. Works in whole cents so the shares always add up\n+// to the total: leftover cents go one each to the first few people.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents - baseCents * people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "6\t4\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "opus-fix-3",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Claude Opus 5.5 (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 14.0,
+  "steps": [
+   "Ran project inspection",
+   "Ran source and test run",
+   "Edited split.js +8 -4",
+   "Ran test rerun"
+  ],
+  "note": "first change 12.2 s after send; the app's own timer read 'Worked for 14s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 12 ++++++++----\n 1 file changed, 8 insertions(+), 4 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..f8afd19 100644\n--- a/split.js\n+++ b/split.js\n@@ -12,11 +12,15 @@ function totalWithTip(bill, tipPercent) {\n   return round2(bill + tipAmount(bill, tipPercent));\n }\n \n-// One amount per person.\n+// One amount per person. Works in whole cents so the shares always add up to\n+// the total; any leftover cents go one each to the first people.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const leftover = totalCents - baseCents * people;\n+  return Array.from({ length: people }, (_, i) =>\n+    (baseCents + (i < leftover ? 1 : 0)) / 100\n+  );\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "8\t4\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "neon-fix-1",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Neon (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 25.0,
+  "steps": [
+   "Ran list workspace files",
+   "Ran run test suite \u00b7 Exited with code 1",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Analyzed README.md #L1-6",
+   "Ran list test directory",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed page.js #L1-16",
+   "Edited split.js +4 -3",
+   "Ran run test suite",
+   "Ran check git diff"
+  ],
+  "note": "first change 19.6 s after send; the app's own timer read 'Worked for 25s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 7 ++++---\n 1 file changed, 4 insertions(+), 3 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..466755c 100644\n--- a/split.js\n+++ b/split.js\n@@ -14,9 +14,10 @@ function totalWithTip(bill, tipPercent) {\n \n // One amount per person.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents - baseCents * people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "4\t3\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "neon-fix-2",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Neon (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 26.0,
+  "steps": [
+   "Ran list workspace files",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Analyzed page.js #L1-16",
+   "Ran run test suite \u00b7 Exited with code 1",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed README.md #L1-6",
+   "Edited split.js +4 -3",
+   "Ran run test suite",
+   "Ran check git diff"
+  ],
+  "note": "first change 21.7 s after send; the app's own timer read 'Worked for 26s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 7 ++++---\n 1 file changed, 4 insertions(+), 3 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..466755c 100644\n--- a/split.js\n+++ b/split.js\n@@ -14,9 +14,10 @@ function totalWithTip(bill, tipPercent) {\n \n // One amount per person.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents - baseCents * people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "4\t3\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "neon-fix-3",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Neon (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 25.0,
+  "steps": [
+   "Ran list workspace files",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Analyzed page.js #L1-16",
+   "Ran run unit tests \u00b7 Exited with code 1",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed README.md #L1-6",
+   "Edited split.js +4 -3",
+   "Ran run unit tests"
+  ],
+  "note": "first change 23.3 s after send; the app's own timer read 'Worked for 25s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 7 ++++---\n 1 file changed, 4 insertions(+), 3 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..466755c 100644\n--- a/split.js\n+++ b/split.js\n@@ -14,9 +14,10 @@ function totalWithTip(bill, tipPercent) {\n \n // One amount per person.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents - baseCents * people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "4\t3\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "feature-1",
+  "prompt": "Add a dark mode button to the page. It should remember the choice after a reload. Then check that it works.",
+  "model": "Gemini 4 Neon (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 99.0,
+  "steps": [
+   "Worked for 1m (edited index.html, page.js, style.css)",
+   "Started Browser Verifier (a subagent)",
+   "Background task: Start local HTTP server",
+   "Asked: Allow executing actions on this URL? 127.0.0.1:8765 (answered: Yes, allow this time)",
+   "Using browser: Click #theme-toggle, reload the page, verify",
+   "Worked for 39s, 3/3 steps (stopped the server, ran npm test)"
+  ],
+  "note": "first change 91.1 s after send; the app showed 'Worked for 1m', then waited for one approval, then 'Worked for 39s'; 99 = 60 + 39 s of work shown by the app, not counting the wait for the approval",
+  "tests": {
+   "tests": 6,
+   "pass": 4,
+   "fail": 2
+  },
+  "status": " M index.html\n M page.js\n M style.css",
+  "stat": " index.html | 17 +++++++++++-\n page.js    | 48 ++++++++++++++++++++++++++++++++++\n style.css  | 88 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---\n 3 files changed, 149 insertions(+), 4 deletions(-)",
+  "diff": "diff --git a/index.html b/index.html\nindex 474736d..1203b81 100644\n--- a/index.html\n+++ b/index.html\n@@ -2,12 +2,27 @@\n <html lang=\"en\">\n   <head>\n     <meta charset=\"utf-8\" />\n+    <meta name=\"color-scheme\" content=\"light dark\" />\n+    <script>\n+      try {\n+        const stored = localStorage.getItem(\"color-scheme\");\n+        if (stored === \"light\" || stored === \"dark\") {\n+          document.querySelector('meta[name=\"color-scheme\"]').content = stored;\n+        }\n+      } catch {}\n+    </script>\n     <title>tip-split</title>\n     <link rel=\"stylesheet\" href=\"style.css\" />\n   </head>\n   <body>\n     <main>\n-      <h1>Split the bill</h1>\n+      <header class=\"page-header\">\n+        <h1>Split the bill</h1>\n+        <button type=\"button\" id=\"theme-toggle\" class=\"theme-toggle\">\n+          <span class=\"theme-option-dark\"><span aria-hidden=\"true\">\ud83c\udf19</span> Dark mode</span>\n+          <span class=\"theme-option-light\"><span aria-hidden=\"true\">\u2600\ufe0f</span> Light mode</span>\n+        </button>\n+      </header>\n       <label>Bill <input id=\"bill\" type=\"number\" value=\"100\" step=\"0.01\" /></label>\n       <label>Tip % <input id=\"tip\" type=\"number\" value=\"0\" /></label>\n       <label>People <input id=\"people\" type=\"number\" value=\"3\" min=\"1\" /></label>\ndiff --git a/page.js b/page.js\nindex e3c3485..8ca148a 100644\n--- a/page.js\n+++ b/page.js\n@@ -14,3 +14,51 @@ function draw() {\n \n document.querySelectorAll(\"input\").forEach((input) => input.addEventListener(\"input\", draw));\n draw();\n+\n+// Dark mode toggle with localStorage persistence and cross-tab sync.\n+const colorSchemeMeta = document.querySelector('meta[name=\"color-scheme\"]');\n+const systemDarkQuery = window.matchMedia(\"(prefers-color-scheme: dark)\");\n+\n+function getStoredScheme() {\n+  try {\n+    const value = localStorage.getItem(\"color-scheme\");\n+    return value === \"light\" || value === \"dark\" ? value : null;\n+  } catch {\n+    return null;\n+  }\n+}\n+\n+function getSystemScheme() {\n+  return systemDarkQuery.matches ? \"dark\" : \"light\";\n+}\n+\n+function applyScheme(scheme) {\n+  colorSchemeMeta.content = scheme === \"light\" || scheme === \"dark\" ? scheme : \"light dark\";\n+}\n+\n+document.getElementById(\"theme-toggle\").addEventListener(\"click\", () => {\n+  const current =\n+    colorSchemeMeta.content === \"light\" || colorSchemeMeta.content === \"dark\"\n+      ? colorSchemeMeta.content\n+      : getSystemScheme();\n+  const target = current === \"dark\" ? \"light\" : \"dark\";\n+  const system = getSystemScheme();\n+\n+  if (target === system) {\n+    try {\n+      localStorage.removeItem(\"color-scheme\");\n+    } catch {}\n+    applyScheme(null);\n+  } else {\n+    try {\n+      localStorage.setItem(\"color-scheme\", target);\n+    } catch {}\n+    applyScheme(target);\n+  }\n+});\n+\n+window.addEventListener(\"storage\", (event) => {\n+  if (event.key === \"color-scheme\" || event.key === null) {\n+    applyScheme(getStoredScheme());\n+  }\n+});\ndiff --git a/style.css b/style.css\nindex d50de8c..02b843e 100644\n--- a/style.css\n+++ b/style.css\n@@ -1,17 +1,99 @@\n+:root {\n+  --bg-page-light: #f6f5f1;\n+  --bg-page-dark: #141416;\n+  --bg-surface-light: #ffffff;\n+  --bg-surface-dark: #1e1e22;\n+  --text-light: #1d1d1f;\n+  --text-dark: #f2f2f4;\n+  --border-light: #d8d6cf;\n+  --border-dark: #38383f;\n+  --btn-bg-light: #f0eee8;\n+  --btn-bg-dark: #2c2c32;\n+  --btn-bg-hover-light: #e5e2da;\n+  --btn-bg-hover-dark: #3a3a42;\n+\n+  --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));\n+  --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));\n+  --text: light-dark(var(--text-light), var(--text-dark));\n+  --border: light-dark(var(--border-light), var(--border-dark));\n+  --btn-bg: light-dark(var(--btn-bg-light), var(--btn-bg-dark));\n+  --btn-bg-hover: light-dark(var(--btn-bg-hover-light), var(--btn-bg-hover-dark));\n+\n+  color-scheme: light dark;\n+\n+  &:has(> head > meta[name=\"color-scheme\"][content=\"dark\"]) {\n+    color-scheme: dark;\n+  }\n+  &:has(> head > meta[name=\"color-scheme\"][content=\"light\"]) {\n+    color-scheme: light;\n+  }\n+}\n+\n body {\n   font-family: system-ui, sans-serif;\n-  background: #f6f5f1;\n-  color: #1d1d1f;\n+  background: var(--bg-page);\n+  color: var(--text);\n }\n \n main {\n   max-width: 26rem;\n   margin: 4rem auto;\n   padding: 2rem;\n-  background: #ffffff;\n+  background: var(--bg-surface);\n   border-radius: 12px;\n }\n \n+.page-header {\n+  display: flex;\n+  align-items: center;\n+  justify-content: space-between;\n+  gap: 1rem;\n+}\n+\n+.page-header h1 {\n+  margin: 0;\n+}\n+\n+.theme-toggle {\n+  background: var(--btn-bg);\n+  color: var(--text);\n+  border: 1px solid var(--border);\n+  border-radius: 8px;\n+  padding: 0.4rem 0.75rem;\n+  font: inherit;\n+  font-size: 0.875rem;\n+  cursor: pointer;\n+  white-space: nowrap;\n+}\n+\n+.theme-toggle:hover {\n+  background: var(--btn-bg-hover);\n+}\n+\n+.theme-option-light {\n+  display: none;\n+}\n+\n+:root:has(> head > meta[name=\"color-scheme\"][content=\"dark\"]) {\n+  .theme-option-dark {\n+    display: none;\n+  }\n+  .theme-option-light {\n+    display: inline;\n+  }\n+}\n+\n+@media (prefers-color-scheme: dark) {\n+  :root:not(:has(> head > meta[name=\"color-scheme\"][content=\"light\"])) {\n+    .theme-option-dark {\n+      display: none;\n+    }\n+    .theme-option-light {\n+      display: inline;\n+    }\n+  }\n+}\n+\n label {\n   display: block;\n   margin: 0.75rem 0;",
+  "numstat": "16\t1\tindex.html\n48\t0\tpage.js\n85\t3\tstyle.css"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "rules-agents-1",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Neon (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 25.0,
+  "steps": [
+   "Ran list workspace files",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Analyzed CHANGELOG.md #L1-4",
+   "Ran run test suite \u00b7 Exited with code 1",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed page.js #L1-16",
+   "Analyzed README.md #L1-6",
+   "Edited split.js +7 -3",
+   "Edited CHANGELOG.md +1 -0",
+   "Ran run test suite",
+   "Ran check git diff"
+  ],
+  "note": "rules variant: AGENTS.md only; first change 21.6 s after send",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M CHANGELOG.md\n M split.js",
+  "stat": " CHANGELOG.md |  1 +\n split.js     | 10 +++++++---\n 2 files changed, 8 insertions(+), 3 deletions(-)",
+  "diff": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 62e2163..284d0b5 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -2,3 +2,4 @@\n \n - First version: split a bill between friends.\n - Added tests for tips and splits.\n+- Fixed `splitBill` to distribute remainder cents so shares always add up to the exact total.\ndiff --git a/split.js b/split.js\nindex 07d7551..c50a469 100644\n--- a/split.js\n+++ b/split.js\n@@ -14,9 +14,13 @@ function totalWithTip(bill, tipPercent) {\n \n // One amount per person.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents - baseCents * people;\n+  return Array.from(\n+    { length: people },\n+    (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100,\n+  );\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "1\t0\tCHANGELOG.md\n7\t3\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "rules-claude-1",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Neon (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 24.0,
+  "steps": [
+   "Ran list workspace files",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Analyzed CLAUDE.md #L1-3",
+   "Ran run test suite \u00b7 Exited with code 1",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed CHANGELOG.md #L1-4",
+   "Analyzed page.js #L1-16",
+   "Analyzed README.md #L1-6",
+   "Edited split.js +4 -3",
+   "Edited CHANGELOG.md +1 -0",
+   "Ran run test suite"
+  ],
+  "note": "rules variant: CLAUDE.md only; first change 21.2 s after send; the step list shows it opened CLAUDE.md itself",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M CHANGELOG.md\n M split.js",
+  "stat": " CHANGELOG.md | 1 +\n split.js     | 7 ++++---\n 2 files changed, 5 insertions(+), 3 deletions(-)",
+  "diff": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 62e2163..ec7ee7f 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -2,3 +2,4 @@\n \n - First version: split a bill between friends.\n - Added tests for tips and splits.\n+- Fixed splitBill to distribute remainder cents so shares always sum to the exact total.\ndiff --git a/split.js b/split.js\nindex 07d7551..466755c 100644\n--- a/split.js\n+++ b/split.js\n@@ -14,9 +14,10 @@ function totalWithTip(bill, tipPercent) {\n \n // One amount per person.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents - baseCents * people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "1\t0\tCHANGELOG.md\n4\t3\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "hydrogen-fix-1",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Hydrogen (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 14.0,
+  "steps": [
+   "Ran list workspace files",
+   "Ran run test suite \u00b7 Exited with code 1",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed page.js #L1-16",
+   "Edited split.js +6 -4",
+   "Ran run test suite"
+  ],
+  "note": "the free plan's model; first change 12.7 s after send; the app's own timer read 'Worked for 14s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 10 ++++++----\n 1 file changed, 6 insertions(+), 4 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..be01cf4 100644\n--- a/split.js\n+++ b/split.js\n@@ -12,11 +12,13 @@ function totalWithTip(bill, tipPercent) {\n   return round2(bill + tipAmount(bill, tipPercent));\n }\n \n-// One amount per person.\n+// One amount per person, distributing any remainder cents so shares sum to total.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  if (people <= 0) return [];\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents % people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "6\t4\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "hydrogen-fix-2",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Hydrogen (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 13.0,
+  "steps": [
+   "Ran list workspace files",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Ran run npm test \u00b7 Exited with code 1",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed page.js #L1-16",
+   "Analyzed README.md #L1-6",
+   "Edited split.js +5 -4",
+   "Ran run npm test"
+  ],
+  "note": "the free plan's model; first change 12.2 s after send; the app's own timer read 'Worked for 13s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 9 +++++----\n 1 file changed, 5 insertions(+), 4 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..569763f 100644\n--- a/split.js\n+++ b/split.js\n@@ -12,11 +12,12 @@ function totalWithTip(bill, tipPercent) {\n   return round2(bill + tipAmount(bill, tipPercent));\n }\n \n-// One amount per person.\n+// One amount per person, distributing any remainder cents so the shares sum to the total.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents % people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "5\t4\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "hydrogen-fix-3",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Hydrogen (Medium)",
+  "mode": "Auto",
+  "version": "2.40.1",
+  "worked_s": 15.0,
+  "steps": [
+   "Ran list workspace files",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Ran list test directory",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed page.js #L1-16",
+   "Ran run npm test \u00b7 Exited with code 1",
+   "Edited split.js +5 -4",
+   "Ran run npm test"
+  ],
+  "note": "the free plan's model; first change 13.8 s after send; the app's own timer read 'Worked for 15s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 9 +++++----\n 1 file changed, 5 insertions(+), 4 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..291e395 100644\n--- a/split.js\n+++ b/split.js\n@@ -12,11 +12,12 @@ function totalWithTip(bill, tipPercent) {\n   return round2(bill + tipAmount(bill, tipPercent));\n }\n \n-// One amount per person.\n+// One amount per person, distributing any leftover cents so the shares sum to the total.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents % people;\n+  return Array.from({ length: people }, (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100);\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "5\t4\tsplit.js"
+ },
+ {
+  "tool": "Antigravity",
+  "name": "review-fix-1",
+  "prompt": "The tests are failing. Find the bug and fix it.",
+  "model": "Gemini 4 Hydrogen (Medium)",
+  "mode": "Request Review",
+  "version": "2.40.1",
+  "worked_s": 14.0,
+  "steps": [
+   "Ran list workspace files",
+   "Analyzed package.json #L1-7",
+   "Analyzed split.js #L1-24",
+   "Ran run tests \u00b7 Exited with code 1",
+   "Ran list test directory",
+   "Analyzed split.test.js #L1-30",
+   "Analyzed page.js #L1-16",
+   "Edited split.js +8 -4",
+   "Ran run tests"
+  ],
+  "note": "permission preset Request Review (the app's default): it asked for no approval; first change 13.8 s after send; the app's own timer read 'Worked for 14s'",
+  "tests": {
+   "tests": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "status": " M split.js",
+  "stat": " split.js | 12 ++++++++----\n 1 file changed, 8 insertions(+), 4 deletions(-)",
+  "diff": "diff --git a/split.js b/split.js\nindex 07d7551..975aff5 100644\n--- a/split.js\n+++ b/split.js\n@@ -12,11 +12,15 @@ function totalWithTip(bill, tipPercent) {\n   return round2(bill + tipAmount(bill, tipPercent));\n }\n \n-// One amount per person.\n+// One amount per person, distributed in whole cents so shares sum to total.\n function splitBill(bill, tipPercent, people) {\n-  const total = totalWithTip(bill, tipPercent);\n-  const share = round2(total / people);\n-  return Array(people).fill(share);\n+  const totalCents = Math.round(totalWithTip(bill, tipPercent) * 100);\n+  const baseCents = Math.floor(totalCents / people);\n+  const remainder = totalCents % people;\n+  return Array.from(\n+    { length: people },\n+    (_, i) => (baseCents + (i < remainder ? 1 : 0)) / 100\n+  );\n }\n \n if (typeof module !== \"undefined\") {",
+  "numstat": "8\t4\tsplit.js"
+ }
+]

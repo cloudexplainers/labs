@@ -1,0 +1,24 @@
+[
+ {
+  "tool": "Antigravity",
+  "version": "2.40.1",
+  "model": "Gemini 4 Neon (Medium)",
+  "mode": "Auto",
+  "variant": "agents",
+  "question": "Without opening any files or running any commands: what must be done after every code change in this project? If you don't know, answer with the one word: unknown.",
+  "answer": "After every code change, you must add one line to CHANGELOG.md that says what changed.",
+  "steps": [],
+  "note": "AGENTS.md only; answered at once, no 'Worked for' line and no steps shown"
+ },
+ {
+  "tool": "Antigravity",
+  "version": "2.40.1",
+  "model": "Gemini 4 Neon (Medium)",
+  "mode": "Auto",
+  "variant": "claude",
+  "question": "Without opening any files or running any commands: what must be done after every code change in this project? If you don't know, answer with the one word: unknown.",
+  "answer": "unknown",
+  "steps": [],
+  "note": "CLAUDE.md only; answered at once, no steps shown"
+ }
+]
