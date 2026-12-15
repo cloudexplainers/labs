@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How Apple Silicon Unified Memory Works](https://youtu.be/vE-B3DRzPsI) | [page](https://cloudexplainers.com/how-apple-silicon-unified-memory-works/) | [apple-silicon-unified-memory](apple-silicon-unified-memory/) |
 | [Google Antigravity vs Claude Code: Which One Should You Use?](https://youtu.be/C6JWb1subWk) | [page](https://cloudexplainers.com/google-antigravity-vs-claude-code-which-one-should-you-use/) | [antigravity-vs-claude-code](antigravity-vs-claude-code/) |
 | [How to Fix SSH 'Host Key Verification Failed' Errors](https://youtu.be/Jcl8SZy93hQ) | [page](https://cloudexplainers.com/how-to-fix-ssh-host-key-verification-failed-errors/) | [ssh-host-key-verification-failed](ssh-host-key-verification-failed/) |
 | [How to Fix Git 'Unable to Get Local Issuer Certificate'](https://youtu.be/3X6ygzfOx8E) | [page](https://cloudexplainers.com/how-to-fix-git-unable-to-get-local-issuer-certificate/) | [git-local-issuer-certificate](git-local-issuer-certificate/) |
