@@ -1,0 +1,14 @@
+# Reproducible MacBook developer setup Brewfile
+# Install everything on a new Mac with: brew bundle install --file=Brewfile
+# Verify all dependencies are present:  brew bundle check --no-upgrade --file=Brewfile
+
+# Core developer CLI tools & runtimes
+brew "gh"
+brew "gitleaks"
+brew "node"
+brew "python@3.15"
+brew "sqlite"
+brew "uv"
+
+# Desktop developer apps
+cask "docker-desktop"

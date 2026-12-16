@@ -1,0 +1,8 @@
+# ~/.ssh/config — macOS Keychain integration for Ed25519 GitHub keys
+Host github.com
+  HostName github.com
+  User git
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes

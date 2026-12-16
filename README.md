@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [MacBook Setup for Developers: Full Tutorial for Beginners](https://youtu.be/nFcexE0AW3k) | [page](https://cloudexplainers.com/macbook-setup-for-developers-full-tutorial-for-beginners/) | [macbook-setup-developers-tutorial](macbook-setup-developers-tutorial/) |
 | [How Apple Silicon Unified Memory Works](https://youtu.be/vE-B3DRzPsI) | [page](https://cloudexplainers.com/how-apple-silicon-unified-memory-works/) | [apple-silicon-unified-memory](apple-silicon-unified-memory/) |
 | [Google Antigravity vs Claude Code: Which One Should You Use?](https://youtu.be/C6JWb1subWk) | [page](https://cloudexplainers.com/google-antigravity-vs-claude-code-which-one-should-you-use/) | [antigravity-vs-claude-code](antigravity-vs-claude-code/) |
 | [How to Fix SSH 'Host Key Verification Failed' Errors](https://youtu.be/Jcl8SZy93hQ) | [page](https://cloudexplainers.com/how-to-fix-ssh-host-key-verification-failed-errors/) | [ssh-host-key-verification-failed](ssh-host-key-verification-failed/) |
