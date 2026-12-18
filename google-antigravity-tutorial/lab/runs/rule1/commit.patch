@@ -1,0 +1,195 @@
+commit 6b2a728558b1a07be5d7ef4040b1260a4ca43679
+Author: Lab <lab@example.invalid>
+Date:   Thu Dec 17 18:07:46 2026 -0500
+
+    feat: show big-batch two-pan tip above 8 servings
+
+diff --git a/app.js b/app.js
+index f1d47ed..87ecf7a 100644
+--- a/app.js
++++ b/app.js
+@@ -77,6 +77,7 @@
+   const scaleBadgeEl = document.getElementById('scale-badge');
+   const feedbackEl = document.getElementById('servings-feedback');
+   const ingredientsListEl = document.getElementById('ingredients-list');
++  const batchTipEl = document.getElementById('batch-tip');
+   const inlineIngredientEls = document.querySelectorAll('[data-ingredient]');
+   const inlineYieldEls = document.querySelectorAll('[data-yield]');
+ 
+@@ -152,6 +153,15 @@
+ 
+     ingredientsListEl.replaceChildren(fragment);
+ 
++    // Show or hide the big-batch tip under ingredients
++    if (scaled.batchTip) {
++      batchTipEl.textContent = scaled.batchTip;
++      batchTipEl.hidden = false;
++    } else {
++      batchTipEl.textContent = '';
++      batchTipEl.hidden = true;
++    }
++
+     // Update inline amounts inside directions
+     for (const el of inlineIngredientEls) {
+       const ingredient = byId.get(el.dataset.ingredient);
+diff --git a/index.html b/index.html
+index 9ec5cd7..cfcdb69 100644
+--- a/index.html
++++ b/index.html
+@@ -86,6 +86,13 @@
+           <section class="ingredients-section" aria-labelledby="ingredients-heading">
+             <h2 id="ingredients-heading">Ingredients</h2>
+             <ul id="ingredients-list" class="ingredients-list"></ul>
++            <p
++              id="batch-tip"
++              class="batch-tip"
++              role="status"
++              aria-live="polite"
++              hidden
++            ></p>
+           </section>
+ 
+           <section class="directions-section" aria-labelledby="directions-heading">
+diff --git a/scale.js b/scale.js
+index 5eccc8d..edc82c5 100644
+--- a/scale.js
++++ b/scale.js
+@@ -13,6 +13,8 @@ const COMMON_FRACTIONS = [
+ ];
+ 
+ const FRACTION_TOLERANCE = 0.01;
++const BIG_BATCH_SERVINGS_THRESHOLD = 8;
++const BIG_BATCH_TIP = 'Big batch: use two pans.';
+ 
+ function assertFiniteNumber(value, name) {
+   if (typeof value !== 'number' || !Number.isFinite(value)) {
+@@ -120,6 +122,23 @@ function formatUnit(amount, singular = '', plural = '') {
+   return amount > 0 && amount <= 1 + 1e-9 ? singular : plural;
+ }
+ 
++/**
++ * Returns a batch-size tip when servings exceed the single-pan threshold,
++ * or null otherwise.
++ *
++ * @param {number} servings
++ * @returns {string | null}
++ */
++function getBatchTip(servings) {
++  assertFiniteNumber(servings, 'servings');
++
++  if (servings <= 0) {
++    throw new RangeError('servings must be greater than zero');
++  }
++
++  return servings > BIG_BATCH_SERVINGS_THRESHOLD ? BIG_BATCH_TIP : null;
++}
++
+ /**
+  * Scales an entire recipe without mutating the original recipe object.
+  *
+@@ -185,6 +204,7 @@ function scaleRecipe(recipe, targetServings) {
+     scaleFactor,
+     yield: scaledYield,
+     ingredients,
++    batchTip: getBatchTip(targetServings),
+   };
+ }
+ 
+@@ -193,6 +213,7 @@ if (typeof module !== 'undefined' && module.exports) {
+     scaleAmount,
+     formatAmount,
+     formatUnit,
++    getBatchTip,
+     scaleRecipe,
+   };
+ } else {
+@@ -200,6 +221,7 @@ if (typeof module !== 'undefined' && module.exports) {
+     scaleAmount,
+     formatAmount,
+     formatUnit,
++    getBatchTip,
+     scaleRecipe,
+   };
+ }
+diff --git a/scale.test.js b/scale.test.js
+index 6c02e4d..75af54d 100644
+--- a/scale.test.js
++++ b/scale.test.js
+@@ -6,6 +6,7 @@ const {
+   scaleAmount,
+   formatAmount,
+   formatUnit,
++  getBatchTip,
+   scaleRecipe,
+ } = require('./scale.js');
+ 
+@@ -119,6 +120,27 @@ describe('formatUnit', () => {
+   });
+ });
+ 
++describe('getBatchTip', () => {
++  it('returns null at or below 8 servings', () => {
++    assert.equal(getBatchTip(1), null);
++    assert.equal(getBatchTip(2), null);
++    assert.equal(getBatchTip(8), null);
++  });
++
++  it('returns the big-batch tip when servings go above 8', () => {
++    assert.equal(getBatchTip(8.5), 'Big batch: use two pans.');
++    assert.equal(getBatchTip(9), 'Big batch: use two pans.');
++    assert.equal(getBatchTip(16), 'Big batch: use two pans.');
++  });
++
++  it('throws RangeError for non-positive or non-finite servings', () => {
++    assert.throws(() => getBatchTip(0), RangeError);
++    assert.throws(() => getBatchTip(-4), RangeError);
++    assert.throws(() => getBatchTip(NaN), RangeError);
++    assert.throws(() => getBatchTip(Infinity), RangeError);
++  });
++});
++
+ describe('scaleRecipe', () => {
+   const samplePancakes = {
+     title: 'Classic Fluffy Pancakes',
+@@ -188,6 +210,14 @@ describe('scaleRecipe', () => {
+     assert.equal(scaled.ingredients[3].formattedAmount, '2 1/4');
+   });
+ 
++  it('includes the big-batch tip only when servings exceed 8', () => {
++    assert.equal(scaleRecipe(samplePancakes, 8).batchTip, null);
++    assert.equal(
++      scaleRecipe(samplePancakes, 9).batchTip,
++      'Big batch: use two pans.'
++    );
++  });
++
+   it('throws on invalid recipe inputs', () => {
+     assert.throws(() => scaleRecipe(null, 2), TypeError);
+     assert.throws(() => scaleRecipe({ baseServings: 2 }, 2), TypeError);
+diff --git a/styles.css b/styles.css
+index 7a09412..14e7f79 100644
+--- a/styles.css
++++ b/styles.css
+@@ -288,6 +288,22 @@ body {
+   color: var(--text-muted);
+ }
+ 
++.batch-tip {
++  margin: 1rem 0 0;
++  padding: 0.75rem 1rem;
++  border-radius: var(--radius-sm);
++  border: 1px solid var(--border);
++  border-left: 3px solid var(--accent);
++  background: var(--accent-soft);
++  color: var(--text);
++  font-size: 0.92rem;
++  font-weight: 500;
++}
++
++.batch-tip[hidden] {
++  display: none;
++}
++
+ .directions-list {
+   margin: 0;
+   padding-left: 1.25rem;

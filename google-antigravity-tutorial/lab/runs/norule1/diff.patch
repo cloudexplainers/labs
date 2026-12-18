@@ -1,0 +1,72 @@
+diff --git a/app.js b/app.js
+index f1d47ed..7dcfac2 100644
+--- a/app.js
++++ b/app.js
+@@ -5,6 +5,7 @@
+ 
+   const MIN_SERVINGS = 1;
+   const MAX_SERVINGS = 100;
++  const BIG_BATCH_THRESHOLD = 8;
+ 
+   const PANCAKE_RECIPE = {
+     title: 'Classic Fluffy Pancakes',
+@@ -77,6 +78,7 @@
+   const scaleBadgeEl = document.getElementById('scale-badge');
+   const feedbackEl = document.getElementById('servings-feedback');
+   const ingredientsListEl = document.getElementById('ingredients-list');
++  const bigBatchTipEl = document.getElementById('big-batch-tip');
+   const inlineIngredientEls = document.querySelectorAll('[data-ingredient]');
+   const inlineYieldEls = document.querySelectorAll('[data-yield]');
+ 
+@@ -152,6 +154,9 @@
+ 
+     ingredientsListEl.replaceChildren(fragment);
+ 
++    // Show big-batch tip when servings exceed threshold
++    bigBatchTipEl.hidden = servings <= BIG_BATCH_THRESHOLD;
++
+     // Update inline amounts inside directions
+     for (const el of inlineIngredientEls) {
+       const ingredient = byId.get(el.dataset.ingredient);
+diff --git a/index.html b/index.html
+index 9ec5cd7..78571e7 100644
+--- a/index.html
++++ b/index.html
+@@ -86,6 +86,11 @@
+           <section class="ingredients-section" aria-labelledby="ingredients-heading">
+             <h2 id="ingredients-heading">Ingredients</h2>
+             <ul id="ingredients-list" class="ingredients-list"></ul>
++            <div role="status" aria-live="polite">
++              <p id="big-batch-tip" class="batch-tip" hidden>
++                <strong>Big batch:</strong> use two pans.
++              </p>
++            </div>
+           </section>
+ 
+           <section class="directions-section" aria-labelledby="directions-heading">
+diff --git a/styles.css b/styles.css
+index 7a09412..ca14566 100644
+--- a/styles.css
++++ b/styles.css
+@@ -288,6 +288,21 @@ body {
+   color: var(--text-muted);
+ }
+ 
++.batch-tip {
++  margin: 1rem 0 0;
++  padding: 0.75rem 1rem;
++  border-radius: var(--radius-sm);
++  border-left: 3px solid var(--accent);
++  background: var(--accent-soft);
++  color: var(--text);
++  font-size: 0.9rem;
++  line-height: 1.45;
++}
++
++.batch-tip[hidden] {
++  display: none;
++}
++
+ .directions-list {
+   margin: 0;
+   padding-left: 1.25rem;

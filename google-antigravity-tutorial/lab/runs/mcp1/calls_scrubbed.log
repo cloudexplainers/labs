@@ -1,0 +1,5 @@
+2026-12-17T18:12:59 server/discover {"_meta": {"io.modelcontextprotocol/clientCapabilities": {"extensions": {"com.google.antigravity/ui": {"entrypoints": ["aux_
+2026-12-17T18:12:59 initialize {"clientInfo": {"name": "antigravity-client", "version": "v1.0.0"}, "protocolVersion": "2025-11-25", "capabilities": {"extensions
+2026-12-17T18:12:59 notifications/initialized {}
+2026-12-17T18:12:59 tools/list {}
+2026-12-17T18:14:05 tools/call {"_meta": {"antigravity.google/artifacts_dir": "/Users/<user>/.gemini/antigravity/brain/102fa1f6-5cfd-4b86-a47f-a47966a533a3", "a

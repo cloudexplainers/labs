@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classic Fluffy Pancakes — Recipe Scaler</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="scale.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <article class="recipe-card" aria-labelledby="recipe-title">
+        <header class="recipe-header">
+          <p class="eyebrow">Breakfast Classic</p>
+          <h1 id="recipe-title">Classic Fluffy Pancakes</h1>
+          <p class="subtitle">
+            Light, golden griddle cakes with tender centers and crisp edges.
+            Adjust the servings below to scale every measurement automatically.
+          </p>
+
+          <dl class="meta-strip">
+            <div class="meta-item">
+              <dt>Prep</dt>
+              <dd>10 min</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Cook</dt>
+              <dd>15 min</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Yield</dt>
+              <dd id="recipe-yield" aria-live="polite">6 pancakes</dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="scaler-bar" aria-label="Adjust servings">
+          <div class="scaler-control">
+            <label class="scaler-label" for="servings-input">Servings</label>
+            <div class="stepper">
+              <button
+                type="button"
+                id="decrease-servings"
+                class="stepper-btn"
+                aria-label="Decrease servings"
+              >
+                &minus;
+              </button>
+              <input
+                id="servings-input"
+                class="servings-input"
+                type="number"
+                min="1"
+                max="100"
+                step="1"
+                value="2"
+                inputmode="numeric"
+                aria-describedby="servings-feedback"
+              />
+              <button
+                type="button"
+                id="increase-servings"
+                class="stepper-btn"
+                aria-label="Increase servings"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="scaler-meta">
+            <span id="scale-badge" class="scale-badge" aria-live="polite">
+              Base recipe (2 servings)
+            </span>
+            <p
+              id="servings-feedback"
+              class="feedback-msg"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+        </section>
+
+        <div class="recipe-body">
+          <section class="ingredients-section" aria-labelledby="ingredients-heading">
+            <h2 id="ingredients-heading">Ingredients</h2>
+            <ul id="ingredients-list" class="ingredients-list"></ul>
+          </section>
+
+          <section class="directions-section" aria-labelledby="directions-heading">
+            <h2 id="directions-heading">Directions</h2>
+            <ol class="directions-list">
+              <li>
+                <strong>Mix dry ingredients:</strong> In a medium bowl, whisk
+                together the
+                <span class="inline-amount" data-ingredient="flour">1 cup</span>
+                flour,
+                <span class="inline-amount" data-ingredient="sugar">1 tbsp</span>
+                sugar,
+                <span class="inline-amount" data-ingredient="baking-powder">1 1/2 tsp</span>
+                baking powder, and
+                <span class="inline-amount" data-ingredient="salt">1/4 tsp</span>
+                salt.
+              </li>
+              <li>
+                <strong>Whisk wet ingredients:</strong> In a separate measuring
+                jug or bowl, whisk the
+                <span class="inline-amount" data-ingredient="milk">3/4 cup</span>
+                milk,
+                <span class="inline-amount" data-ingredient="egg">1 large egg</span>,
+                <span class="inline-amount" data-ingredient="butter">2 tbsp</span>
+                melted butter, and
+                <span class="inline-amount" data-ingredient="vanilla">1/2 tsp</span>
+                vanilla extract until combined.
+              </li>
+              <li>
+                <strong>Combine batter:</strong> Pour the wet ingredients into
+                the dry ingredients and stir gently until just combined. A few
+                small lumps are fine&mdash;avoid overmixing. Let the batter rest
+                for 5 minutes.
+              </li>
+              <li>
+                <strong>Cook pancakes:</strong> Heat a lightly buttered skillet
+                or griddle over medium heat. Scoop about 1/4 cup of batter per
+                pancake and cook 2&ndash;3 minutes until bubbles form on top and
+                the edges look set. Flip and cook 1&ndash;2 minutes more until
+                golden brown, yielding about
+                <span class="inline-amount" data-yield="true">6 pancakes</span>.
+              </li>
+            </ol>
+          </section>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

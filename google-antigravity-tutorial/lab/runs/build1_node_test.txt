@@ -1,0 +1,36 @@
+▶ scaleAmount
+  ✔ returns the original amount when servings are unchanged (0.244542ms)
+  ✔ scales up cleanly for whole multiples (0.034625ms)
+  ✔ scales down cleanly (0.025292ms)
+  ✔ handles odd ratios and avoids floating-point noise (0.028583ms)
+  ✔ allows zero ingredient amount (0.025041ms)
+  ✔ throws RangeError for invalid inputs (0.150708ms)
+✔ scaleAmount (0.890292ms)
+▶ formatAmount
+  ✔ formats zero and whole numbers (0.074583ms)
+  ✔ formats common kitchen fractions (0.045875ms)
+  ✔ formats mixed numbers (0.03225ms)
+  ✔ rounds values very close to whole numbers (0.033292ms)
+  ✔ falls back to clean decimals when not near a standard fraction (0.031625ms)
+  ✔ preserves tiny positive values without rounding them to zero (0.015292ms)
+  ✔ throws RangeError for negative or non-finite values (0.029875ms)
+✔ formatAmount (0.366625ms)
+▶ formatUnit
+  ✔ uses singular for amounts between 0 and 1 inclusive (0.028459ms)
+  ✔ uses plural for amounts above 1 or equal to 0 (0.015209ms)
+  ✔ keeps abbreviations unchanged when no plural is provided (0.016625ms)
+✔ formatUnit (0.111166ms)
+▶ scaleRecipe
+  ✔ scales every ingredient and yield without mutating the original recipe (0.082167ms)
+  ✔ scales down to 1 serving with kitchen fractions (0.024167ms)
+  ✔ scales to 3 servings cleanly (0.023416ms)
+  ✔ throws on invalid recipe inputs (0.025792ms)
+✔ scaleRecipe (0.184375ms)
+ℹ tests 20
+ℹ suites 4
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.595084
