@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [K3s vs Kubernetes: What's the Difference?](https://youtu.be/41VqkoE9VTU) | [page](https://cloudexplainers.com/k3s-vs-kubernetes-what-s-the-difference/) | [k3s-vs-kubernetes](k3s-vs-kubernetes/) |
 | [Google Antigravity: Full Tutorial for Beginners](https://youtu.be/sZQ1TuDMDmo) | [page](https://cloudexplainers.com/google-antigravity-full-tutorial-for-beginners/) | [google-antigravity-tutorial](google-antigravity-tutorial/) |
 | [Terraform vs Ansible: Which One Should You Use?](https://youtu.be/4PyNJUUxuGE) | [page](https://cloudexplainers.com/terraform-vs-ansible-which-one-should-you-use/) | [terraform-vs-ansible](terraform-vs-ansible/) |
 | [How to Fix SSH 'Connection Timed Out' Errors](https://youtu.be/6F4RJaDEf8M) | [page](https://cloudexplainers.com/how-to-fix-ssh-connection-timed-out-errors/) | [ssh-connection-timed-out](ssh-connection-timed-out/) |
