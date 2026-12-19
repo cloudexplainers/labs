@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Why Your LLM Forgets the Start of a Long Chat](https://youtu.be/UNgK_6_14rA) | [page](https://cloudexplainers.com/why-your-llm-forgets-the-start-of-a-long-chat/) | [llm-forgets-long-chat](llm-forgets-long-chat/) |
 | [How to Fix Python JSONDecodeError: Expecting Value](https://youtu.be/gu3xgXNdFOI) | [page](https://cloudexplainers.com/how-to-fix-python-jsondecodeerror-expecting-value/) | [python-jsondecodeerror-expecting-value](python-jsondecodeerror-expecting-value/) |
 | [K3s vs Kubernetes: What's the Difference?](https://youtu.be/41VqkoE9VTU) | [page](https://cloudexplainers.com/k3s-vs-kubernetes-what-s-the-difference/) | [k3s-vs-kubernetes](k3s-vs-kubernetes/) |
 | [Google Antigravity: Full Tutorial for Beginners](https://youtu.be/sZQ1TuDMDmo) | [page](https://cloudexplainers.com/google-antigravity-full-tutorial-for-beginners/) | [google-antigravity-tutorial](google-antigravity-tutorial/) |

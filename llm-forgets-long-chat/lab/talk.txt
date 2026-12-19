@@ -1,0 +1,98 @@
+Rules for this project: our database is PostgreSQL on port 5439. Never use SQLite. Just say OK.
+--
+Write an HTML form with one text box for a task and an Add button.
+--
+Give that Add button a green background in CSS.
+--
+Center the form on the page with CSS.
+--
+Write a JavaScript function that stops the form when the text box is empty.
+--
+What does preventDefault do? Two sentences.
+--
+Write a git commit message for the empty-form check.
+--
+Which HTTP status code means "created"? One line.
+--
+Write a Python function that turns a title like "Buy Milk" into "buy-milk".
+--
+Write two pytest tests for that function.
+--
+Two tests fail. What is wrong?
+============================= test session starts ==============================
+platform linux -- Python 3.13.11, pytest-9.0.2, pluggy-1.6.0
+rootdir: /home/dev/todo
+collected 4 items
+
+test_slug.py .F.F                                                        [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_extra_spaces _______________________________
+
+    def test_extra_spaces():
+>       assert slug("  Buy  Milk ") == "buy-milk"
+E       AssertionError: assert '--buy--milk-' == 'buy-milk'
+E
+E         - buy-milk
+E         + --buy--milk-
+
+test_slug.py:11: AssertionError
+_______________________________ test_punctuation _______________________________
+
+    def test_punctuation():
+>       assert slug("Buy milk!") == "buy-milk"
+E       AssertionError: assert 'buy-milk!' == 'buy-milk'
+E
+E         - buy-milk
+E         + buy-milk!
+E         ?         +
+
+test_slug.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED test_slug.py::test_extra_spaces - AssertionError: assert '--buy--milk-' == 'buy-milk'
+FAILED test_slug.py::test_punctuation - AssertionError: assert 'buy-milk!' == 'buy-milk'
+========================= 2 failed, 2 passed in 0.03s ==========================
+--
+How do I run only one of those tests?
+--
+Write a regex that matches a date like 2026-12-18.
+--
+Explain that regex piece by piece.
+--
+Write a Python function that says how many days are left until a date.
+--
+What happens in that function when the date is in the past?
+--
+Write a short README intro for a to-do app.
+--
+Add a "How to run it" section to that README.
+--
+Write CSS that puts a line through a finished task.
+--
+Make the page dark when the phone is in dark mode.
+--
+Write a .gitignore for a Python project.
+--
+Which page is slow? Here is the access log.
+192.168.1.20 - - [18/Dec/2026:09:14:02 +0000] "GET / HTTP/1.1" 200 5120 0.012
+192.168.1.20 - - [18/Dec/2026:09:14:03 +0000] "GET /static/style.css HTTP/1.1" 200 1834 0.003
+192.168.1.31 - - [18/Dec/2026:09:14:09 +0000] "GET /tasks HTTP/1.1" 200 9216 0.041
+192.168.1.31 - - [18/Dec/2026:09:14:15 +0000] "POST /tasks HTTP/1.1" 201 312 0.038
+192.168.1.20 - - [18/Dec/2026:09:14:21 +0000] "GET /report HTTP/1.1" 200 48211 4.871
+192.168.1.44 - - [18/Dec/2026:09:14:30 +0000] "GET / HTTP/1.1" 200 5120 0.011
+192.168.1.44 - - [18/Dec/2026:09:14:33 +0000] "GET /tasks HTTP/1.1" 200 9216 0.044
+192.168.1.44 - - [18/Dec/2026:09:14:41 +0000] "GET /report HTTP/1.1" 200 48211 4.902
+192.168.1.20 - - [18/Dec/2026:09:14:52 +0000] "PUT /tasks/7 HTTP/1.1" 200 298 0.036
+192.168.1.31 - - [18/Dec/2026:09:15:04 +0000] "GET /static/style.css HTTP/1.1" 304 0 0.002
+192.168.1.31 - - [18/Dec/2026:09:15:10 +0000] "GET /login HTTP/1.1" 200 2210 0.015
+192.168.1.31 - - [18/Dec/2026:09:15:18 +0000] "POST /login HTTP/1.1" 302 0 0.212
+--
+What is the difference between git pull and git fetch?
+--
+Write a Python line that logs an error with the time.
+--
+Turn a Python list of task names into an HTML list.
+--
+Why should text from users be escaped in HTML? Two sentences.
+--
+Write a bash line that counts the Python files in a folder.

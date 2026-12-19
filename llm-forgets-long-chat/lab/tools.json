@@ -1,0 +1,19 @@
+[
+  {"type": "function", "function": {"name": "read_file", "description": "Read a file from the project and return its text.",
+    "parameters": {"type": "object", "required": ["path"], "properties": {
+      "path": {"type": "string", "description": "Path of the file, from the project folder"},
+      "start_line": {"type": "integer", "description": "First line to return"},
+      "end_line": {"type": "integer", "description": "Last line to return"}}}}},
+  {"type": "function", "function": {"name": "write_file", "description": "Create a file, or replace its whole content.",
+    "parameters": {"type": "object", "required": ["path", "content"], "properties": {
+      "path": {"type": "string", "description": "Path of the file, from the project folder"},
+      "content": {"type": "string", "description": "The full new content of the file"}}}}},
+  {"type": "function", "function": {"name": "search_files", "description": "Find lines in the project that match a pattern.",
+    "parameters": {"type": "object", "required": ["pattern"], "properties": {
+      "pattern": {"type": "string", "description": "Text or regular expression to look for"},
+      "folder": {"type": "string", "description": "Only search in this folder"}}}}},
+  {"type": "function", "function": {"name": "run_command", "description": "Run a shell command in the project folder and return its output.",
+    "parameters": {"type": "object", "required": ["command"], "properties": {
+      "command": {"type": "string", "description": "The command to run"},
+      "timeout_seconds": {"type": "integer", "description": "Stop the command after this many seconds"}}}}}
+]

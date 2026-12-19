@@ -1,0 +1,4 @@
+What we are building: a small to-do web app in Python.
+Done: the add-task form, the empty-form check, dark mode, the slug function.
+Open: two failing slug tests (extra spaces, punctuation), and the slow /report page (about 4.9 seconds).
+Next: connect the app to the database.
