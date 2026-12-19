@@ -1,0 +1,25 @@
+# The speed test: both proxies get the same two CPU cores, the app and the load generator get others.
+# Access logs are off in both (Traefik's default), so neither pays for writing them.
+services:
+  nginx:
+    cpuset: "0,1"
+    volumes:
+      - ./bench-nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./static:/usr/share/nginx/html:ro
+  traefik:
+    cpuset: "0,1"
+  api:
+    cpuset: "2-5"
+  files:                             # Traefik has no file server, so a page needs one behind it
+    image: nginx:1.30-alpine
+    cpuset: "2-5"
+    volumes:
+      - ./bench-nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./static:/usr/share/nginx/html:ro
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.files.rule=Path(`/page.html`)
+  bench:
+    image: wrk
+    build: ./wrk
+    cpuset: "6-11"

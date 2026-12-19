@@ -1,0 +1,4 @@
+# A second app next to the API, so one deploy replaces two containers: docker compose -f docker-compose.yml -f web.yml
+services:
+  web:
+    image: nginx:1.30-alpine

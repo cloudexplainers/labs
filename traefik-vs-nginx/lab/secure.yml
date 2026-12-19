@@ -1,0 +1,33 @@
+# The locked-down Traefik: no Docker socket inside it, and a password on the dashboard.
+services:
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy:v0.4.2
+    environment:
+      CONTAINERS: 1                  # may list containers; every write is refused
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  traefik:
+    image: traefik:v3.8.3
+    command:
+      - --providers.docker
+      - --providers.docker.endpoint=tcp://socket-proxy:2375
+      - --providers.docker.exposedByDefault=false
+      - --entryPoints.web.address=:80
+      - --api=true
+    ports: ["8002:80"]
+    depends_on: [socket-proxy]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.dash.rule=Host(`dash.localhost`)
+      - traefik.http.routers.dash.service=api@internal
+      - traefik.http.routers.dash.middlewares=login
+      - traefik.http.services.dash.loadbalancer.server.port=8080
+      - traefik.http.middlewares.login.basicauth.users=${DASH_LOGIN}
+
+  api:
+    image: shop-api
+    build: ./api
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.api.rule=PathPrefix(`/api`)

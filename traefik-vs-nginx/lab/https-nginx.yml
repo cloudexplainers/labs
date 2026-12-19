@@ -1,0 +1,26 @@
+# HTTPS with Nginx's own ACME module (shipped in the 1.30 image). Pebble stands in for Let's Encrypt, as above.
+name: https-nginx
+services:
+  nginx:
+    image: nginx:1.30-alpine
+    ports: ["9443:443"]
+    volumes:
+      - ./nginx-https.conf:/etc/nginx/nginx.conf:ro
+      - ./tls/ca.pem:/ca.pem:ro
+      - acme:/var/lib/nginx/acme
+    depends_on: [api, pebble]
+    networks: {default: {aliases: [shop.test]}}
+
+  api:
+    image: shop-api
+    container_name: shop-api-1
+
+  pebble:
+    image: ghcr.io/letsencrypt/pebble:2.10.0
+    command: ["-config", "/conf/pebble.json"]
+    environment: {PEBBLE_WFE_NONCEREJECT: "0", PEBBLE_VA_NOSLEEP: "1"}
+    ports: ["15000:15000"]
+    volumes: ["./tls/pebble.json:/conf/pebble.json:ro"]
+
+volumes:
+  acme:

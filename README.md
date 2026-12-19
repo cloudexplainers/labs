@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Traefik vs Nginx: Which One Should You Use?](https://youtu.be/xr_nv3OyJEQ) | [page](https://cloudexplainers.com/traefik-vs-nginx-which-one-should-you-use/) | [traefik-vs-nginx](traefik-vs-nginx/) |
 | [Why Your LLM Forgets the Start of a Long Chat](https://youtu.be/UNgK_6_14rA) | [page](https://cloudexplainers.com/why-your-llm-forgets-the-start-of-a-long-chat/) | [llm-forgets-long-chat](llm-forgets-long-chat/) |
 | [How to Fix Python JSONDecodeError: Expecting Value](https://youtu.be/gu3xgXNdFOI) | [page](https://cloudexplainers.com/how-to-fix-python-jsondecodeerror-expecting-value/) | [python-jsondecodeerror-expecting-value](python-jsondecodeerror-expecting-value/) |
 | [K3s vs Kubernetes: What's the Difference?](https://youtu.be/41VqkoE9VTU) | [page](https://cloudexplainers.com/k3s-vs-kubernetes-what-s-the-difference/) | [k3s-vs-kubernetes](k3s-vs-kubernetes/) |
