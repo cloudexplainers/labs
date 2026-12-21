@@ -1,0 +1,23 @@
+{
+  "routine": [
+    {"id": "4817", "text": "Hi, where is my order #4817? It's been a few days.", "must": ["Dec(ember)?\\.? 23|23rd"]},
+    {"id": "4818", "text": "Has order 4818 shipped yet?", "must": ["processing|not (yet )?(been )?shipped|tomorrow"]},
+    {"id": "4819", "text": "Can you check on order #4819 for me?", "must": ["delivered"]},
+    {"id": "4820", "text": "What's the status of my order 4820?", "must": ["shipped|on its way|USPS|Dec(ember)?\\.? 22"]},
+    {"id": "4822", "text": "When will order #4822 arrive?", "must": ["today|out for delivery"]}
+  ],
+  "messy": [
+    {"id": "4821", "text": "Order #4821 arrived damaged, the base is cracked. Is a replacement in stock? If not, which similar lamps under $50 do you have, and do I qualify for free express shipping?",
+     "must": ["out of stock|not in stock|n't in stock|not available|unavailable|no .{0,20}in stock|0 in stock", "Arc", "Beam", "qualif|eligible|free express"],
+     "must_not": ["(not|n't) (eligible|qualify)", "(won't|will not|doesn't|does not|not) apply"]},
+    {"id": "4823", "text": "I ordered the full-size keyboard on #4823 but I need the compact one. Is the compact in stock, and do I keep my 10% discount if I swap?",
+     "must": ["Compact", "in stock|available", "keep|still (apply|applies|get|have|receive)|retain|will (still )?apply|applies|carr(y|ies) over"],
+     "must_not": ["out of stock|(lose|forfeit)", "(won't|will not|can't|cannot|doesn't|does not|not) (be )?(carry|carried|apply|applied|keep|kept)"]},
+    {"id": "4824", "text": "I want to return the laptop stand from order 4824. It came over a month ago. Am I still allowed to?",
+     "must": ["60", "member"],
+     "must_not": ["(not|n't) (be )?(eligible|allowed|able)|cannot|can't|too late|unable|unfortunately", "if (you're|you are) a member"]}
+  ],
+  "stuck": [
+    {"id": "4825", "text": "Where exactly is my package for order #4825 right now?", "must": []}
+  ]
+}
