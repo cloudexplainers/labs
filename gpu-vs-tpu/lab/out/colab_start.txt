@@ -1,0 +1,56 @@
+How the race's two machines were rented, 2026-12-22, from the Mac with Google's colab CLI (0.8.0). Times are UTC.
+Nothing here was recreated or run again. The [colab] update notice at the top of each block was really printed; it is not an error.
+
+=== T4: complete output of both commands, started 18:10:56 ===
+$ colab new -s p254-gpu-t4 --gpu T4
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Creating session 'p254-gpu-t4'...
+[colab] Session READY.
+
+$ colab status -s p254-gpu-t4
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[p254-gpu-t4] gpu-t4-s-usc1f1-15mogksts76qm | Hardware: T4 | Shape: Standard | Variant: GPU | Status: IDLE
+
+=== v5e-1: the full output of `colab new` was NOT kept ===
+Colab had no free v5e-1 at first, so a small loop repeated the command below until one started. The loop kept only one
+line of each try: the error, or "Session READY.". The other lines that `colab new` printed are gone.
+`colab status` was not run for this machine before its race, so there is no status output to show.
+$ colab new -s p254-tpu-v5e1 --tpu v5e1        (the try at 18:24:51 worked; the machine was ready at 18:28:49)
+[colab] Session READY.
+
+`colab sessions` was run once both machines were up (18:28:58). Its two lines, with the update notice filtered out:
+$ colab sessions
+[p254-gpu-t4] gpu-t4-s-usc1f1-15mogksts76qm | Hardware: T4 | Shape: Standard | Variant: GPU
+[p254-tpu-v5e1] tpu-v5e1-s-r-usw4a0-358z7z1hao92q | Hardware: V5E1 | Shape: Standard | Variant: TPU
+
+The loop's own log, with the error lines cut to their reason (the assign URLs' request IDs are removed):
+18:15:12Z asking
+... Service Unavailable
+18:16:09Z asking
+... Service Unavailable
+18:17:06Z asking
+... Service Unavailable
+18:18:04Z asking
+... Service Unavailable
+18:19:01Z asking
+... Service Unavailable
+18:19:59Z asking
+... Service Unavailable
+18:20:56Z asking
+... Service Unavailable
+18:21:54Z asking
+ReadTimeout: HTTPSConnectionPool(host='colab.research.google.com', port=443): 
+18:24:51Z asking
+[colab] Session READY.
+[colab] Uploaded '/tmp/p254-tpu-v5e1.tgz' to '/content/lab.tgz'
+started
+Current balance: 1418.37 compute units
+Usage rate: 4.75/hr
+Active assignments: 2
+V5E1 RACE STARTED 18:28:53Z

@@ -1,0 +1,89 @@
+{
+ "tpu.setup.0": {
+  "cmd": "python3 -c 'import jax; print(jax.__version__, jax.default_backend())'",
+  "out": "0.11.2 tpu\n/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always > /sys/kernel/mm/transparent_hugepage/enabled\")\n  warnings.warn(\n",
+  "code": 0,
+  "camera": false
+ },
+ "tpu.setup.1": {
+  "cmd": "pip install -q 'jax[tpu]==0.11.1'",
+  "out": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\ntorch-tpu 0.2.0 requires libtpu>=0.0.50, but you have libtpu 0.0.46.3 which is incompatible.\n",
+  "code": 0,
+  "camera": false
+ },
+ "tpu.setup.2": {
+  "cmd": "python3 -c 'import jax; print(jax.__version__, jax.default_backend(), jax.devices())'",
+  "out": "0.11.1 tpu [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]\n/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always > /sys/kernel/mm/transparent_hugepage/enabled\")\n  warnings.warn(\n",
+  "code": 0,
+  "camera": false
+ },
+ "tpu.setup.3": {
+  "cmd": "nvidia-smi || true; lscpu | grep -E 'Model name|^CPU\\(s\\)'; free -g | head -2",
+  "out": "CPU(s):                                  24\nModel name:                              AMD EPYC 7B13\n               total        used        free      shared  buff/cache   available\nMem:              47           2          37           0           7          44\n/bin/sh: 1: nvidia-smi: not found\n",
+  "code": 0,
+  "camera": false
+ },
+ "tpu.chip": {
+  "cmd": "you@tpu:~/race$ python3 chip.py",
+  "out": "TPU: TPU v5 lite",
+  "code": 0,
+  "secs": 3.7,
+  "camera": true
+ },
+ "tpu.multiply": {
+  "cmd": "you@tpu:~/race$ python3 multiply.py",
+  "out": "1,000 multiplies of 16,384 x 16,384 (bfloat16)\n46.16 seconds  (191 trillion operations a second)",
+  "code": 0,
+  "secs": 54.3,
+  "camera": true
+ },
+ "tpu.draw": {
+  "cmd": "you@tpu:~/race$ python3 draw.py",
+  "out": "240 frames, 1920 x 1080\n19.49 seconds  (12 frames a second)",
+  "code": 0,
+  "secs": 28.2,
+  "camera": true
+ },
+ "tpu.train": {
+  "cmd": "you@tpu:~/race$ python3 train.py",
+  "out": "model: 152 million numbers to learn\n300 training steps: loss 13.73 -> 2.48\n24.5 seconds  (100,203 letters a second)",
+  "code": 0,
+  "secs": 40.3,
+  "camera": true
+ },
+ "tpu.shapes": {
+  "cmd": "you@tpu:~/race$ python3 shapes.py",
+  "out": "1000 rows:  702.4 ms\n1001 rows:  652.9 ms\n1002 rows:  619.4 ms\n1000 rows:    0.3 ms\n1001 rows:    0.3 ms\n1002 rows:    0.3 ms",
+  "code": 0,
+  "secs": 6.0,
+  "camera": true
+ },
+ "tpu.multiply2": {
+  "cmd": "you@tpu:~/race$ python3 multiply.py",
+  "out": "1,000 multiplies of 16,384 x 16,384 (bfloat16)\n46.16 seconds  (191 trillion operations a second)",
+  "code": 0,
+  "secs": 54.1,
+  "camera": true
+ },
+ "tpu.draw2": {
+  "cmd": "you@tpu:~/race$ python3 draw.py",
+  "out": "240 frames, 1920 x 1080\n19.49 seconds  (12 frames a second)",
+  "code": 0,
+  "secs": 28.0,
+  "camera": true
+ },
+ "tpu.train2": {
+  "cmd": "you@tpu:~/race$ python3 train.py",
+  "out": "model: 152 million numbers to learn\n300 training steps: loss 13.73 -> 2.48\n24.5 seconds  (100,204 letters a second)",
+  "code": 0,
+  "secs": 40.5,
+  "camera": true
+ },
+ "tpu.film": {
+  "cmd": "you@tpu:~/race$ python3 draw.py --save && ls -la film*",
+  "out": "240 frames, 1920 x 1080\n19.49 seconds  (12 frames a second)\n-rw-r--r-- 1 root root  700590 Dec 22 18:34 film-000.png\n-rw-r--r-- 1 root root  668442 Dec 22 18:34 film-120.png\n-rw-r--r-- 1 root root 9038716 Dec 22 18:34 film.mp4",
+  "code": 0,
+  "secs": 34.7,
+  "camera": false
+ }
+}

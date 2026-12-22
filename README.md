@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [GPU vs TPU: What's the Difference?](https://youtu.be/Ja_FZL784RM) | [page](https://cloudexplainers.com/gpu-vs-tpu-what-s-the-difference/) | [gpu-vs-tpu](gpu-vs-tpu/) |
 | [Linux vs macOS: Which One Should You Use?](https://youtu.be/9vm9ubRhoH4) | [page](https://cloudexplainers.com/linux-vs-macos-which-one-should-you-use/) | [linux-vs-macos](linux-vs-macos/) |
 | [Every Git Branching Strategy You Actually Need](https://youtu.be/t2HHbLLIeek) | [page](https://cloudexplainers.com/every-git-branching-strategy-you-actually-need/) | [git-branching-strategies](git-branching-strategies/) |
 | [n8n: Full Tutorial for Beginners](https://youtu.be/IWpmnB5L8EU) | [page](https://cloudexplainers.com/n8n-full-tutorial-for-beginners/) | [n8n-tutorial](n8n-tutorial/) |

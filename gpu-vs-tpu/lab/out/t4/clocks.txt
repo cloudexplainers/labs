@@ -1,0 +1,28 @@
+T4 clock and power during the race, read on the Colab machine with nvidia-smi. Times are UTC, 2026-12-22.
+0x0000000000000004 in the last column is nvidia-smi's "SW Power Cap": the chip is slowed to stay inside its power limit.
+
+=== Round 1 again (multiply.py, the repeat run, already 4 min 45 s in): one reading every 3 seconds ===
+running on the chip: 04:45 python3 multiply.py
+$ nvidia-smi --query-gpu=name,clocks.sm,clocks.max.sm,power.draw,power.limit,temperature.gpu,clocks_throttle_reasons.active --format=csv
+time (UTC), name, clocks.current.sm [MHz], clocks.max.sm [MHz], power.draw [W], power.limit [W], temperature.gpu, clocks_event_reasons.active
+18:36:38, Tesla T4, 345 MHz, 1590 MHz, 66.33 W, 70.00 W, 75, 0x0000000000000004
+18:36:41, Tesla T4, 345 MHz, 1590 MHz, 62.11 W, 70.00 W, 75, 0x0000000000000004
+18:36:44, Tesla T4, 330 MHz, 1590 MHz, 58.83 W, 70.00 W, 74, 0x0000000000000004
+18:36:47, Tesla T4, 345 MHz, 1590 MHz, 66.81 W, 70.00 W, 75, 0x0000000000000004
+18:36:50, Tesla T4, 345 MHz, 1590 MHz, 66.52 W, 70.00 W, 75, 0x0000000000000004
+18:36:53, Tesla T4, 345 MHz, 1590 MHz, 65.45 W, 70.00 W, 75, 0x0000000000000004
+18:36:56, Tesla T4, 330 MHz, 1590 MHz, 54.00 W, 70.00 W, 74, 0x0000000000000004
+18:36:59, Tesla T4, 345 MHz, 1590 MHz, 66.91 W, 70.00 W, 75, 0x0000000000000004
+18:37:02, Tesla T4, 345 MHz, 1590 MHz, 66.72 W, 70.00 W, 75, 0x0000000000000004
+18:37:05, Tesla T4, 345 MHz, 1590 MHz, 66.42 W, 70.00 W, 75, 0x0000000000000004
+18:37:08, Tesla T4, 330 MHz, 1590 MHz, 54.69 W, 70.00 W, 74, 0x0000000000000004
+18:37:11, Tesla T4, 330 MHz, 1590 MHz, 59.12 W, 70.00 W, 75, 0x0000000000000004
+18:37:14, Tesla T4, 330 MHz, 1590 MHz, 54.20 W, 70.00 W, 75, 0x0000000000000004
+
+=== Two single readings earlier, with a longer query ===
+$ nvidia-smi --query-gpu=utilization.gpu,temperature.gpu,power.draw,clocks.sm,clocks.max.sm,clocks.mem,memory.used,clocks_event_reasons.active,clocks_event_reasons.sw_power_cap,clocks_event_reasons.hw_thermal_slowdown,clocks_event_reasons.sw_thermal_slowdown --format=csv
+utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.max.sm [MHz], clocks.current.memory [MHz], memory.used [MiB], clocks_event_reasons.active, clocks_event_reasons.sw_power_cap, clocks_event_reasons.hw_thermal_slowdown, clocks_event_reasons.sw_thermal_slowdown
+about 18:29:36, during train.py:
+100 %, 76, 67.06 W, 585 MHz, 1590 MHz, 5000 MHz, 13557 MiB, 0x0000000000000004, Active, Not Active, Not Active
+about 18:35:03, during the repeat of multiply.py:
+100 %, 75, 66.23 W, 345 MHz, 1590 MHz, 5000 MHz, 13547 MiB, 0x0000000000000004, Active, Not Active, Not Active

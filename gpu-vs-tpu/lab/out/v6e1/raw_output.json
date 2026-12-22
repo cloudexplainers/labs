@@ -1,0 +1,83 @@
+{
+ "tpu.setup.0": {
+  "cmd": "python3 -c 'import jax; print(jax.__version__, jax.default_backend())'",
+  "out": "0.11.2 tpu\n/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always > /sys/kernel/mm/transparent_hugepage/enabled\")\n  warnings.warn(\n",
+  "code": 0,
+  "camera": false
+ },
+ "tpu.setup.1": {
+  "cmd": "python3 -c 'import jax; print(jax.__version__, jax.default_backend(), jax.devices())'",
+  "out": "0.11.2 tpu [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]\n/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always > /sys/kernel/mm/transparent_hugepage/enabled\")\n  warnings.warn(\n",
+  "code": 0,
+  "camera": false
+ },
+ "tpu.setup.2": {
+  "cmd": "nvidia-smi || true; lscpu | grep -E 'Model name|^CPU\\(s\\)'; free -g | head -2",
+  "out": "CPU(s):                                  44\nModel name:                              AMD EPYC 9B14\n               total        used        free      shared  buff/cache   available\nMem:             172           3         167           0           3         169\n/bin/sh: 1: nvidia-smi: not found\n",
+  "code": 0,
+  "camera": false
+ },
+ "tpu.chip": {
+  "cmd": "you@tpu:~/race$ python3 chip.py",
+  "out": "TPU: TPU v6 lite",
+  "code": 0,
+  "secs": 4.2,
+  "camera": true
+ },
+ "tpu.multiply": {
+  "cmd": "you@tpu:~/race$ python3 multiply.py",
+  "out": "1,000 multiplies of 16,384 x 16,384 (bfloat16)\n12.34 seconds  (713 trillion operations a second)",
+  "code": 0,
+  "secs": 29.0,
+  "camera": true
+ },
+ "tpu.draw": {
+  "cmd": "you@tpu:~/race$ python3 draw.py",
+  "out": "240 frames, 1920 x 1080\n11.79 seconds  (20 frames a second)",
+  "code": 0,
+  "secs": 25.8,
+  "camera": true
+ },
+ "tpu.train": {
+  "cmd": "you@tpu:~/race$ python3 train.py",
+  "out": "model: 152 million numbers to learn\n300 training steps: loss 13.74 -> 2.48\n10.4 seconds  (237,213 letters a second)",
+  "code": 0,
+  "secs": 25.8,
+  "camera": true
+ },
+ "tpu.shapes": {
+  "cmd": "you@tpu:~/race$ python3 shapes.py",
+  "out": "1000 rows:  958.1 ms\n1001 rows:  879.4 ms\n1002 rows:  897.5 ms\n1000 rows:    0.2 ms\n1001 rows:    0.2 ms\n1002 rows:    0.2 ms",
+  "code": 0,
+  "secs": 7.4,
+  "camera": true
+ },
+ "tpu.multiply2": {
+  "cmd": "you@tpu:~/race$ python3 multiply.py",
+  "out": "1,000 multiplies of 16,384 x 16,384 (bfloat16)\n12.34 seconds  (713 trillion operations a second)",
+  "code": 0,
+  "secs": 29.6,
+  "camera": true
+ },
+ "tpu.draw2": {
+  "cmd": "you@tpu:~/race$ python3 draw.py",
+  "out": "240 frames, 1920 x 1080\n11.79 seconds  (20 frames a second)",
+  "code": 0,
+  "secs": 26.4,
+  "camera": true
+ },
+ "tpu.train2": {
+  "cmd": "you@tpu:~/race$ python3 train.py",
+  "out": "model: 152 million numbers to learn\n300 training steps: loss 13.74 -> 2.48\n10.4 seconds  (237,330 letters a second)",
+  "code": 0,
+  "secs": 26.1,
+  "camera": true
+ },
+ "tpu.film": {
+  "cmd": "you@tpu:~/race$ python3 draw.py --save && ls -la film*",
+  "out": "240 frames, 1920 x 1080\n11.79 seconds  (20 frames a second)\n-rw-r--r-- 1 root root  700784 Dec 22 18:45 film-000.png\n-rw-r--r-- 1 root root  668304 Dec 22 18:45 film-120.png\n-rw-r--r-- 1 root root 9035213 Dec 22 18:45 film.mp4",
+  "code": 0,
+  "secs": 32.7,
+  "camera": false
+ }
+}

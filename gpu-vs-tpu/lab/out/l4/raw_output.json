@@ -1,0 +1,90 @@
+{
+ "gpu.setup.0": {
+  "cmd": "python3 -c 'import jax; print(jax.__version__, jax.default_backend())'",
+  "out": "0.11.1 gpu\n",
+  "code": 0,
+  "camera": false
+ },
+ "gpu.setup.1": {
+  "cmd": "python3 -c 'import jax; print(jax.__version__, jax.default_backend(), jax.devices())'",
+  "out": "0.11.1 gpu [CudaDevice(id=0)]\n",
+  "code": 0,
+  "camera": false
+ },
+ "gpu.setup.2": {
+  "cmd": "nvidia-smi || true; lscpu | grep -E 'Model name|^CPU\\(s\\)'; free -g | head -2",
+  "out": "Tue Dec 22 20:12:47 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA L4                      Off |   00000000:00:03.0 Off |                    0 |\n| N/A   50C    P0             21W /   72W |       0MiB /  23034MiB |      1%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\nCPU(s):                                  12\nModel name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\n               total        used        free      shared  buff/cache   available\nMem:              52           1          48           0           3          51\n",
+  "code": 0,
+  "camera": false
+ },
+ "gpu.chip": {
+  "cmd": "you@gpu:~/race$ python3 chip.py",
+  "out": "GPU: NVIDIA L4",
+  "code": 0,
+  "secs": 2.4,
+  "camera": true
+ },
+ "gpu.multiply": {
+  "cmd": "you@gpu:~/race$ python3 multiply.py",
+  "out": "1,000 multiplies of 16,384 x 16,384 (bfloat16)\n152.61 seconds  (58 trillion operations a second)",
+  "code": 0,
+  "secs": 190.3,
+  "camera": true
+ },
+ "gpu.draw": {
+  "cmd": "you@gpu:~/race$ python3 draw.py",
+  "out": "240 frames, 1920 x 1080\n10.72 seconds  (22 frames a second)",
+  "code": 0,
+  "secs": 19.5,
+  "camera": true
+ },
+ "gpu.train": {
+  "cmd": "you@gpu:~/race$ python3 train.py",
+  "out": "model: 152 million numbers to learn\n300 training steps: loss 13.74 -> 2.48\n91.9 seconds  (26,753 letters a second)",
+  "code": 0,
+  "secs": 122.2,
+  "camera": true
+ },
+ "gpu.shapes": {
+  "cmd": "you@gpu:~/race$ python3 shapes.py",
+  "out": "1000 rows: 1176.0 ms\n1001 rows: 1562.1 ms\n1002 rows: 1675.3 ms\n1000 rows:    0.4 ms\n1001 rows:    0.3 ms\n1002 rows:    0.3 ms",
+  "code": 0,
+  "secs": 7.5,
+  "camera": true
+ },
+ "gpu.shapes_torch": {
+  "cmd": "you@gpu:~/race$ python3 shapes_torch.py",
+  "out": "1000 rows:  174.1 ms\n1001 rows:    0.7 ms\n1002 rows:    0.9 ms\n1000 rows:    0.2 ms\n1001 rows:    0.3 ms\n1002 rows:    0.2 ms",
+  "code": 0,
+  "secs": 4.7,
+  "camera": true
+ },
+ "gpu.multiply2": {
+  "cmd": "you@gpu:~/race$ python3 multiply.py",
+  "out": "1,000 multiplies of 16,384 x 16,384 (bfloat16)\n152.86 seconds  (58 trillion operations a second)",
+  "code": 0,
+  "secs": 190.6,
+  "camera": true
+ },
+ "gpu.draw2": {
+  "cmd": "you@gpu:~/race$ python3 draw.py",
+  "out": "240 frames, 1920 x 1080\n10.71 seconds  (22 frames a second)",
+  "code": 0,
+  "secs": 19.8,
+  "camera": true
+ },
+ "gpu.train2": {
+  "cmd": "you@gpu:~/race$ python3 train.py",
+  "out": "model: 152 million numbers to learn\n300 training steps: loss 13.74 -> 2.48\n94.0 seconds  (26,132 letters a second)",
+  "code": 0,
+  "secs": 124.6,
+  "camera": true
+ },
+ "gpu.film": {
+  "cmd": "you@gpu:~/race$ python3 draw.py --save && ls -la film*",
+  "out": "240 frames, 1920 x 1080\n10.75 seconds  (22 frames a second)\n-rw-r--r-- 1 root root  700684 Dec 22 20:24 film-000.png\n-rw-r--r-- 1 root root  668373 Dec 22 20:24 film-120.png\n-rw-r--r-- 1 root root 9049101 Dec 22 20:24 film.mp4",
+  "code": 0,
+  "secs": 27.1,
+  "camera": false
+ }
+}

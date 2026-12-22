@@ -1,0 +1,40 @@
+18:29:02 setup python3 -c 'import jax; print(jax.__version__, jax.default_backend())' -> 0
+18:29:46 setup pip install -q 'jax[tpu]==0.11.1' -> 0
+18:29:53 setup python3 -c 'import jax; print(jax.__version__, jax.default_backend(), jax.devices())' -> 0
+18:29:53 setup nvidia-smi || true; lscpu | grep -E 'Model name|^CPU\(s\)'; free -g | head -2 -> 0
+18:29:53 run chip python3 chip.py
+18:29:57   -> 0 TPU: TPU v5 lite
+18:29:57 run multiply python3 multiply.py
+18:30:51   -> 0 1,000 multiplies of 16,384 x 16,384 (bfloat16)
+46.16 seconds  (191 trillion operations a second)
+18:30:51 run draw python3 draw.py
+18:31:19   -> 0 240 frames, 1920 x 1080
+19.49 seconds  (12 frames a second)
+18:31:19 run train python3 train.py
+18:32:00   -> 0 model: 152 million numbers to learn
+300 training steps: loss 13.73 -> 2.48
+24.5 seconds  (100,203 letters a second)
+18:32:00 run shapes python3 shapes.py
+18:32:06   -> 0 1000 rows:  702.4 ms
+1001 rows:  652.9 ms
+1002 rows:  619.4 ms
+1000 rows:    0.3 ms
+1001 rows:    0.3 ms
+1002 rows:    0.3 ms
+18:32:06 run multiply2 python3 multiply.py
+18:33:00   -> 0 1,000 multiplies of 16,384 x 16,384 (bfloat16)
+46.16 seconds  (191 trillion operations a second)
+18:33:00 run draw2 python3 draw.py
+18:33:28   -> 0 240 frames, 1920 x 1080
+19.49 seconds  (12 frames a second)
+18:33:28 run train2 python3 train.py
+18:34:08   -> 0 model: 152 million numbers to learn
+300 training steps: loss 13.73 -> 2.48
+24.5 seconds  (100,204 letters a second)
+18:34:08 run film python3 draw.py --save && ls -la film*
+18:34:43   -> 0 240 frames, 1920 x 1080
+19.49 seconds  (12 frames a second)
+-rw-r--r-- 1 root root  700590 Dec 22 18:34 film-000.png
+-rw-r--r-- 1 root root  668442 Dec 22 18:34 film-120.png
+-rw-r--r-- 1 root root 9038716 Dec 22 18:34 film.mp4
+18:34:43 LAB DONE

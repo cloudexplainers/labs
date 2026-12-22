@@ -1,0 +1,267 @@
+Colab probes for P254, 2026-12-22 (times UTC). Colab CLI 0.8.0, balance 1418.95 compute units before, 1418.74 after.
+Each session was stopped right after its probe. 'Usage rate' is account-wide: the cpu block's 1.40/hr counted the T4 as well.
+
+################ h100
+### 17:43:29Z colab new -s p254-gpu --gpu H100
+[colab] Creating session 'p254-gpu'...
+ColabRequestError: Failed to issue request POST 
+https://colab.research.google.com/tun/m/assign?nbh=bb790263_a832_4b10_ab2b_45b8d
+029cf66........&variant=GPU&accelerator=H100: Service Unavailable
+new took 192 s
+NO SESSION
+
+################ gpu
+### 17:46:59Z colab new -s p254-gpu --gpu A100
+[colab] Creating session 'p254-gpu'...
+ColabRequestError: Failed to issue request POST 
+https://colab.research.google.com/tun/m/assign?nbh=742ea633_b102_4645_bcac_04780
+3486ca9........&variant=GPU&accelerator=A100: Service Unavailable
+new took 193 s
+NO SESSION
+### 17:50:13Z colab new -s p254-gpu --gpu L4
+
+################ l4
+### 17:52:27Z colab new -s p254-l4 --gpu L4
+[colab] Creating session 'p254-l4'...
+ColabRequestError: Failed to issue request POST 
+https://colab.research.google.com/tun/m/assign?nbh=52f4e698_a663_44a6_b326_41896
+431667e........&variant=GPU&accelerator=L4: Service Unavailable
+new took 66 s
+NO SESSION
+
+################ g4
+### 17:54:03Z colab new -s p254-g4 --gpu G4
+[colab] Creating session 'p254-g4'...
+ColabRequestError: Failed to issue request POST 
+https://colab.research.google.com/tun/m/assign?nbh=e5029e0b_e338_4f18_b865_7633c
+6b5e6ac........&variant=GPU&accelerator=G4: Service Unavailable
+new took 31 s
+NO SESSION
+
+################ try-H100
+### 17:57:58Z colab new -s p254-try-H100 --gpu H100
+[colab] Creating session 'p254-try-H100'...
+ColabRequestError: Failed to issue request POST 
+https://colab.research.google.com/tun/m/assign?nbh=8dabdf5d_4213_45b4_94ae_5e76e
+c7b4b7a........&variant=GPU&accelerator=H100: Service Unavailable
+new took 31 s
+NO SESSION
+
+################ try-A100
+### 17:57:58Z colab new -s p254-try-A100 --gpu A100
+[colab] Creating session 'p254-try-A100'...
+ColabRequestError: Failed to issue request POST 
+https://colab.research.google.com/tun/m/assign?nbh=82e8ebde_1ac8_45c6_8860_e969b
+e0bf49e........&variant=GPU&accelerator=A100: Service Unavailable
+new took 31 s
+NO SESSION
+
+################ try-L4
+### 17:57:58Z colab new -s p254-try-L4 --gpu L4
+[colab] Creating session 'p254-try-L4'...
+ColabRequestError: Failed to issue request POST 
+https://colab.research.google.com/tun/m/assign?nbh=50f2577a_fa97_490e_92a8_00c06
+11a13df........&variant=GPU&accelerator=L4: Service Unavailable
+new took 31 s
+NO SESSION
+
+################ cpu
+### 17:54:03Z colab new -s p254-cpu 
+[colab] Creating session 'p254-cpu'...
+[colab] Session READY.
+new took 4 s
+[p254-t4] gpu-t4-s-usc1a0-2wlzdl3yhwot7 | Hardware: T4 | Shape: Standard | Variant: GPU
+[p254-cpu] m-s-usw1b5-3qnb7xcj132i3 | Hardware: CPU | Shape: Standard | Variant: DEFAULT
+== nvidia-smi
+/bin/sh: 1: nvidia-smi: not found
+== gpu query
+/bin/sh: 1: nvidia-smi: not found
+== cpu
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+Thread(s) per core:                      2
+Socket(s):                               1
+== ram
+total        used        free      shared  buff/cache   available
+Mem:            12Gi       926Mi       9.3Gi       2.5Mi       2.7Gi        11Gi
+== disk
+overlay         226G   88M  226G   1% /
+== os/python
+PRETTY_NAME="Ubuntu 24.04.5 LTS" 3.13.18
+== tpu env
+{'COLAB_GPU': ''}
+== jax 0.11.1 jaxlib 0.11.1
+backend cpu count 1
+CpuDevice(id=0) | cpu | cpu
+memory_stats error 'NoneType' object is not iterable
+matmul ok 2048.0 import+first op 3.9s
+== packages
+flax                                     0.11.2
+jax                                      0.11.1
+jaxlib                                   0.11.1
+numpy                                    2.4.6
+optax                                    0.2.9
+tensorflow                               2.22.0
+torch                                    2.14.1+cpu
+transformers                             5.24.1
+--- usage while up
+Current balance: 1418.95 compute units
+Usage rate: 1.40/hr
+Active assignments: 2
+[colab] Stopping session 'p254-cpu'...
+[colab] Session terminated.
+
+################ t4
+### 17:54:03Z colab new -s p254-t4 --gpu T4
+[colab] Creating session 'p254-t4'...
+[colab] Session READY.
+new took 3 s
+[p254-t4] gpu-t4-s-usc1a0-2wlzdl3yhwot7 | Hardware: T4 | Shape: Standard | Variant: GPU
+[p254-cpu] m-s-usw1b5-3qnb7xcj132i3 | Hardware: CPU | Shape: Standard | Variant: DEFAULT
+== nvidia-smi
+Tue Dec 22 17:54:10 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   47C    P8             12W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== gpu query
+name, memory.total [MiB], power.limit [W], driver_version
+Tesla T4, 15360 MiB, 70.00 W, 580.82.07
+== cpu
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) CPU @ 2.00GHz
+Thread(s) per core:                      2
+Socket(s):                               1
+== ram
+total        used        free      shared  buff/cache   available
+Mem:            12Gi       1.0Gi       8.8Gi       2.6Mi       3.1Gi        11Gi
+== disk
+overlay         236G   86M  236G   1% /
+== os/python
+PRETTY_NAME="Ubuntu 24.04.5 LTS" 3.13.18
+== tpu env
+{'COLAB_GPU': '1'}
+== jax 0.11.1 jaxlib 0.11.1
+backend gpu count 1
+CudaDevice(id=0) | Tesla T4 | gpu
+memory_stats {'bytes_in_use': 0, 'peak_bytes_in_use': 0, 'bytes_limit': 11729371136}
+matmul ok 2048.0 import+first op 6.4s
+== packages
+flax                                     0.11.2
+jax                                      0.11.1
+jaxlib                                   0.11.1
+numpy                                    2.4.6
+optax                                    0.2.9
+tensorflow                               2.22.0
+torch                                    2.14.1+cu130
+transformers                             5.24.1
+--- usage while up
+Current balance: 1418.95 compute units
+Usage rate: 1.32/hr
+Active assignments: 1
+[colab] Stopping session 'p254-t4'...
+[colab] Session terminated.
+
+################ v6e1
+### 17:52:27Z colab new -s p254-v6e1 --tpu v6e1
+[colab] Creating session 'p254-v6e1'...
+TimeoutError: The read operation timed out
+The above exception was the direct cause of the following exception:
+ReadTimeoutError: HTTPSConnectionPool(host='colab.research.google.com', 
+port=443): Read timed out. (read timeout=120)
+During handling of the above exception, another exception occurred:
+ReadTimeout: HTTPSConnectionPool(host='colab.research.google.com', port=443): 
+Read timed out. (read timeout=120)
+new took 246 s
+NO SESSION
+
+################ v6e1b
+### 17:56:42Z colab new -s p254-tpu6 --tpu v6e1
+[colab] Creating session 'p254-tpu6'...
+ColabRequestError: Failed to issue request POST 
+https://colab.research.google.com/tun/m/assign?nbh=88eab834_b26f_4dcc_bbef_ea5f3
+dc014cf........&variant=TPU&accelerator=V6E1: Bad Gateway
+new took 241 s
+NO SESSION
+
+################ v5e1
+### 17:55:44Z colab new -s p254-v5e1 --tpu v5e1
+[colab] Creating session 'p254-v5e1'...
+TimeoutError: The read operation timed out
+The above exception was the direct cause of the following exception:
+ReadTimeoutError: HTTPSConnectionPool(host='colab.research.google.com', 
+port=443): Read timed out. (read timeout=120)
+During handling of the above exception, another exception occurred:
+ReadTimeout: HTTPSConnectionPool(host='colab.research.google.com', port=443): 
+Read timed out. (read timeout=120)
+new took 121 s
+NO SESSION
+
+################ v5e1b
+### 17:57:58Z colab new -s p254-tpu5 --tpu v5e1
+[colab] Creating session 'p254-tpu5'...
+ColabRequestError: Failed to issue request POST 
+https://colab.research.google.com/tun/m/assign?nbh=0d7435be_4c10_4aef_8314_c7e43
+c91e192........&variant=TPU&accelerator=V5E1: Bad Gateway
+new took 241 s
+NO SESSION
+
+################ v5e1c
+### 18:02:47Z adopt v5e1 (request 49e02f26, 17:55:45Z)
+[colab] Creating session 'p254-tpu5'...
+[colab] Session READY.
+[p254-tpu5] tpu-v5e1-s-r-usw4a0-2pxw2ai787dte | Hardware: V5E1 | Shape: Standard | Variant: TPU
+== nvidia-smi
+/bin/sh: 1: nvidia-smi: not found
+== gpu query
+/bin/sh: 1: nvidia-smi: not found
+== cpu
+CPU(s):                                  24
+Model name:                              AMD EPYC 7B13
+Thread(s) per core:                      2
+Socket(s):                               1
+== ram
+total        used        free      shared  buff/cache   available
+Mem:            47Gi       2.5Gi        42Gi       3.6Mi       2.5Gi        44Gi
+== disk
+overlay         226G  9.7M  226G   1% /
+== os/python
+PRETTY_NAME="Ubuntu 24.04.5 LTS" 3.13.18
+== tpu env
+{'TPU_WORKER_ID': '0', 'TPU_SKIP_MDS_QUERY': '1', 'TPU_CHIPS_PER_HOST_BOUNDS': '2,2,1', 'TPU_ACCELERATOR_TYPE': 'v5e-1', 'TPU_RUNTIME_METRICS_PORTS': '8431,8432,8433,8434', 'TPU_HOST_BOUNDS': '1,1,1', 'COLAB_GPU': '', 'TPU_WORKER_HOSTNAMES': 'localhost'}
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+== jax 0.11.2 jaxlib 0.11.2
+backend tpu count 1
+TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0) | TPU v5 lite | tpu
+memory_stats {'bytes_in_use': 26624, 'peak_bytes_in_use': 26624, 'bytes_limit': 16909336064, 'bytes_reservable_limit': 16909336064}
+matmul ok 2048.0 import+first op 8.7s
+== packages
+flax                         0.11.2
+jax                          0.11.2
+jaxlib                       0.11.2
+libtpu                       0.0.50
+numpy                        2.4.6
+optax                        0.2.9
+torch                        2.14.1+cpu
+transformers                 5.24.1
+--- usage while up
+Current balance: 1418.95 compute units
+Usage rate: 3.43/hr
+Active assignments: 1
+[colab] Stopping session 'p254-tpu5'...
+[colab] Session terminated.

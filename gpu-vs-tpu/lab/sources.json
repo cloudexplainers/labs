@@ -1,0 +1,72 @@
+{
+ "src.t4": {
+  "cmd": "source: https://www.nvidia.com/en-us/data-center/tesla-t4/ (NVIDIA T4 specifications, read 2026-12-22)",
+  "out": "Turing Tensor Cores: 320\nNVIDIA CUDA cores: 2,560\nSingle Precision Performance (FP32): 8.1 TFLOPS\nMixed Precision (FP16/FP32): 65 FP16 TFLOPS\nMemory Capacity: 16 GB GDDR6\nPower: 70 watts",
+  "camera": false
+ },
+ "src.t4_sm": {
+  "cmd": "source: https://arxiv.org/abs/1903.07486 (Jia et al., Dissecting the NVidia Turing T4 GPU via Microbenchmarking, 2019); worked out from NVIDIA's numbers: 2,560 CUDA cores / 64 per SM = 40 SMs, 320 Tensor Cores / 40 = 8 per SM",
+  "out": "The T4 has 40 streaming multiprocessors (SMs), 64 CUDA cores and 8 Tensor Cores each.",
+  "camera": false
+ },
+ "src.tensor_core": {
+  "cmd": "source: https://developer.nvidia.com/blog/inside-volta/ (NVIDIA, May 2017: Volta's new Tensor Cores, 8 per SM) and https://arxiv.org/abs/1803.04014 (Markidis et al., 2018)",
+  "out": "Tensor Cores arrived with NVIDIA's Volta GPUs in 2017. Each Tensor Core performs one matrix multiply-and-accumulate on 4x4 matrices per clock cycle.",
+  "camera": false
+ },
+ "src.v5e": {
+  "cmd": "source: https://docs.cloud.google.com/tpu/docs/v5e (Google Cloud, TPU v5e, read 2026-12-22)",
+  "out": "Each v5e chip contains one TensorCore. Each TensorCore has four matrix-multiply units (MXUs), a vector unit, and a scalar unit.\nPeak compute per chip (bf16): 197 TFLOPs\nHBM capacity per chip: 16 GiB\nHBM bandwidth per chip: 819 GBps\nTPU Pod size: 256 chips",
+  "camera": false
+ },
+ "src.tpu_arch": {
+  "cmd": "source: https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm (Google Cloud, TPU architecture, read 2026-12-22)",
+  "out": "An MXU is composed of either 256 x 256 (TPU v6e and TPU7x) or 128 x 128 (TPU versions prior to v6e)\nFor every calculation in the thousands of ALUs, a GPU must access registers or shared memory to read operands and store the intermediate calculation results.\nTo perform the matrix operations, the TPU loads the parameters from HBM into the Matrix Multiplication Unit (MXU).\nAs each multiplication is executed, the result is passed to the next multiply-accumulator.\nNo memory access is required during the matrix multiplication process.\nTPUs can't run word processors, control rocket engines, or execute bank transactions\nEach TensorCore consists of one or more matrix-multiply units (MXUs), a vector unit, and a scalar unit.\nThe vector unit is used for general computation such as activations and softmax.\nA TPU Pod is a contiguous set of TPUs grouped together over a specialized network.",
+  "camera": false
+ },
+ "src.tpu_intro": {
+  "cmd": "source: https://docs.cloud.google.com/tpu/docs/intro-to-tpu (Google Cloud, Introduction to Cloud TPU, read 2026-12-22)",
+  "out": "Code that runs on TPUs must be compiled by the accelerated linear algebra (XLA) compiler.\nany model that has tensors with dynamic shapes isn't well suited to TPUs.\nYou can use TPUs through Compute Engine, Google Kubernetes Engine, and Gemini Enterprise Agent Platform.",
+  "camera": false
+ },
+ "src.tpu_why": {
+  "cmd": "source: https://cloud.google.com/blog/products/gcp/quantifying-the-performance-of-the-tpu-our-first-machine-learning-chip (Norm Jouppi, Google, April 5, 2017)",
+  "out": "If we considered a scenario where people use Google voice search for just three minutes a day and we ran deep neural nets for our speech recognition system on the processing units we were using, we would have had to double the number of Google data centers!",
+  "camera": false
+ },
+ "src.tpu_first": {
+  "cmd": "source: https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu (Google, May 12, 2017)",
+  "out": "In the case of the TPU, however, we designed, verified, built and deployed the processor to our data centers in just 15 months.\nThe design is called systolic because the data flows through the chip in waves, reminiscent of the way that the heart pumps blood.\nThe TPU Matrix Multiplication Unit has a systolic array mechanism that contains 256 x 256 = total 65,536 ALUs.",
+  "camera": false
+ },
+ "src.colab_plans": {
+  "cmd": "source: https://colab.research.google.com/signup (Colab's plans page, recorded signed out 2026-12-22: clips/colab_plans.mp4)",
+  "out": "Pay As You Go\n$9.99 for 100 Compute Units\nWhat are compute units?\nCompute units give you the ability to run your notebook on powerful Google Cloud VMs. The amount of access a compute unit gives you depends on the configuration of your VM and use of specialized accelerators like TPUs or GPUs.",
+  "camera": false
+ },
+ "src.colab_probe": {
+  "cmd": "source: lab/colab_probe_output.txt (colab new for every chip on 2026-12-22, 17:43-18:03 UTC)",
+  "out": "H100: 503 Service Unavailable\nA100: 503 Service Unavailable\nL4: 503 Service Unavailable\nv6e1 (Trillium): no machine (timed out, then 502 Bad Gateway)\nT4: started (Tesla T4)\nv5e1: started (TPU v5 lite)\nT4 machine (lscpu, free -h): CPU(s): 2, Intel(R) Xeon(R) CPU @ 2.00GHz; Mem: 12Gi\nv5e1 machine (lscpu, free -h): CPU(s): 24, AMD EPYC 7B13; Mem: 47Gi",
+  "camera": false
+ },
+ "src.dates": {
+  "cmd": "source: https://www.techpowerup.com/247573/nvidia-announces-tesla-t4-tensor-core-gpu (September 12, 2018) and https://cloud.google.com/blog/products/compute/announcing-cloud-tpu-v5e-in-ga/ (November 8, 2023: \"since we introduced it in August\")",
+  "out": "NVIDIA announced the Tesla T4 on September 12, 2018.\nGoogle introduced Cloud TPU v5e in August 2023.",
+  "camera": false
+ },
+ "src.gemini": {
+  "cmd": "source: https://blog.google/technology/ai/google-gemini-ai/ (Google, Introducing Gemini, December 6, 2023, read 2026-12-22)",
+  "out": "We trained Gemini 1.0 at scale on our AI-optimized infrastructure using Google\u2019s in-house designed Tensor Processing Units (TPUs) v4 and v5e.",
+  "camera": false
+ },
+ "src.v6e": {
+  "cmd": "source: https://docs.cloud.google.com/tpu/docs/v6e (Google Cloud, TPU v6e, read 2026-12-22)",
+  "out": "This document describes the architecture and supported configurations of Cloud TPU v6e (Trillium). On all technical surfaces, such as the API and logs, and throughout this document, Trillium will be referred to as v6e.\nEach v6e chip contains one TensorCore and connects to the host through a PCIe Gen5 interface. Each TensorCore contains two 256x256 matrix-multiply units (MXU), a 128x8 vector processing unit (VPU) with 128 lanes x 8 sublanes, two cross-lane units (XLUs), and a scalar processing unit (SPU).\nPeak compute per chip (bf16): 918 TFLOPs",
+  "camera": false
+ },
+ "src.l4": {
+  "cmd": "source: https://nvidianews.nvidia.com/news/nvidia-and-google-cloud-deliver-powerful-new-generative-ai-platform-built-on-the-new-l4-gpu-and-vertex-ai (NVIDIA Newsroom, read 2026-12-22)",
+  "out": "March 21, 2023 GTC \u2014NVIDIA today announced Google Cloud is integrating the newly launched L4 GPU and Vertex AI to accelerate the work of companies building a rapidly expanding number of generative AI applications. Google Cloud, with its announcement of G2 virtual machines available in private preview today, is the first cloud services provider to offer NVIDIA\u2019s L4 Tensor Core GPU.",
+  "camera": false
+ }
+}

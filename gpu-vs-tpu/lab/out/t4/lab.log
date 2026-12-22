@@ -1,0 +1,46 @@
+18:14:33 setup python3 -c 'import jax; print(jax.__version__, jax.default_backend())' -> 0
+18:14:37 setup python3 -c 'import jax; print(jax.__version__, jax.default_backend(), jax.devices())' -> 0
+18:14:37 setup nvidia-smi || true; lscpu | grep -E 'Model name|^CPU\(s\)'; free -g | head -2 -> 0
+18:14:37 run chip python3 chip.py
+18:14:40   -> 0 GPU: Tesla T4
+18:14:40 run multiply python3 multiply.py
+18:27:31   -> 0 1,000 multiplies of 16,384 x 16,384 (float16)
+763.86 seconds  (12 trillion operations a second)
+18:27:31 run draw python3 draw.py
+18:28:21   -> 0 240 frames, 1920 x 1080
+33.28 seconds  (7 frames a second)
+18:28:21 run train python3 train.py
+18:31:42   -> 0 model: 152 million numbers to learn
+300 training steps: loss 13.73 -> 2.48
+188.7 seconds  (13,027 letters a second)
+18:31:42 run shapes python3 shapes.py
+18:31:47   -> 0 1000 rows:  337.8 ms
+1001 rows:  195.7 ms
+1002 rows:  164.1 ms
+1000 rows:    0.8 ms
+1001 rows:    0.8 ms
+1002 rows:    0.8 ms
+18:31:47 run shapes_torch python3 shapes_torch.py
+18:31:52   -> 0 1000 rows:   89.3 ms
+1001 rows:    4.5 ms
+1002 rows:    0.9 ms
+1000 rows:    0.4 ms
+1001 rows:    1.0 ms
+1002 rows:    0.7 ms
+18:31:52 run multiply2 python3 multiply.py
+18:45:48   -> 0 1,000 multiplies of 16,384 x 16,384 (float16)
+829.63 seconds  (11 trillion operations a second)
+18:45:48 run draw2 python3 draw.py
+18:46:37   -> 0 240 frames, 1920 x 1080
+33.33 seconds  (7 frames a second)
+18:46:37 run train2 python3 train.py
+18:49:57   -> 0 model: 152 million numbers to learn
+300 training steps: loss 13.73 -> 2.48
+187.2 seconds  (13,129 letters a second)
+18:49:57 run film python3 draw.py --save && ls -la film*
+18:51:24   -> 0 240 frames, 1920 x 1080
+33.44 seconds  (7 frames a second)
+-rw-r--r-- 1 root root  700676 Dec 22 18:50 film-000.png
+-rw-r--r-- 1 root root  668378 Dec 22 18:50 film-120.png
+-rw-r--r-- 1 root root 9047629 Dec 22 18:51 film.mp4
+18:51:24 LAB DONE

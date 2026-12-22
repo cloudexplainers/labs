@@ -1,0 +1,11 @@
+Read 2026-12-22 about 18:42 UTC with the T4 and the v6e-1 both running and nothing else. The rate is for the whole account.
+The T4 alone was 1.32 an hour (lab/out/t4/usage.txt), so the v6e-1 is 8.42 - 1.32 = 7.10 compute units an hour.
+
+$ colab usage
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+Current balance: 1417.89 compute units
+Usage rate: 8.42/hr
+Active assignments: 2
