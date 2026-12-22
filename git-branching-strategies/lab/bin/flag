@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# flag NAME on|off: flips a feature flag on the live shop. No commit, no deploy.
+printf '{"%s": "%s"}\n' "$1" "$2" > "${LIVE:-$HOME/live}/flags.json"
+echo "$1 is $2"

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# deploy REF [SITE] [--force]: test one branch, tag or commit, then make it what customers see.
+# Refuses when a test fails (--force ships it anyway). SITE is "shop", or "v1" for customers who stay on version 1.
+set -euo pipefail
+ref=$1; site=shop; force=
+for a in "${@:2}"; do case $a in --force) force=1 ;; *) site=$a ;; esac; done
+live=${LIVE:-$HOME/live}/$site; new=$(git rev-parse --short "$ref^{commit}"); build=$(mktemp -d)
+git archive "$new" | tar -x -C "$build"
+echo "Testing $ref ($new)"
+if ! (cd "$build" && python3 -m pytest -q --tb=no -p no:cacheprovider 2>&1 | grep -E '^FAILED|passed|failed' | sed 's/ in [0-9.]*s//'; exit "${PIPESTATUS[0]}"); then
+  [ -n "$force" ] || { echo "NOT DEPLOYED. Customers still have $(cat "$live/VERSION")"; exit 1; }
+fi
+if [ -f "$live/COMMIT" ]; then echo "On board:"; git log --oneline --no-merges "$(cat "$live/COMMIT")..$new" | sed 's/^/  /'; fi
+rm -rf "$live"; mkdir -p "$(dirname "$live")"; rm -rf "$build/__pycache__"; mv "$build" "$live"
+echo "$new" > "$live/COMMIT"; echo "$ref" > "$live/VERSION"
+echo "LIVE: $ref"

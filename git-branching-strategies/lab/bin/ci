@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# ci BRANCH: what a build server does for a pull request. Runs the tests on that branch, then posts the result to it.
+set -uo pipefail
+sha=$(git rev-parse "$1"); build=$(mktemp -d); git archive "$sha" | tar -x -C "$build"
+out=$(cd "$build" && python3 -m pytest -q --tb=no -p no:cacheprovider 2>&1); ok=$?
+line=$(echo "$out" | tail -1 | sed 's/ in [0-9.]*s//'); state=$([ $ok = 0 ] && echo success || echo failure)
+curl -s -o /dev/null -w '%{http_code}\n' -u "$FORGE_LOGIN" -H 'Content-Type: application/json' \
+  -d "{\"context\": \"tests\", \"state\": \"$state\", \"description\": \"$line\"}" "http://localhost:3000/api/v1/repos/dev/shop/statuses/$sha"
+echo "$1: $line"
