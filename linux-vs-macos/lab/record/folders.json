@@ -1,0 +1,12 @@
+[
+ {"action": "wait", "seconds": 1.0},
+ {"action": "click", "at": [196, 676, 34, 34], "id": "open", "after": 3.2},
+ {"action": "click", "at": [266, 250, 100, 20], "id": "documents", "after": 1.8},
+ {"action": "press", "key": "Control+Shift+N", "id": "new-1", "after": 1.2},
+ {"action": "type", "text": "Photos", "id": "name-1", "after": 0.7},
+ {"action": "press", "key": "Enter", "id": "ok-1", "after": 1.8},
+ {"action": "click", "at": [700, 470], "id": "empty-spot", "after": 0.7},
+ {"action": "press", "key": "Control+Shift+N", "id": "new-2", "after": 1.2},
+ {"action": "type", "text": "photos", "id": "name-2", "after": 0.7},
+ {"action": "press", "key": "Enter", "id": "ok-2", "after": 2.6}
+]

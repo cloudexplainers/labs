@@ -1,0 +1,18 @@
+[
+ {"action": "wait", "seconds": 1.5},
+ {"action": "click", "at": [560, 240], "button": "right", "id": "menu", "after": 1.0},
+ {"action": "click", "at": [575, 366, 260, 28], "id": "edit", "after": 2.2},
+ {"action": "click", "at": [312, 18, 108, 26], "id": "add-panel", "after": 1.0},
+ {"action": "click", "at": [314, 50, 160, 28], "id": "menu-bar", "after": 2.4},
+ {"action": "click", "at": [1252, 680, 26, 26], "id": "panel-settings", "after": 2.0},
+ {"action": "click", "at": [1140, 326, 108, 30], "id": "width", "after": 0.9},
+ {"action": "click", "at": [1140, 386, 108, 30], "id": "fit", "after": 1.6},
+ {"action": "click", "at": [1140, 478, 108, 30], "id": "floating", "after": 0.9},
+ {"action": "click", "at": [1140, 568, 120, 30], "id": "float-on", "after": 1.4},
+ {"action": "click", "at": [1204, 624, 66, 28], "id": "close", "after": 1.8},
+ {"action": "click", "at": [1018, 56, 116, 28], "id": "exit", "after": 2.5},
+ {"action": "click", "at": [548, 668, 34, 34], "id": "files", "after": 3.0},
+ {"action": "move", "at": [700, 560], "id": "rest", "after": 1.0},
+ {"action": "click", "at": [8, 6, 30, 22], "id": "file-menu", "after": 1.6},
+ {"action": "press", "key": "Escape", "id": "done", "after": 1.0}
+]
