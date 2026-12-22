@@ -1,0 +1,5 @@
+{"orders": [
+  {"order_id": 5002, "customer_id": "C-1002", "total": 38.50},
+  {"order_id": 5003, "customer_id": "C-1003", "total": 712.00},
+  {"order_id": 5004, "customer_id": "C-1001", "total": 64.25}
+]}

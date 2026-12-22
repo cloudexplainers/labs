@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [n8n: Full Tutorial for Beginners](https://youtu.be/IWpmnB5L8EU) | [page](https://cloudexplainers.com/n8n-full-tutorial-for-beginners/) | [n8n-tutorial](n8n-tutorial/) |
 | [How to Fix ECONNREFUSED 127.0.0.1:27017 (MongoDB Database)](https://youtu.be/3vgnuPZ7l9E) | [page](https://cloudexplainers.com/how-to-fix-econnrefused-127-0-0-1-27017-mongodb-database/) | [mongodb-econnrefused](mongodb-econnrefused/) |
 | [AI Agents vs Workflows: Which One Should You Use?](https://youtu.be/du5_7mpFIjg) | [page](https://cloudexplainers.com/ai-agents-vs-workflows-which-one-should-you-use/) | [ai-agents-vs-workflows](ai-agents-vs-workflows/) |
 | [Traefik vs Nginx: Which One Should You Use?](https://youtu.be/xr_nv3OyJEQ) | [page](https://cloudexplainers.com/traefik-vs-nginx-which-one-should-you-use/) | [traefik-vs-nginx](traefik-vs-nginx/) |
