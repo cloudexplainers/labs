@@ -1,0 +1,74 @@
+{
+ "win_version": {
+  "cmd": "PS C:\\keys> ssh -V",
+  "out": "OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2"
+ },
+ "win_acl_before": {
+  "cmd": "PS C:\\keys> icacls .\\shop-key.pem",
+  "out": ".\\shop-key.pem NT AUTHORITY\\SYSTEM:(I)(F)\n               BUILTIN\\Administrators:(I)(F)\n               BUILTIN\\Users:(I)(RX)\n\nSuccessfully processed 1 files; Failed processing 0 files"
+ },
+ "win_error": {
+  "cmd": "PS C:\\keys> ssh -i .\\shop-key.pem ubuntu@shop hostname",
+  "out": "Bad permissions. Try removing permissions for user: BUILTIN\\\\Users (S-1-5-32-545) on file C:/keys/shop-key.pem.\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nPermissions for '.\\\\shop-key.pem' are too open.\nIt is required that your private key files are NOT accessible by others.\nThis private key will be ignored.\nLoad key \".\\\\shop-key.pem\": bad permissions\nubuntu@shop: Permission denied (publickey)."
+ },
+ "wsl_version": {
+  "cmd": "mike@flowershop-pc:~$ ssh -V",
+  "out": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.19, OpenSSL 3.0.13 30 Jan 2024"
+ },
+ "wsl_ls_before": {
+  "cmd": "mike@flowershop-pc:~$ ls -l /mnt/c/keys/shop-key.pem",
+  "out": "-rwxrwxrwx 1 mike mike 399 Dec 22 18:32 /mnt/c/keys/shop-key.pem"
+ },
+ "wsl_error": {
+  "cmd": "mike@flowershop-pc:~$ ssh -i /mnt/c/keys/shop-key.pem ubuntu@shop hostname",
+  "out": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nPermissions 0777 for '/mnt/c/keys/shop-key.pem' are too open.\nIt is required that your private key files are NOT accessible by others.\nThis private key will be ignored.\nLoad key \"/mnt/c/keys/shop-key.pem\": bad permissions\nubuntu@shop: Permission denied (publickey)."
+ },
+ "wsl_chmod": {
+  "cmd": "mike@flowershop-pc:~$ chmod 600 /mnt/c/keys/shop-key.pem",
+  "out": ""
+ },
+ "wsl_ls_after": {
+  "cmd": "mike@flowershop-pc:~$ ls -l /mnt/c/keys/shop-key.pem",
+  "out": "-rwxrwxrwx 1 mike mike 399 Dec 22 18:32 /mnt/c/keys/shop-key.pem"
+ },
+ "wsl_still": {
+  "cmd": "mike@flowershop-pc:~$ ssh -i /mnt/c/keys/shop-key.pem ubuntu@shop hostname",
+  "out": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nPermissions 0777 for '/mnt/c/keys/shop-key.pem' are too open.\nIt is required that your private key files are NOT accessible by others.\nThis private key will be ignored.\nLoad key \"/mnt/c/keys/shop-key.pem\": bad permissions\nubuntu@shop: Permission denied (publickey)."
+ },
+ "wsl_cp": {
+  "cmd": "mike@flowershop-pc:~$ cp /mnt/c/keys/shop-key.pem ~/.ssh/",
+  "out": ""
+ },
+ "wsl_chmod_home": {
+  "cmd": "mike@flowershop-pc:~$ chmod 600 ~/.ssh/shop-key.pem",
+  "out": ""
+ },
+ "wsl_ls_home": {
+  "cmd": "mike@flowershop-pc:~$ ls -l ~/.ssh/shop-key.pem",
+  "out": "-rw------- 1 mike mike 399 Dec 22 18:37 /home/mike/.ssh/shop-key.pem"
+ },
+ "wsl_fixed": {
+  "cmd": "mike@flowershop-pc:~$ ssh -i ~/.ssh/shop-key.pem ubuntu@shop hostname",
+  "out": "shop"
+ },
+ "win_inherit": {
+  "cmd": "PS C:\\keys> icacls .\\shop-key.pem /inheritance:r",
+  "out": "processed file: .\\shop-key.pem\nSuccessfully processed 1 files; Failed processing 0 files"
+ },
+ "win_grant": {
+  "cmd": "PS C:\\keys> icacls .\\shop-key.pem /grant:r \"$($env:USERNAME):R\"",
+  "out": "processed file: .\\shop-key.pem\nSuccessfully processed 1 files; Failed processing 0 files"
+ },
+ "win_acl_after": {
+  "cmd": "PS C:\\keys> icacls .\\shop-key.pem",
+  "out": ".\\shop-key.pem SRV01\\mike:(R)\n\nSuccessfully processed 1 files; Failed processing 0 files"
+ },
+ "win_fixed": {
+  "cmd": "PS C:\\keys> ssh -i .\\shop-key.pem ubuntu@shop hostname",
+  "out": "shop"
+ },
+ "wsl_ls_locked": {
+  "cmd": "mike@flowershop-pc:~$ ls -l /mnt/c/keys/shop-key.pem",
+  "out": "-r--r--r-- 1 mike mike 399 Dec 22 18:32 /mnt/c/keys/shop-key.pem"
+ }
+}
