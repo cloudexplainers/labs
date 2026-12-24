@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [VPN vs Proxy: What's the Difference?](https://youtu.be/6Fyor3gNEtA) | [page](https://cloudexplainers.com/vpn-vs-proxy-what-s-the-difference/) | [vpn-vs-proxy](vpn-vs-proxy/) |
 | [Jellyfin vs Plex for Your Homelab: Which One Should You Use?](https://youtu.be/O-5Omih9Dmk) | [page](https://cloudexplainers.com/jellyfin-vs-plex-for-your-homelab-which-one-should-you-use/) | [jellyfin-vs-plex](jellyfin-vs-plex/) |
 | [How to Fix Claude Code 'Usage Limit Reached'](https://youtu.be/KTHBMKB1BrU) | [page](https://cloudexplainers.com/how-to-fix-claude-code-usage-limit-reached/) | [claude-code-usage-limit](claude-code-usage-limit/) |
 | [OpenRouter: Full Tutorial for Beginners](https://youtu.be/C-cxAhrBk7k) | [page](https://cloudexplainers.com/openrouter-full-tutorial-for-beginners/) | [openrouter-tutorial](openrouter-tutorial/) |
