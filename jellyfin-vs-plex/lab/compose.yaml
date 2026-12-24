@@ -1,0 +1,28 @@
+# One home, two media servers, the same films. "wan" is the way out to the internet: pull it and the house is offline.
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.4
+    container_name: jellyfin
+    hostname: homelab
+    dns: 172.30.0.53
+    ports: ["8096:8096"]
+    volumes: ["./jellyfin/config:/config", "./jellyfin/cache:/cache", "./movies:/media/movies:ro", "./downloads:/media/downloads:ro"]
+    networks: {home: {ipv4_address: 172.30.0.10}, wan: {}}
+  plex:
+    image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
+    container_name: plex
+    hostname: homelab
+    dns: 172.30.0.53
+    ports: ["32400:32400"]
+    environment: {TZ: America/New_York, ALLOWED_NETWORKS: "192.168.0.0/16,172.16.0.0/12"}
+    volumes: ["./plex/config:/config", "./plex/transcode:/transcode", "./movies:/media/movies:ro", "./downloads:/media/downloads:ro"]
+    networks: {home: {ipv4_address: 172.30.0.20}, wan: {}}
+  dns:                                   # writes down every name a server looks up
+    image: coredns/coredns:1.12.0
+    container_name: dns
+    command: ["-conf", "/Corefile"]
+    volumes: ["./Corefile:/Corefile:ro"]
+    networks: {home: {ipv4_address: 172.30.0.53}, wan: {}}
+networks:
+  home: {internal: true, ipam: {config: [{subnet: 172.30.0.0/24}]}}
+  wan: {}

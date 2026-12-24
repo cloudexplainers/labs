@@ -1,0 +1,32 @@
+{
+ "before": {
+  "cmd": "phone $ curl -sS -m 5 http://172.30.0.10:8096/health",
+  "out": "curl: (28) Connection timed out after 5001 milliseconds",
+  "exit": 28
+ },
+ "up": {
+  "cmd": "phone $ wg-quick up home",
+  "out": "[#] ip link add dev home type wireguard\n[#] wg setconf home /dev/fd/63\n[#] ip -4 address add 10.8.0.2/24 dev home\n[#] ip link set mtu 1420 up dev home\n[#] ip -4 route add 172.30.0.0/24 dev home",
+  "exit": 0
+ },
+ "after": {
+  "cmd": "phone $ curl -sS -m 5 http://172.30.0.10:8096/health",
+  "out": "Healthy",
+  "exit": 0
+ },
+ "speed": {
+  "cmd": "phone $ curl -s -o /dev/null -w '%{http_code} %{time_total}' http://172.30.0.10:8096/System/Info/Public",
+  "out": "200 0.001016",
+  "exit": 0
+ },
+ "conf": {
+  "cmd": "phone $ sed 's/^PrivateKey = .*/PrivateKey = (hidden)/' /etc/wireguard/home.conf",
+  "out": "[Interface]\nPrivateKey = (hidden)\nAddress = 10.8.0.2/24\n\n[Peer]\nPublicKey = s/Y0NIB85lxbpRPZhVivuuMimmpZsmvEhgpZUqWLTjE=\nEndpoint = 10.50.0.2:51820\nAllowedIPs = 172.30.0.0/24",
+  "exit": 0
+ },
+ "handshake": {
+  "cmd": "phone $ wg show home latest-handshakes | wc -l",
+  "out": "1",
+  "exit": 0
+ }
+}

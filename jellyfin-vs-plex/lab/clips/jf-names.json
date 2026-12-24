@@ -1,0 +1,9 @@
+[
+  {"action": "type", "selector": "#txtManualName", "text": "home", "id": "u", "after": 0.2},
+  {"action": "type", "selector": "#txtManualPassword", "text": "lab", "id": "p", "after": 0.2},
+  {"action": "click", "selector": "button:has-text('Sign In'):visible", "id": "in", "after": 4.5},
+  {"action": "mark", "selector": "text=Recently Added in Downloads", "id": "row", "after": 1.5},
+  {"action": "mark", "selector": "a.textActionButton:has-text('NightOfLivingDead720p')", "id": "night", "after": 1.5},
+  {"action": "mark", "selector": "a.textActionButton:has-text('agent327-1080')", "id": "agent", "after": 1.2},
+  {"action": "click", "selector": "a.textActionButton:has-text('agent327-1080')", "id": "open", "after": 4.0}
+]

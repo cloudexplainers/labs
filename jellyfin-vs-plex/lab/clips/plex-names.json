@@ -1,0 +1,10 @@
+[
+  {"action": "click", "selector": "button:has-text('Finish Setup')", "id": "finish", "after": 5.0},
+  {"action": "click", "selector": "a:has-text('Downloads')", "id": "lib", "after": 1.5},
+  {"action": "click", "selector": "text=Don't show this again", "id": "hide", "optional": true, "after": 5.0},
+  {"action": "click", "selector": "a:has-text('Home')", "id": "home", "after": 5.0},
+  {"action": "mark", "selector": "text=Recently Added in Downloads", "id": "row", "after": 1.2},
+  {"action": "mark", "selector": "a:has-text('NightOfLivingDead720p')", "id": "night", "after": 1.2},
+  {"action": "mark", "selector": "a:has-text('Agent 302')", "id": "agent", "after": 1.5},
+  {"action": "click", "selector": "a:has-text('Agent 302')", "id": "open", "after": 6.0}
+]

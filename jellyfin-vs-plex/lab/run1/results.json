@@ -1,0 +1,309 @@
+{
+ "setup": {
+  "at": "2026-12-24 02:16",
+  "jellyfin_Movies_s": {
+   "posters": 9,
+   "seconds": 10.6
+  },
+  "plex_Movies_s": {
+   "posters": 9,
+   "seconds": 2.0
+  },
+  "jellyfin_Downloads_s": {
+   "posters": 9,
+   "seconds": 4.5
+  },
+  "plex_Downloads_s": {
+   "posters": 9,
+   "seconds": 3.0
+  }
+ },
+ "match": {
+  "at": "2026-12-24 02:16",
+  "downloads": {
+   "Caminandes_ Llamigos-1080p.mp4": {
+    "jellyfin": [
+     "Caminandes: Llamigos",
+     2016,
+     "406956"
+    ],
+    "plex": [
+     "Caminandes: Llamigos",
+     2016,
+     "plex://movie/5d776f85f617c900201999cd"
+    ]
+   },
+   "Cosmos Laundromat - First Cycle (1080p).mp4": {
+    "jellyfin": [
+     "Cosmos Laundromat",
+     2015,
+     "358332"
+    ],
+    "plex": [
+     "Cosmos Laundromat",
+     2015,
+     "plex://movie/5d776bd7594b2b001e6e4d2f"
+    ]
+   },
+   "NightOfLivingDead720p.mp4": {
+    "jellyfin": [
+     "NightOfLivingDead720p",
+     1970,
+     null
+    ],
+    "plex": [
+     "NightOfLivingDead720p",
+     null,
+     "local://19"
+    ]
+   },
+   "Sintel.2010.1080p.mkv": {
+    "jellyfin": [
+     "Sintel",
+     2010,
+     "45745"
+    ],
+    "plex": [
+     "Sintel",
+     2010,
+     "plex://movie/5d77688123d5a3001f4ed3df"
+    ]
+   },
+   "Sprite Fright (2021).mkv": {
+    "jellyfin": [
+     "Sprite Fright",
+     2024,
+     "891761"
+    ],
+    "plex": [
+     "Sprite Fright",
+     2021,
+     "plex://movie/617ea467b42f81aeda612a42"
+    ]
+   },
+   "agent327-1080.mp4": {
+    "jellyfin": [
+     "agent327-1080",
+     null,
+     null
+    ],
+    "plex": [
+     "Agent 302",
+     2020,
+     "plex://movie/66048293fb7c4e695549ede2"
+    ]
+   },
+   "bbb_sunflower_1080p_30fps_normal.mp4": {
+    "jellyfin": [
+     "bbb_sunflower",
+     2013,
+     null
+    ],
+    "plex": [
+     "Bbb Sunflower 30fps Normal",
+     null,
+     "local://23"
+    ]
+   },
+   "elephantsdream-1024-h264-st-aac.mov": {
+    "jellyfin": [
+     "elephantsdream-1024",
+     2006,
+     null
+    ],
+    "plex": [
+     "Elephant's Dream",
+     2014,
+     "plex://movie/5d776b5c594b2b001e6d7b6b"
+    ]
+   },
+   "tears_of_steel_1080p.mov": {
+    "jellyfin": [
+     "Tears of Steel",
+     2012,
+     "133701"
+    ],
+    "plex": [
+     "Tears of Steel",
+     2012,
+     "plex://movie/5d77699b96b655001fdd3b87"
+    ]
+   }
+  },
+  "tidy": {
+   "jellyfin": [
+    [
+     "Agent 327: Operation Barbershop",
+     2017,
+     true
+    ],
+    [
+     "Big Buck Bunny",
+     2008,
+     true
+    ],
+    [
+     "Caminandes: Llamigos",
+     2016,
+     true
+    ],
+    [
+     "Cosmos Laundromat",
+     2015,
+     true
+    ],
+    [
+     "Elephants Dream",
+     2006,
+     true
+    ],
+    [
+     "Night of the Living Dead",
+     1968,
+     true
+    ],
+    [
+     "Sintel",
+     2010,
+     true
+    ],
+    [
+     "Sprite Fright",
+     2024,
+     true
+    ],
+    [
+     "Tears of Steel",
+     2012,
+     true
+    ]
+   ],
+   "plex": [
+    [
+     "Agent 327: Operation Barbershop",
+     2017,
+     true
+    ],
+    [
+     "Big Buck Bunny",
+     2008,
+     true
+    ],
+    [
+     "Caminandes: Llamigos",
+     2016,
+     true
+    ],
+    [
+     "Cosmos Laundromat",
+     2015,
+     true
+    ],
+    [
+     "Elephants Dream",
+     2006,
+     true
+    ],
+    [
+     "Night of the Living Dead",
+     1968,
+     true
+    ],
+    [
+     "Sintel",
+     2010,
+     true
+    ],
+    [
+     "Sprite Fright",
+     2021,
+     true
+    ],
+    [
+     "Tears of Steel",
+     2012,
+     true
+    ]
+   ]
+  }
+ },
+ "idle": {
+  "at": "2026-12-24 02:17",
+  "jellyfin": {
+   "mb_median": 166,
+   "mb": [
+    222,
+    173,
+    171,
+    162,
+    160,
+    160
+   ],
+   "cores": 0.004
+  },
+  "plex": {
+   "mb_median": 33,
+   "mb": [
+    34,
+    33,
+    33,
+    33,
+    33,
+    33
+   ],
+   "cores": 0.007
+  }
+ },
+ "convert": {
+  "at": "2026-12-24 02:25",
+  "jellyfin": {
+   "first_piece_s": 0.62,
+   "cores": 9.09,
+   "speed_x": 12.7
+  },
+  "plex": {
+   "cores": 6.39,
+   "speed_x": 11.5,
+   "size": "1280x720",
+   "throttled": false,
+   "hw": false
+  },
+  "cpus": 12,
+  "cpu": "Intel(R) Xeon(R) E-2276G CPU @ 3.80GHz"
+ },
+ "talk": {
+  "at": "2026-12-24 02:45",
+  "minutes_idle": 10,
+  "idle": {
+   "jellyfin": {},
+   "plex": {
+    "analytics.plex.tv": 6
+   }
+  },
+  "restart_150s": {
+   "jellyfin": {
+    "repo.jellyfin.org": 2,
+    "nyc1.mirror.jellyfin.org": 2
+   },
+   "plex": {
+    "o17675.ingest.sentry.io": 2,
+    "servers.plex.tv": 12,
+    "meta.plex.tv": 4,
+    "172-20-0-2.<server id>.plex.direct": 2,
+    "pubsub03.pop.ewr.plex.bz": 4,
+    "analytics.plex.tv": 2,
+    "metadata.provider.plex.tv": 4,
+    "vod.provider.plex.tv": 2,
+    "pubsub08.pop.atl.plex.bz": 2,
+    "pubsub05.pop.fmt.plex.bz": 2,
+    "pubsub01.pop.dfw.plex.bz": 2,
+    "pubsub03.pop.fra.plex.bz": 2,
+    "pubsub00.pop.hnd.plex.bz": 2,
+    "pubsub02.pop.lhr.plex.bz": 2,
+    "pubsub04.pop.sin.plex.bz": 2,
+    "pubsub02.pop.yyz.plex.bz": 2,
+    "pubsub00.pop.ewr.plex.bz": 2
+   }
+  }
+ }
+}

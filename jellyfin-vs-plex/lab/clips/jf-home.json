@@ -1,0 +1,10 @@
+[
+  {"action": "type", "selector": "#txtManualName", "text": "film", "id": "u", "after": 0.2},
+  {"action": "type", "selector": "#txtManualPassword", "text": "lab", "id": "p", "after": 0.2},
+  {"action": "click", "selector": "button:has-text('Sign In'):visible", "id": "in", "after": 0.6},
+  {"action": "move", "at": [800, 230], "id": "away", "after": 4.5},
+  {"action": "mark", "selector": "h2:has-text('My Media')", "id": "home", "after": 1.5},
+  {"action": "mark", "selector": "text=Recently Added in Movies", "id": "row", "after": 2.0},
+  {"action": "mark", "selector": "a.textActionButton:has-text('Sintel')", "id": "film1", "after": 1.5},
+  {"action": "mark", "selector": "a.textActionButton:has-text('Big Buck Bunny')", "id": "film2", "after": 1.5}
+]

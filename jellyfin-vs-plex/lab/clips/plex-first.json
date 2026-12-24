@@ -1,0 +1,8 @@
+[
+  {"action": "wait", "for": "iframe >> internal:control=enter-frame >> text=Continue with Google", "id": "signin", "after": 1.5},
+  {"action": "mark", "selector": "iframe >> internal:control=enter-frame >> button:has-text('Continue with Google')", "id": "google", "after": 1.0},
+  {"action": "mark", "selector": "iframe >> internal:control=enter-frame >> button:has-text('Continue with Email')", "id": "email", "after": 1.2},
+  {"action": "click", "selector": "iframe >> internal:control=enter-frame >> text=What's this?", "id": "whats", "after": 2.0},
+  {"action": "mark", "selector": "iframe >> internal:control=enter-frame >> text=You must be signed in", "id": "must", "after": 2.5},
+  {"action": "mark", "selector": "iframe >> internal:control=enter-frame >> text=Skip and accept limited functionality", "id": "skip", "after": 2.5}
+]

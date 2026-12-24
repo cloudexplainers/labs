@@ -1,0 +1,7 @@
+[
+  {"action": "wait", "for": "h2:has-text(\"What's On Now\")", "id": "row", "after": 1.5},
+  {"action": "mark", "selector": "a[href*='source=store']:has-text('Rentals'):visible", "id": "rentals", "after": 1.2},
+  {"action": "mark", "selector": "text=Go Premium", "id": "premium", "after": 1.5},
+  {"action": "click", "selector": "[data-testid=sidebarMore]", "id": "more", "after": 2.0},
+  {"action": "click", "selector": "a[href*='com.plexapp']:has-text('Movies'):visible", "id": "movies", "after": 4.0}
+]

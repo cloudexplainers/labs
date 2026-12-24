@@ -1,0 +1,9 @@
+[
+  {"action": "mark", "selector": "h1:visible, h2:visible", "id": "welcome", "after": 1.2},
+  {"action": "type", "selector": "#txtServerName", "text": "homelab", "clear": true, "id": "name", "after": 0.8},
+  {"action": "click", "selector": "button:has-text('Next'):visible", "id": "next1", "after": 1.6},
+  {"action": "type", "selector": "#txtUsername", "text": "home", "clear": true, "id": "user", "after": 0.5},
+  {"action": "type", "selector": "#txtManualPassword", "text": "lab-only", "id": "pw", "after": 0.4},
+  {"action": "type", "selector": "#txtPasswordConfirm", "text": "lab-only", "id": "pw2", "after": 0.5},
+  {"action": "click", "selector": "button:has-text('Next'):visible", "id": "next2", "after": 3.0}
+]
