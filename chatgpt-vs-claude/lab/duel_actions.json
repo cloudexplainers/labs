@@ -1,0 +1,4 @@
+[{"action":"wait","seconds":0.8,"id":"ready"},
+ {"action":"click","selector":"#go","id":"go","after":31.5},
+ {"action":"mark","selector":"#a","id":"end_a"},
+ {"action":"mark","selector":"#b","id":"end_b","after":1.5}]

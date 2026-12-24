@@ -1,0 +1,442 @@
+{
+ "white": "claude",
+ "black": "chatgpt",
+ "models": {
+  "chatgpt": "gpt-6-luna",
+  "claude": "claude-sonnet-5-6"
+ },
+ "illegal": {
+  "chatgpt": 6,
+  "claude": 0
+ },
+ "moves": [
+  {
+   "who": "claude",
+   "san": "e4",
+   "uci": "e2e4",
+   "illegal": [],
+   "s": 1.1,
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+  },
+  {
+   "who": "chatgpt",
+   "san": "e5",
+   "uci": "e7e5",
+   "illegal": [],
+   "s": 2.1,
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+  },
+  {
+   "who": "claude",
+   "san": "Nf3",
+   "uci": "g1f3",
+   "illegal": [],
+   "s": 1.1,
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Nc6",
+   "uci": "b8c6",
+   "illegal": [],
+   "s": 2.2,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+  },
+  {
+   "who": "claude",
+   "san": "Bb5",
+   "uci": "f1b5",
+   "illegal": [],
+   "s": 1.3,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+  },
+  {
+   "who": "chatgpt",
+   "san": "a6",
+   "uci": "a7a6",
+   "illegal": [],
+   "s": 2.1,
+   "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4"
+  },
+  {
+   "who": "claude",
+   "san": "Ba4",
+   "uci": "b5a4",
+   "illegal": [],
+   "s": 1.2,
+   "fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Nf6",
+   "uci": "g8f6",
+   "illegal": [],
+   "s": 2.3,
+   "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5"
+  },
+  {
+   "who": "claude",
+   "san": "O-O",
+   "uci": "e1g1",
+   "illegal": [],
+   "s": 1.1,
+   "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Be7",
+   "uci": "f8e7",
+   "illegal": [
+    "O-O"
+   ],
+   "s": 2.6,
+   "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6"
+  },
+  {
+   "who": "claude",
+   "san": "Re1",
+   "uci": "f1e1",
+   "illegal": [],
+   "s": 1.2,
+   "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 5 6"
+  },
+  {
+   "who": "chatgpt",
+   "san": "O-O",
+   "uci": "e8g8",
+   "illegal": [],
+   "s": 2.8,
+   "fen": "r1bq1rk1/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w - - 6 7"
+  },
+  {
+   "who": "claude",
+   "san": "c3",
+   "uci": "c2c3",
+   "illegal": [],
+   "s": 3.0,
+   "fen": "r1bq1rk1/1pppbppp/p1n2n2/4p3/B3P3/2P2N2/PP1P1PPP/RNBQR1K1 b - - 0 7"
+  },
+  {
+   "who": "chatgpt",
+   "san": "b5",
+   "uci": "b7b5",
+   "illegal": [],
+   "s": 2.7,
+   "fen": "r1bq1rk1/2ppbppp/p1n2n2/1p2p3/B3P3/2P2N2/PP1P1PPP/RNBQR1K1 w - - 0 8"
+  },
+  {
+   "who": "claude",
+   "san": "Bb3",
+   "uci": "a4b3",
+   "illegal": [],
+   "s": 1.1,
+   "fen": "r1bq1rk1/2ppbppp/p1n2n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 b - - 1 8"
+  },
+  {
+   "who": "chatgpt",
+   "san": "d6",
+   "uci": "d7d6",
+   "illegal": [],
+   "s": 2.8,
+   "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 0 9"
+  },
+  {
+   "who": "claude",
+   "san": "h3",
+   "uci": "h2h3",
+   "illegal": [],
+   "s": 1.2,
+   "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Na5",
+   "uci": "c6a5",
+   "illegal": [],
+   "s": 3.0,
+   "fen": "r1bq1rk1/2p1bppp/p2p1n2/np2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 w - - 1 10"
+  },
+  {
+   "who": "claude",
+   "san": "Bc2",
+   "uci": "b3c2",
+   "illegal": [],
+   "s": 1.4,
+   "fen": "r1bq1rk1/2p1bppp/p2p1n2/np2p3/4P3/2P2N1P/PPBP1PP1/RNBQR1K1 b - - 2 10"
+  },
+  {
+   "who": "chatgpt",
+   "san": "c5",
+   "uci": "c7c5",
+   "illegal": [],
+   "s": 2.5,
+   "fen": "r1bq1rk1/4bppp/p2p1n2/npp1p3/4P3/2P2N1P/PPBP1PP1/RNBQR1K1 w - - 0 11"
+  },
+  {
+   "who": "claude",
+   "san": "d4",
+   "uci": "d2d4",
+   "illegal": [],
+   "s": 1.1,
+   "fen": "r1bq1rk1/4bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 b - - 0 11"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Qc7",
+   "uci": "d8c7",
+   "illegal": [],
+   "s": 5.4,
+   "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12"
+  },
+  {
+   "who": "claude",
+   "san": "Nbd2",
+   "uci": "b1d2",
+   "illegal": [],
+   "s": 1.2,
+   "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 2 12"
+  },
+  {
+   "who": "chatgpt",
+   "san": "b4",
+   "uci": "b5b4",
+   "illegal": [],
+   "s": 2.3,
+   "fen": "r1b2rk1/2q1bppp/p2p1n2/n1p1p3/1p1PP3/2P2N1P/PPBN1PP1/R1BQR1K1 w - - 0 13"
+  },
+  {
+   "who": "claude",
+   "san": "d5",
+   "uci": "d4d5",
+   "illegal": [],
+   "s": 3.9,
+   "fen": "r1b2rk1/2q1bppp/p2p1n2/n1pPp3/1p2P3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 0 13"
+  },
+  {
+   "who": "chatgpt",
+   "san": "c4",
+   "uci": "c5c4",
+   "illegal": [],
+   "s": 13.0,
+   "fen": "r1b2rk1/2q1bppp/p2p1n2/n2Pp3/1pp1P3/2P2N1P/PPBN1PP1/R1BQR1K1 w - - 0 14"
+  },
+  {
+   "who": "claude",
+   "san": "cxb4",
+   "uci": "c3b4",
+   "illegal": [],
+   "s": 7.6,
+   "fen": "r1b2rk1/2q1bppp/p2p1n2/n2Pp3/1Pp1P3/5N1P/PPBN1PP1/R1BQR1K1 b - - 0 14"
+  },
+  {
+   "who": "chatgpt",
+   "san": "c3",
+   "uci": "c4c3",
+   "illegal": [],
+   "s": 13.1,
+   "fen": "r1b2rk1/2q1bppp/p2p1n2/n2Pp3/1P2P3/2p2N1P/PPBN1PP1/R1BQR1K1 w - - 0 15"
+  },
+  {
+   "who": "claude",
+   "san": "bxa5",
+   "uci": "b4a5",
+   "illegal": [],
+   "s": 3.8,
+   "fen": "r1b2rk1/2q1bppp/p2p1n2/P2Pp3/4P3/2p2N1P/PPBN1PP1/R1BQR1K1 b - - 0 15"
+  },
+  {
+   "who": "chatgpt",
+   "san": "cxd2",
+   "uci": "c3d2",
+   "illegal": [],
+   "s": 11.3,
+   "fen": "r1b2rk1/2q1bppp/p2p1n2/P2Pp3/4P3/5N1P/PPBp1PP1/R1BQR1K1 w - - 0 16"
+  },
+  {
+   "who": "claude",
+   "san": "Qxd2",
+   "uci": "d1d2",
+   "illegal": [],
+   "s": 5.8,
+   "fen": "r1b2rk1/2q1bppp/p2p1n2/P2Pp3/4P3/5N1P/PPBQ1PP1/R1B1R1K1 b - - 0 16"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Nxe4",
+   "uci": "f6e4",
+   "illegal": [
+    "Nd4"
+   ],
+   "s": 9.9,
+   "fen": "r1b2rk1/2q1bppp/p2p4/P2Pp3/4n3/5N1P/PPBQ1PP1/R1B1R1K1 w - - 0 17"
+  },
+  {
+   "who": "claude",
+   "san": "Rxe4",
+   "uci": "e1e4",
+   "illegal": [],
+   "s": 7.0,
+   "fen": "r1b2rk1/2q1bppp/p2p4/P2Pp3/4R3/5N1P/PPBQ1PP1/R1B3K1 b - - 0 17"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Bf5",
+   "uci": "c8f5",
+   "illegal": [],
+   "s": 15.0,
+   "fen": "r4rk1/2q1bppp/p2p4/P2Ppb2/4R3/5N1P/PPBQ1PP1/R1B3K1 w - - 1 18"
+  },
+  {
+   "who": "claude",
+   "san": "Rc4",
+   "uci": "e4c4",
+   "illegal": [],
+   "s": 5.6,
+   "fen": "r4rk1/2q1bppp/p2p4/P2Ppb2/2R5/5N1P/PPBQ1PP1/R1B3K1 b - - 2 18"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Bxc2",
+   "uci": "f5c2",
+   "illegal": [],
+   "s": 10.5,
+   "fen": "r4rk1/2q1bppp/p2p4/P2Pp3/2R5/5N1P/PPbQ1PP1/R1B3K1 w - - 0 19"
+  },
+  {
+   "who": "claude",
+   "san": "Rxc7",
+   "uci": "c4c7",
+   "illegal": [],
+   "s": 4.5,
+   "fen": "r4rk1/2R1bppp/p2p4/P2Pp3/8/5N1P/PPbQ1PP1/R1B3K1 b - - 0 19"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Rac8",
+   "uci": "a8c8",
+   "illegal": [],
+   "s": 20.6,
+   "fen": "2r2rk1/2R1bppp/p2p4/P2Pp3/8/5N1P/PPbQ1PP1/R1B3K1 w - - 1 20"
+  },
+  {
+   "who": "claude",
+   "san": "Rxc8",
+   "uci": "c7c8",
+   "illegal": [],
+   "s": 8.5,
+   "fen": "2R2rk1/4bppp/p2p4/P2Pp3/8/5N1P/PPbQ1PP1/R1B3K1 b - - 0 20"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Rxc8",
+   "uci": "f8c8",
+   "illegal": [],
+   "s": 8.5,
+   "fen": "2r3k1/4bppp/p2p4/P2Pp3/8/5N1P/PPbQ1PP1/R1B3K1 w - - 0 21"
+  },
+  {
+   "who": "claude",
+   "san": "Qe2",
+   "uci": "d2e2",
+   "illegal": [],
+   "s": 5.7,
+   "fen": "2r3k1/4bppp/p2p4/P2Pp3/8/5N1P/PPb1QPP1/R1B3K1 b - - 1 21"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Bf5",
+   "uci": "c2f5",
+   "illegal": [],
+   "s": 19.9,
+   "fen": "2r3k1/4bppp/p2p4/P2Ppb2/8/5N1P/PP2QPP1/R1B3K1 w - - 2 22"
+  },
+  {
+   "who": "claude",
+   "san": "Be3",
+   "uci": "c1e3",
+   "illegal": [],
+   "s": 4.4,
+   "fen": "2r3k1/4bppp/p2p4/P2Ppb2/8/4BN1P/PP2QPP1/R5K1 b - - 3 22"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Rc2",
+   "uci": "c8c2",
+   "illegal": [],
+   "s": 19.2,
+   "fen": "6k1/4bppp/p2p4/P2Ppb2/8/4BN1P/PPr1QPP1/R5K1 w - - 4 23"
+  },
+  {
+   "who": "claude",
+   "san": "Qxa6",
+   "uci": "e2a6",
+   "illegal": [],
+   "s": 6.4,
+   "fen": "6k1/4bppp/Q2p4/P2Ppb2/8/4BN1P/PPr2PP1/R5K1 b - - 0 23"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Rc3",
+   "uci": "c2c3",
+   "illegal": [],
+   "s": 19.9,
+   "fen": "6k1/4bppp/Q2p4/P2Ppb2/8/2r1BN1P/PP3PP1/R5K1 w - - 1 24"
+  },
+  {
+   "who": "claude",
+   "san": "Qb6",
+   "uci": "a6b6",
+   "illegal": [],
+   "s": 6.9,
+   "fen": "6k1/4bppp/1Q1p4/P2Ppb2/8/2r1BN1P/PP3PP1/R5K1 b - - 2 24"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Rc1+",
+   "uci": "c3c1",
+   "illegal": [],
+   "s": 14.0,
+   "fen": "6k1/4bppp/1Q1p4/P2Ppb2/8/4BN1P/PP3PP1/R1r3K1 w - - 3 25"
+  },
+  {
+   "who": "claude",
+   "san": "Rxc1",
+   "uci": "a1c1",
+   "illegal": [],
+   "s": 4.2,
+   "fen": "6k1/4bppp/1Q1p4/P2Ppb2/8/4BN1P/PP3PP1/2R3K1 b - - 0 25"
+  },
+  {
+   "who": "chatgpt",
+   "san": "Bf6",
+   "uci": "e7f6",
+   "illegal": [],
+   "s": 18.3,
+   "fen": "6k1/5ppp/1Q1p1b2/P2Ppb2/8/4BN1P/PP3PP1/2R3K1 w - - 1 26"
+  },
+  {
+   "who": "claude",
+   "san": "Qxd6",
+   "uci": "b6d6",
+   "illegal": [],
+   "s": 7.4,
+   "fen": "6k1/5ppp/3Q1b2/P2Ppb2/8/4BN1P/PP3PP1/2R3K1 b - - 0 26"
+  },
+  {
+   "who": "chatgpt",
+   "illegal": [
+    "Bxd6",
+    "Be5",
+    "Nc4",
+    "Bf8"
+   ]
+  }
+ ],
+ "outcome": "chatgpt loses: four illegal moves in a row",
+ "final_fen": "6k1/5ppp/3Q1b2/P2Ppb2/8/4BN1P/PP3PP1/2R3K1 b - - 0 26",
+ "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 O-O 7. c3 b5 8. Bb3 d6 9. h3 Na5 10. Bc2 c5 11. d4 Qc7 12. Nbd2 b4 13. d5 c4 14. cxb4 c3 15. bxa5 cxd2 16. Qxd2 Nxe4 17. Rxe4 Bf5 18. Rc4 Bxc2 19. Rxc7 Rac8 20. Rxc8 Rxc8 21. Qe2 Bf5 22. Be3 Rc2 23. Qxa6 Rc3 24. Qb6 Rc1+ 25. Rxc1 Bf6 26. Qxd6",
+ "ambiguous": {
+  "chatgpt": 0,
+  "claude": 0
+ }
+}

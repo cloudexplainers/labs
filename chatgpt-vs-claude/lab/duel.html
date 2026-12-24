@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Both games at once, for the recording: the files are exactly what each assistant wrote, in two frames. One simple player holds the
+     arrow keys for both: it steers under the lowest fish it can still reach. ?a=...&b=... name the two files. -->
+<meta charset="utf-8"><title>Two games</title>
+<style>
+  body { margin: 0; background: #3b3557; height: 720px; overflow: hidden; font: 700 30px "Space Grotesk", system-ui, sans-serif; }
+  .w { position: absolute; top: 20px; width: 608px; height: 680px; border-radius: 18px; overflow: hidden; border: 4px solid #17131f; box-sizing: border-box; background: #0b1d33; }
+  iframe { position: absolute; left: 0; top: 0; border: 0; width: 100%; height: 100%; }
+  #go { position: absolute; left: 620px; top: 700px; width: 40px; height: 16px; opacity: 0; }
+</style>
+<div class="w" id="a" style="left:20px"><iframe></iframe></div>
+<div class="w" id="b" style="left:652px"><iframe></iframe></div>
+<button id="go">go</button>
+<script>
+  const q = new URLSearchParams(location.search), F = ["a", "b"].map((k) => { const f = document.querySelector("#" + k + " iframe"); f.src = "games/" + q.get(k) + ".html"; return f; });
+  // Where everything is: from the game's own variables when they can be read, else from what it draws (the penguin is the
+  // thing drawn at the same height every time). The game's code runs untouched.
+  const spots = new WeakMap(), spy = (w) => { const P = w.CanvasRenderingContext2D.prototype, tr = P.translate, cl = P.clearRect; let now = []; P.clearRect = function (...r) { spots.set(w, now); now = []; return cl.apply(this, r); }; P.translate = function (x, y) { now.push({ x, y }); return tr.call(this, x, y); }; };
+  F.forEach((f) => f.addEventListener("load", () => spy(f.contentWindow)));
+  const read = (w) => { const H = w.document.querySelector("canvas").height; try { const fish = w.eval("fish"); let x; try { x = w.eval("penguin.x"); } catch { x = w.eval("x"); } return { fish, x, H }; } catch { const s = spots.get(w); if (!s || !s.length) return null; const me = s[s.length - 1]; return { fish: s.slice(0, -1), x: me.x, H }; } };
+  const key = (w, type, k) => w.document.dispatchEvent(new w.KeyboardEvent(type, { key: k, bubbles: true, cancelable: true }));
+  document.getElementById("go").onclick = () => F.forEach((f) => {
+    const w = f.contentWindow, b = [...w.document.querySelectorAll("button")].find((x) => x.offsetParent); if (b) b.click();
+    let held = null;
+    setInterval(() => {
+      const s = read(w); if (!s) return;
+      const t = s.fish.filter((p) => p.y > s.H * 0.15 && p.y < s.H * 0.86).sort((p, r) => r.y - p.y)[0], d = t ? t.x - s.x : 0, want = Math.abs(d) < 14 ? null : d > 0 ? "ArrowRight" : "ArrowLeft";
+      if (want !== held) { if (held) key(w, "keyup", held); if (want) key(w, "keydown", want); held = want; }
+    }, 40);
+  });
+</script>

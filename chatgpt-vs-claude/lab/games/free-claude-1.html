@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penguin Fish Catch</title>
+<style>
+  body { margin:0; height:100vh; display:flex; align-items:center; justify-content:center; background:#0b1d33; font-family:system-ui,sans-serif; }
+  #wrap { position:relative; width:min(95vw, 63vh, 480px); aspect-ratio:3/4; }
+  canvas { width:100%; height:100%; display:block; border-radius:12px; }
+  #over { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; background:rgba(5,20,40,.75); color:#fff; border-radius:12px; }
+  #over h1 { margin:0 0 8px; }
+  #final { font-size:24px; }
+  button { font-size:20px; padding:10px 24px; border:0; border-radius:8px; background:#ffb627; cursor:pointer; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="480" height="640"></canvas>
+  <div id="over">
+    <h1>Time's up!</h1>
+    <p id="final"></p>
+    <button id="again">Play again</button>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const over = document.getElementById('over');
+const again = document.getElementById('again');
+const W = 480, H = 640;
+const keys = {};
+let x, fish, score, time, spawn, last, running;
+
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    keys[e.key] = true;
+    e.preventDefault();
+  }
+});
+addEventListener('keyup', e => keys[e.key] = false);
+addEventListener('blur', () => { keys.ArrowLeft = keys.ArrowRight = false; });
+
+function oval(cx, cy, rx, ry, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function triangle(points, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(points[0], points[1]);
+  ctx.lineTo(points[2], points[3]);
+  ctx.lineTo(points[4], points[5]);
+  ctx.fill();
+}
+
+function drawPenguin() {
+  const y = H - 80;
+  oval(x - 15, y + 46, 14, 7, '#ff9f1c');
+  oval(x + 15, y + 46, 14, 7, '#ff9f1c');
+  oval(x - 33, y + 8, 9, 27, '#17202a');
+  oval(x + 33, y + 8, 9, 27, '#17202a');
+  oval(x, y, 34, 48, '#17202a');
+  oval(x, y + 10, 24, 34, '#fff');
+  oval(x - 11, y - 22, 9, 10, '#fff');
+  oval(x + 11, y - 22, 9, 10, '#fff');
+  oval(x - 10, y - 21, 3.5, 4, '#000');
+  oval(x + 10, y - 21, 3.5, 4, '#000');
+  triangle([x - 9, y - 12, x + 9, y - 12, x, y], '#ff9f1c');
+}
+
+function drawFish(f) {
+  triangle([f.x, f.y - 12, f.x - 12, f.y - 30, f.x + 12, f.y - 30], f.color);
+  oval(f.x, f.y, 12, 20, f.color);
+  oval(f.x - 4, f.y + 9, 3, 3, '#000');
+}
+
+function draw() {
+  ctx.fillStyle = '#8fd3f4';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#f4fbff';
+  ctx.fillRect(0, H - 34, W, 34);
+  fish.forEach(drawFish);
+  drawPenguin();
+  ctx.fillStyle = '#0b1d33';
+  ctx.font = 'bold 24px system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('Score: ' + score, 16, 34);
+  ctx.textAlign = 'right';
+  ctx.fillText('Time: ' + Math.ceil(time), W - 16, 34);
+}
+
+function loop(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  time = Math.max(0, time - dt);
+  const dir = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0);
+  x = Math.max(42, Math.min(W - 42, x + dir * 420 * dt));
+
+  spawn -= dt;
+  if (spawn <= 0) {
+    fish.push({
+      x: 25 + Math.random() * (W - 50),
+      y: -20,
+      speed: 180 + Math.random() * 140,
+      color: ['#ff7b54', '#3a86ff', '#8338ec'][Math.floor(Math.random() * 3)]
+    });
+    spawn = 0.6;
+  }
+
+  fish = fish.filter(f => {
+    f.y += f.speed * dt;
+    if (f.y > H - 135 && f.y < H - 50 && Math.abs(f.x - x) < 44) {
+      score++;
+      return false;
+    }
+    return f.y < H + 40;
+  });
+
+  draw();
+  if (time > 0) {
+    running = requestAnimationFrame(loop);
+  } else {
+    document.getElementById('final').textContent = 'Final score: ' + score;
+    over.style.display = 'flex';
+  }
+}
+
+function start() {
+  cancelAnimationFrame(running);
+  x = W / 2;
+  fish = [];
+  score = 0;
+  time = 30;
+  spawn = 0;
+  over.style.display = 'none';
+  again.blur();
+  last = performance.now();
+  running = requestAnimationFrame(loop);
+}
+
+again.addEventListener('click', start);
+start();
+</script>
+</body>
+</html>

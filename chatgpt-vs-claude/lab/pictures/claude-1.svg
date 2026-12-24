@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#bfe6fb"/>
+  <rect x="24" y="24" width="976" height="976" rx="48" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="2 34" stroke-linecap="round"/>
+
+  <g>
+    <circle cx="90" cy="230" r="14" fill="#ff6b8b"/>
+    <circle cx="930" cy="250" r="16" fill="#ffc93c"/>
+    <circle cx="860" cy="360" r="10" fill="#8e6cef"/>
+    <circle cx="520" cy="270" r="11" fill="#ff8c42"/>
+    <circle cx="960" cy="520" r="11" fill="#ff6b8b"/>
+    <rect x="600" y="220" width="14" height="30" rx="4" fill="#8e6cef" transform="rotate(30 607 235)"/>
+    <rect x="70" y="430" width="14" height="30" rx="4" fill="#ffc93c" transform="rotate(-35 77 445)"/>
+    <rect x="770" y="260" width="14" height="30" rx="4" fill="#2fbf9b" transform="rotate(50 777 275)"/>
+  </g>
+
+  <text x="512" y="165" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Arial Rounded MT Bold',sans-serif" font-size="126" font-weight="bold" fill="#e8436a" stroke="#fff" stroke-width="16" stroke-linejoin="round" paint-order="stroke">Leo turns 6</text>
+
+  <!-- table -->
+  <rect x="0" y="860" width="1024" height="164" fill="#f4a261"/>
+  <rect x="0" y="860" width="1024" height="24" fill="#e76f51"/>
+
+  <!-- tail -->
+  <path d="M190 780 C80 830 40 720 95 660 C100 730 140 750 220 710 Z" fill="#5cbf4a" stroke="#2f6b2a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M95 667 L62 615 L124 628 Z" fill="#ffc93c" stroke="#2f6b2a" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- wing -->
+  <path d="M215 610 C130 560 100 480 110 430 Q155 475 180 462 Q190 510 228 505 Q235 545 280 560 Z" fill="#9bdc6a" stroke="#2f6b2a" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- body -->
+  <ellipse cx="290" cy="710" rx="135" ry="155" fill="#5cbf4a" stroke="#2f6b2a" stroke-width="7"/>
+  <ellipse cx="315" cy="735" rx="80" ry="108" fill="#f6eda0"/>
+  <path d="M250 700 H380 M238 740 H392 M247 780 H383" stroke="#d9c86a" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="230" cy="855" rx="65" ry="33" fill="#5cbf4a" stroke="#2f6b2a" stroke-width="7"/>
+  <ellipse cx="370" cy="858" rx="65" ry="33" fill="#5cbf4a" stroke="#2f6b2a" stroke-width="7"/>
+
+  <!-- back spikes -->
+  <path d="M208 420 L150 430 L198 475 L148 510 L212 530 Z" fill="#ffc93c" stroke="#2f6b2a" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- head and snout -->
+  <circle cx="300" cy="480" r="120" fill="#5cbf4a" stroke="#2f6b2a" stroke-width="7"/>
+  <path d="M360 460 C420 440 486 462 486 515 C486 570 420 590 345 570" fill="#5cbf4a" stroke="#2f6b2a" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="443" cy="482" rx="7" ry="10" fill="#2f6b2a"/>
+  <circle cx="370" cy="535" r="30" fill="#ff8fa3" opacity="0.65"/>
+  <!-- puckered mouth -->
+  <ellipse cx="473" cy="538" rx="14" ry="18" fill="#7a2438" stroke="#2f6b2a" stroke-width="6"/>
+  <!-- eyes -->
+  <ellipse cx="300" cy="445" rx="30" ry="36" fill="#fff" stroke="#2f6b2a" stroke-width="5"/>
+  <ellipse cx="375" cy="435" rx="26" ry="33" fill="#fff" stroke="#2f6b2a" stroke-width="5"/>
+  <circle cx="311" cy="452" r="18" fill="#222"/>
+  <circle cx="384" cy="443" r="16" fill="#222"/>
+  <circle cx="318" cy="444" r="6" fill="#fff"/>
+  <circle cx="390" cy="436" r="5" fill="#fff"/>
+
+  <!-- party hat -->
+  <path d="M215 390 L250 230 L355 370 Q285 350 215 390 Z" fill="#8e6cef" stroke="#4b3494" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="252" cy="313" r="12" fill="#ffc93c"/>
+  <circle cx="290" cy="343" r="11" fill="#ff6b8b"/>
+  <circle cx="242" cy="359" r="9" fill="#fff"/>
+  <circle cx="250" cy="228" r="25" fill="#ffc93c" stroke="#4b3494" stroke-width="6"/>
+
+  <!-- arm -->
+  <path d="M340 630 Q420 640 460 690" fill="none" stroke="#2f6b2a" stroke-width="54" stroke-linecap="round"/>
+  <path d="M340 630 Q420 640 460 690" fill="none" stroke="#5cbf4a" stroke-width="40" stroke-linecap="round"/>
+
+  <!-- breath -->
+  <g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+    <path d="M500 525 Q540 500 582 510"/>
+    <path d="M503 546 Q550 535 595 550"/>
+    <path d="M495 567 Q530 575 560 600"/>
+  </g>
+
+  <!-- cake plate -->
+  <ellipse cx="710" cy="862" rx="270" ry="34" fill="#fff" stroke="#b8c4d6" stroke-width="6"/>
+  <!-- cake -->
+  <path d="M500 710 H920 V845 Q710 885 500 845 Z" fill="#ffb3c6" stroke="#a84462" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M500 710 H920 V745 Q895 790 870 745 Q840 730 815 760 Q790 800 760 752 Q735 730 705 760 Q675 795 650 750 Q625 730 600 760 Q570 795 545 748 Q520 730 500 765 Z" fill="#fff7ec"/>
+  <ellipse cx="710" cy="710" rx="210" ry="34" fill="#fff7ec" stroke="#a84462" stroke-width="7"/>
+  <g fill="#8e6cef">
+    <circle cx="545" cy="815" r="11"/><circle cx="655" cy="828" r="11"/><circle cx="765" cy="828" r="11"/><circle cx="875" cy="815" r="11"/>
+  </g>
+  <g fill="#2fbf9b">
+    <circle cx="600" cy="810" r="9"/><circle cx="710" cy="815" r="9"/><circle cx="820" cy="810" r="9"/>
+  </g>
+
+  <!-- six candles -->
+  <g stroke="#1d5f8a" stroke-width="4">
+    <rect x="575" y="622" width="20" height="90" rx="5" fill="#4cc9f0"/>
+    <rect x="625" y="610" width="20" height="112" rx="5" fill="#ffc93c"/>
+    <rect x="675" y="624" width="20" height="92" rx="5" fill="#8e6cef"/>
+    <rect x="725" y="608" width="20" height="116" rx="5" fill="#4cc9f0"/>
+    <rect x="775" y="622" width="20" height="92" rx="5" fill="#ffc93c"/>
+    <rect x="825" y="614" width="20" height="100" rx="5" fill="#8e6cef"/>
+  </g>
+  <!-- flames bending away from the breath -->
+  <g fill="#ff8c42">
+    <path d="M585 622 C560 600 585 588 626 581 C607 596 618 620 585 622 Z"/>
+    <path d="M635 610 C610 590 635 577 674 572 C656 586 667 609 635 610 Z"/>
+    <path d="M685 624 C662 605 684 592 721 588 C704 601 715 622 685 624 Z"/>
+    <path d="M735 608 C713 590 734 578 768 575 C753 587 763 606 735 608 Z"/>
+    <path d="M785 622 C765 605 783 593 814 591 C800 602 810 620 785 622 Z"/>
+    <path d="M835 614 C816 597 833 585 862 584 C849 594 858 612 835 614 Z"/>
+  </g>
+  <g fill="#ffe66d">
+    <circle cx="588" cy="609" r="8"/><circle cx="638" cy="597" r="8"/><circle cx="688" cy="611" r="8"/><circle cx="738" cy="595" r="8"/><circle cx="788" cy="609" r="8"/><circle cx="838" cy="601" r="8"/>
+  </g>
+
+  <text x="512" y="958" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Arial Rounded MT Bold',sans-serif" font-size="52" font-weight="bold" fill="#fff">Come celebrate!</text>
+</svg>

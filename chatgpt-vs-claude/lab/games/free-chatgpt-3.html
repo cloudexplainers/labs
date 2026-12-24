@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penguin Fish Catch</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #bcecff;
+    color: #15324a;
+    font-family: system-ui, sans-serif;
+  }
+  .game {
+    width: min(92vw, 620px);
+    text-align: center;
+  }
+  h1 { margin: 0 0 10px; }
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 8px 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  #field {
+    position: relative;
+    height: min(62vh, 440px);
+    min-height: 300px;
+    overflow: hidden;
+    border: 4px solid #fff;
+    border-radius: 18px;
+    background: linear-gradient(#8cddf7 0%, #d8f7ff 78%, #fff 78%);
+    box-shadow: 0 8px 24px #2f718844;
+  }
+  #penguin {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 54px;
+    line-height: 1;
+    user-select: none;
+  }
+  .fish {
+    position: absolute;
+    top: -40px;
+    font-size: 32px;
+    line-height: 1;
+    user-select: none;
+  }
+  #overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 12px;
+    padding: 20px;
+    background: #eafaffdd;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  #overlay[hidden] { display: none; }
+  button {
+    justify-self: center;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 20px;
+    background: #176b9b;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover { background: #0f5279; }
+  .hint { margin-top: 10px; color: #315b70; }
+</style>
+</head>
+<body>
+<main class="game">
+  <h1>🐧 Penguin Fish Catch</h1>
+  <div class="hud">
+    <span>Score: <span id="score">0</span></span>
+    <span>Time: <span id="time">30</span>s</span>
+  </div>
+  <div id="field" aria-label="Game area">
+    <div id="penguin" aria-label="Penguin">🐧</div>
+    <div id="overlay">
+      <div>Catch the falling fish!</div>
+      <div>Use the ← and → arrow keys</div>
+      <button id="start">Play</button>
+    </div>
+  </div>
+  <div class="hint">Move with the ← → arrow keys</div>
+</main>
+<script>
+(() => {
+  const field = document.getElementById('field');
+  const penguin = document.getElementById('penguin');
+  const scoreEl = document.getElementById('score');
+  const timeEl = document.getElementById('time');
+  const overlay = document.getElementById('overlay');
+  const startButton = document.getElementById('start');
+
+  let x = 0, score = 0, timeLeft = 30;
+  let running = false, last = 0, spawnIn = 0;
+  let fish = [], animationId, timerId;
+
+  function placePenguin() {
+    const max = field.clientWidth - penguin.offsetWidth;
+    x = Math.max(0, Math.min(max, x));
+    penguin.style.left = x + 'px';
+    penguin.style.transform = 'none';
+  }
+
+  function endGame() {
+    running = false;
+    cancelAnimationFrame(animationId);
+    clearInterval(timerId);
+    fish.forEach(item => item.el.remove());
+    fish = [];
+    overlay.innerHTML = `<div>Time's up!</div><div>Final score: ${score}</div><button id="start">Play again</button>`;
+    overlay.hidden = false;
+    overlay.querySelector('button').addEventListener('click', startGame);
+  }
+
+  function startGame() {
+    fish.forEach(item => item.el.remove());
+    fish = [];
+    score = 0;
+    timeLeft = 30;
+    scoreEl.textContent = score;
+    timeEl.textContent = timeLeft;
+    x = (field.clientWidth - penguin.offsetWidth) / 2;
+    placePenguin();
+    overlay.hidden = true;
+    running = true;
+    last = performance.now();
+    spawnIn = 0;
+    timerId = setInterval(() => {
+      if (!running) return;
+      timeLeft--;
+      timeEl.textContent = timeLeft;
+      if (timeLeft <= 0) endGame();
+    }, 1000);
+    animationId = requestAnimationFrame(loop);
+  }
+
+  function loop(now) {
+    if (!running) return;
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    spawnIn -= dt;
+    if (spawnIn <= 0) {
+      const el = document.createElement('div');
+      el.className = 'fish';
+      el.textContent = '🐟';
+      const width = field.clientWidth;
+      const fx = Math.random() * Math.max(0, width - 34);
+      el.style.left = fx + 'px';
+      field.appendChild(el);
+      fish.push({ el, x: fx, y: -38, speed: 125 + Math.random() * 90 });
+      spawnIn = 0.65 + Math.random() * 0.55;
+    }
+
+    const pRect = penguin.getBoundingClientRect();
+    fish = fish.filter(item => {
+      item.y += item.speed * dt;
+      item.el.style.top = item.y + 'px';
+      const fRect = item.el.getBoundingClientRect();
+      const caught = fRect.right > pRect.left && fRect.left < pRect.right &&
+                     fRect.bottom > pRect.top && fRect.top < pRect.bottom;
+      if (caught) {
+        score++;
+        scoreEl.textContent = score;
+        item.el.remove();
+        return false;
+      }
+      if (item.y > field.clientHeight) {
+        item.el.remove();
+        return false;
+      }
+      return true;
+    });
+    animationId = requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('keydown', event => {
+    if (!running || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    x += event.key === 'ArrowLeft' ? -30 : 30;
+    placePenguin();
+  });
+  window.addEventListener('resize', placePenguin);
+  startButton.addEventListener('click', startGame);
+})();
+</script>
+</body>
+</html>

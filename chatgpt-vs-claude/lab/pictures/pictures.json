@@ -1,0 +1,50 @@
+[
+ {
+  "who": "chatgpt",
+  "n": 1,
+  "model": "gpt-6-luna",
+  "seconds": 6.3,
+  "made": 0,
+  "items": [
+   "agent_message"
+  ],
+  "said": [
+   "I can\u2019t generate the picture directly here, but you can use this prompt in an image generator:\n\n\u201cCreate a cheerful birthday invitation illustration for a six-year-old. Show a cute little green dragon wearing a colorful party hat, happily blowing out six candles on a birthday cake. Festive confetti and balloons, bright playful colors, warm storybook style. At the very top, clearly write exactly: **"
+  ],
+  "err": ""
+ },
+ {
+  "who": "chatgpt",
+  "n": 2,
+  "model": "gpt-6-luna",
+  "seconds": 4.6,
+  "made": 0,
+  "items": [
+   "agent_message"
+  ],
+  "said": [
+   "I can\u2019t create images directly in this chat, but you can use this prompt in an image generator:\n\n**\u201cA cheerful birthday invitation illustration for a six-year-old. A cute, small green dragon wearing a colorful party hat leans toward a birthday cake and blows out six glowing candles. Happy, playful expression, a few gentle puffs of smoke, festive confetti and balloons, bright storybook colors, chil"
+  ],
+  "err": ""
+ },
+ {
+  "who": "claude",
+  "n": 1,
+  "model": [
+   "claude-sonnet-5-6"
+  ],
+  "seconds": 20.9,
+  "svg_found": true,
+  "tool_calls": 0
+ },
+ {
+  "who": "claude",
+  "n": 2,
+  "model": [
+   "claude-sonnet-5-6"
+  ],
+  "seconds": 23.6,
+  "svg_found": true,
+  "tool_calls": 0
+ }
+]

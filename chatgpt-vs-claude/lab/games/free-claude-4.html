@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penguin Fish Catch</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0b2540; font-family: system-ui, sans-serif; }
+  #wrap { position: relative; width: min(480px, 100vw, 75vh); }
+  canvas { display: block; width: 100%; }
+  #over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(5,20,40,.75); color: #fff; }
+  #over[hidden] { display: none; }
+  button { font-size: 20px; padding: 10px 24px; border: 0; border-radius: 8px; background: #ffb020; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="480" height="640"></canvas>
+  <div id="over" hidden>
+    <h1>Time's up!</h1>
+    <h2 id="final"></h2>
+    <button id="again">Play again</button>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const over = document.getElementById('over');
+const again = document.getElementById('again');
+const keys = {};
+let x, fish, score, time, spawn, last, playing;
+
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { keys[e.key] = true; e.preventDefault(); }
+});
+addEventListener('keyup', e => { keys[e.key] = false; });
+addEventListener('blur', () => { keys.ArrowLeft = keys.ArrowRight = false; });
+
+function start() {
+  x = 240; fish = []; score = 0; time = 30; spawn = 0; playing = true;
+  over.hidden = true;
+  again.blur();
+  last = performance.now();
+  requestAnimationFrame(loop);
+}
+
+function oval(cx, cy, rx, ry, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function triangle(ax, ay, bx, by, cx, cy, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy);
+  ctx.fill();
+}
+
+function draw() {
+  ctx.fillStyle = '#9fd8f5';
+  ctx.fillRect(0, 0, 480, 640);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 610, 480, 30);
+
+  for (const f of fish) {
+    oval(f.x, f.y, 13, 20, '#f57c20');
+    triangle(f.x, f.y - 16, f.x - 13, f.y - 32, f.x + 13, f.y - 32, '#f57c20');
+    oval(f.x - 4, f.y + 9, 3, 3, '#000');
+  }
+
+  oval(x - 17, 610, 14, 6, '#ffa000');
+  oval(x + 17, 610, 14, 6, '#ffa000');
+  oval(x, 570, 34, 43, '#17202a');
+  oval(x, 581, 23, 30, '#fff');
+  oval(x - 11, 548, 7, 8, '#fff');
+  oval(x + 11, 548, 7, 8, '#fff');
+  oval(x - 11, 549, 3, 3, '#000');
+  oval(x + 11, 549, 3, 3, '#000');
+  triangle(x - 9, 558, x + 9, 558, x, 569, '#ffa000');
+
+  ctx.fillStyle = '#0b2540';
+  ctx.font = 'bold 24px system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('Score: ' + score, 16, 36);
+  ctx.textAlign = 'right';
+  ctx.fillText('Time: ' + Math.ceil(time), 464, 36);
+}
+
+function loop(now) {
+  const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
+  last = now;
+  time = Math.max(0, time - dt);
+  x += ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * 420 * dt;
+  x = Math.max(34, Math.min(446, x));
+
+  spawn -= dt;
+  if (spawn <= 0) {
+    fish.push({ x: 25 + Math.random() * 430, y: -30, speed: 180 + Math.random() * 120 });
+    spawn = 0.6;
+  }
+
+  fish = fish.filter(f => {
+    f.y += f.speed * dt;
+    if (f.y > 525 && f.y < 590 && Math.abs(f.x - x) < 40) { score++; return false; }
+    return f.y < 670;
+  });
+
+  draw();
+  if (time > 0) {
+    requestAnimationFrame(loop);
+  } else {
+    playing = false;
+    document.getElementById('final').textContent = 'Final score: ' + score;
+    over.hidden = false;
+  }
+}
+
+again.addEventListener('click', start);
+start();
+</script>
+</body>
+</html>

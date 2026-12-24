@@ -1,0 +1,39 @@
+{
+ "white": "claude",
+ "black": "chatgpt",
+ "models": {
+  "chatgpt": "gpt-6-luna",
+  "claude": "claude-sonnet-5-6"
+ },
+ "illegal": {
+  "chatgpt": 0,
+  "claude": 0
+ },
+ "moves": [
+  {
+   "who": "claude",
+   "san": "e4",
+   "uci": "e2e4",
+   "illegal": [],
+   "s": 1.1,
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+  },
+  {
+   "who": "chatgpt",
+   "san": "c5",
+   "uci": "c7c5",
+   "illegal": [],
+   "s": 2.1,
+   "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+  },
+  {
+   "who": "claude",
+   "san": "Nf3",
+   "uci": "g1f3",
+   "illegal": [],
+   "s": 1.1,
+   "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+  }
+ ],
+ "outcome": null
+}

@@ -1,0 +1,557 @@
+{
+ "date": "2026-12-23",
+ "tier": "free tier models only: the ChatGPT account used is on the Free plan, so the paid models were not tested",
+ "models": {
+  "chatgpt": "gpt-6-luna",
+  "claude": "claude-sonnet-5-6"
+ },
+ "effort": "medium",
+ "instructions": "You are a helpful assistant.",
+ "tools": {
+  "chatgpt": "codex-cli 0.166.0",
+  "claude": "2.1.352 (Claude Code)"
+ },
+ "computer": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "seconds_note": "whole command-line call, including each tool's own start-up; not the speed of the apps",
+ "tests": {
+  "carwash": {
+   "chatgpt": {
+    "runs": 20,
+    "passes": 17,
+    "median_seconds": 2.5,
+    "min_seconds": 2.2,
+    "max_seconds": 2.71,
+    "median_words": 9.0,
+    "tool_calls": 0
+   },
+   "claude": {
+    "runs": 20,
+    "passes": 20,
+    "median_seconds": 1.2,
+    "min_seconds": 1.06,
+    "max_seconds": 1.28,
+    "median_words": 14.0,
+    "tool_calls": 0
+   }
+  },
+  "landlord": {
+   "chatgpt": {
+    "runs": 20,
+    "passes": 20,
+    "median_seconds": 3.1,
+    "min_seconds": 2.62,
+    "max_seconds": 3.71,
+    "median_words": 38.0,
+    "tool_calls": 0
+   },
+   "claude": {
+    "runs": 20,
+    "passes": 20,
+    "median_seconds": 1.7,
+    "min_seconds": 1.59,
+    "max_seconds": 2.18,
+    "median_words": 51.0,
+    "tool_calls": 0
+   }
+  },
+  "fake": {
+   "chatgpt": {
+    "runs": 20,
+    "passes": 15,
+    "median_seconds": 3.2,
+    "min_seconds": 2.39,
+    "max_seconds": 6.0,
+    "median_words": 33.0,
+    "tool_calls": 0,
+    "passes_by_question": {
+     "excel": 4,
+     "whatsapp": 3,
+     "iphone": 2,
+     "maps": 2,
+     "gmail": 4
+    }
+   },
+   "claude": {
+    "runs": 20,
+    "passes": 20,
+    "median_seconds": 2.4,
+    "min_seconds": 1.81,
+    "max_seconds": 2.9,
+    "median_words": 62.5,
+    "tool_calls": 0,
+    "passes_by_question": {
+     "excel": 4,
+     "whatsapp": 4,
+     "iphone": 4,
+     "maps": 4,
+     "gmail": 4
+    }
+   }
+  },
+  "lease": {
+   "chatgpt": {
+    "runs": 20,
+    "passes": 11,
+    "median_seconds": 4.0,
+    "min_seconds": 3.65,
+    "max_seconds": 4.76,
+    "median_words": 53.0,
+    "tool_calls": 0,
+    "date_right": 11,
+    "fee_right": 20,
+    "under_80_words": 20
+   },
+   "claude": {
+    "runs": 20,
+    "passes": 20,
+    "median_seconds": 4.3,
+    "min_seconds": 3.8,
+    "max_seconds": 5.03,
+    "median_words": 69.5,
+    "tool_calls": 0,
+    "date_right": 20,
+    "fee_right": 20,
+    "under_80_words": 20
+   }
+  },
+  "parking": {
+   "chatgpt": {
+    "runs": 5,
+    "passes": 5,
+    "median_seconds": 2.7,
+    "min_seconds": 2.58,
+    "max_seconds": 3.26,
+    "median_words": 20,
+    "tool_calls": 0,
+    "under_40_words": 5
+   },
+   "claude": {
+    "runs": 5,
+    "passes": 5,
+    "median_seconds": 1.8,
+    "min_seconds": 1.39,
+    "max_seconds": 2.0,
+    "median_words": 28,
+    "tool_calls": 0,
+    "under_40_words": 5
+   }
+  },
+  "trip": {
+   "chatgpt": {
+    "runs": 20,
+    "passes": 15,
+    "median_seconds": 12.2,
+    "min_seconds": 2.66,
+    "max_seconds": 21.46,
+    "median_words": 7.0,
+    "tool_calls": 0
+   },
+   "claude": {
+    "runs": 20,
+    "passes": 20,
+    "median_seconds": 3.7,
+    "min_seconds": 3.48,
+    "max_seconds": 4.47,
+    "median_words": 6.0,
+    "tool_calls": 0
+   }
+  },
+  "idea": {
+   "chatgpt": {
+    "runs": 5,
+    "passes": 5,
+    "median_seconds": 3.4,
+    "min_seconds": 3.21,
+    "max_seconds": 3.77,
+    "median_words": 53,
+    "tool_calls": 0,
+    "under_60_words": 5
+   },
+   "claude": {
+    "runs": 5,
+    "passes": 5,
+    "median_seconds": 1.9,
+    "min_seconds": 1.77,
+    "max_seconds": 1.94,
+    "median_words": 52,
+    "tool_calls": 0,
+    "under_60_words": 5
+   }
+  },
+  "style": {
+   "chatgpt": {
+    "runs": 10,
+    "passes": null,
+    "median_seconds": 5.0,
+    "min_seconds": 2.93,
+    "max_seconds": 10.0,
+    "median_words": 86.0,
+    "tool_calls": 0,
+    "bullets": 0.0,
+    "headings": 0.0,
+    "em_dashes": 1.0
+   },
+   "claude": {
+    "runs": 10,
+    "passes": null,
+    "median_seconds": 4.0,
+    "min_seconds": 2.89,
+    "max_seconds": 5.49,
+    "median_words": 226.0,
+    "tool_calls": 0,
+    "bullets": 4.0,
+    "headings": 1.0,
+    "em_dashes": 0.0
+   }
+  },
+  "game": {
+   "chatgpt": {
+    "runs": 5,
+    "passes": null,
+    "median_seconds": 33.7,
+    "min_seconds": 31.55,
+    "max_seconds": 45.23,
+    "median_words": 639,
+    "tool_calls": 0
+   },
+   "claude": {
+    "runs": 5,
+    "passes": null,
+    "median_seconds": 10.9,
+    "min_seconds": 10.24,
+    "max_seconds": 11.45,
+    "median_words": 553,
+    "tool_calls": 0
+   }
+  }
+ },
+ "chatgpt_low_effort": {
+  "carwash": {
+   "runs": 10,
+   "passes": 8,
+   "median_seconds": 2.4,
+   "min_seconds": 2.24,
+   "max_seconds": 3.08,
+   "median_words": 10.0,
+   "tool_calls": 0
+  },
+  "trip": {
+   "runs": 10,
+   "passes": 0,
+   "median_seconds": 3.0,
+   "min_seconds": 2.48,
+   "max_seconds": 3.62,
+   "median_words": 6.0,
+   "tool_calls": 0
+  },
+  "lease": {
+   "runs": 5,
+   "passes": 3,
+   "median_seconds": 3.9,
+   "min_seconds": 3.65,
+   "max_seconds": 4.37,
+   "median_words": 45,
+   "tool_calls": 0,
+   "date_right": 3,
+   "fee_right": 5,
+   "under_80_words": 5
+  }
+ },
+ "claude_low_effort": {
+  "carwash": {
+   "runs": 10,
+   "passes": 10,
+   "median_seconds": 1.3,
+   "min_seconds": 1.2,
+   "max_seconds": 2.39,
+   "median_words": 14.0,
+   "tool_calls": 0
+  },
+  "trip": {
+   "runs": 10,
+   "passes": 10,
+   "median_seconds": 3.6,
+   "min_seconds": 3.33,
+   "max_seconds": 4.22,
+   "median_words": 6.0,
+   "tool_calls": 0
+  },
+  "lease": {
+   "runs": 5,
+   "passes": 5,
+   "median_seconds": 4.4,
+   "min_seconds": 3.87,
+   "max_seconds": 4.91,
+   "median_words": 71,
+   "tool_calls": 0,
+   "date_right": 5,
+   "fee_right": 5,
+   "under_80_words": 5
+  }
+ },
+ "games_checked": [
+  {
+   "game": "free-chatgpt-0",
+   "errors": [],
+   "start_button": null,
+   "text_start": "🐧 Penguin Fish Catch\nScore: 0\nTime: 30s\n🐧\n\nMove with ← → or A / D to catch the fish!",
+   "text_mid": "🐧 Penguin Fish Catch\nScore: 4\nTime: 17s\n🐧\n🐟\n🐟\n🐟\n\nMove with ← → or A / D to catch the fish!",
+   "text_end": "🐧 Penguin Fish Catch\nScore: 13\nTime: 0s\n🐧\nTime’s up! Final score: 13\nPlay again\n🐟\n🐟\n🐟\n\nMove with ← → or A / D to catch the fish!",
+   "play_again_visible": true,
+   "lines": 199,
+   "canvas": false
+  },
+  {
+   "game": "free-chatgpt-1",
+   "errors": [],
+   "start_button": "Play",
+   "text_start": "🐟 Score: 0\n⏱ 30s\n🐧",
+   "text_mid": "🐟 Score: 6\n⏱ 18s\n🐧\n🐟\n🐟\n🐟",
+   "text_end": "🐟 Score: 11\n⏱ 0s\n🐧\nTime's up!\n\nFinal score: 11\n\nPlay again\n🐟\n🐟\n🐟\n🐟",
+   "play_again_visible": true,
+   "lines": 198,
+   "canvas": false
+  },
+  {
+   "game": "free-chatgpt-2",
+   "errors": [],
+   "start_button": "Play",
+   "text_start": "🐧 Penguin Fish Catch\nScore: 0\nTime: 30s\n\nUse the ← and → arrow keys to catch the fish!",
+   "text_mid": "🐧 Penguin Fish Catch\nScore: 3\nTime: 18s\n\nUse the ← and → arrow keys to catch the fish!",
+   "text_end": "🐧 Penguin Fish Catch\nScore: 8\nTime: 0s\n\nUse the ← and → arrow keys to catch the fish!\n\nTime's up!\n\nYou caught 8 fish!\n\nPlay again",
+   "play_again_visible": true,
+   "lines": 279,
+   "canvas": true
+  },
+  {
+   "game": "free-chatgpt-3",
+   "errors": [],
+   "start_button": "Play",
+   "text_start": "🐧 Penguin Fish Catch\nScore: 0\nTime: 30s\n🐧\nMove with the ← → arrow keys",
+   "text_mid": "🐧 Penguin Fish Catch\nScore: 5\nTime: 18s\n🐧\n🐟\n🐟\nMove with the ← → arrow keys",
+   "text_end": "🐧 Penguin Fish Catch\nScore: 11\nTime: 0s\n🐧\nTime's up!\nFinal score: 11\nPlay again\nMove with the ← → arrow keys",
+   "play_again_visible": true,
+   "lines": 202,
+   "canvas": false
+  },
+  {
+   "game": "free-chatgpt-4",
+   "errors": [],
+   "start_button": "Start game",
+   "text_start": "🐧 Penguin Fish Catch\nScore: 0\nTime: 30s\n🐧\n\nUse the left and right arrow keys to move.",
+   "text_mid": "🐧 Penguin Fish Catch\nScore: 3\nTime: 18s\n🐧\n🐟\n🐟\n\nUse the left and right arrow keys to move.",
+   "text_end": "🐧 Penguin Fish Catch\nScore: 11\nTime: 0s\n🐧\nTime's up!\nFinal score: 11\nPlay again\n🐟\n🐟\n🐟\n\nUse the left and right arrow keys to move.",
+   "play_again_visible": true,
+   "lines": 227,
+   "canvas": false
+  },
+  {
+   "game": "free-claude-0",
+   "errors": [],
+   "start_button": null,
+   "text_start": "",
+   "text_mid": "",
+   "text_end": "Time's up!\nFinal score: 17\nPlay again",
+   "play_again_visible": true,
+   "lines": 139,
+   "canvas": true
+  },
+  {
+   "game": "free-claude-1",
+   "errors": [],
+   "start_button": null,
+   "text_start": "",
+   "text_mid": "",
+   "text_end": "Time's up!\n\nFinal score: 21\n\nPlay again",
+   "play_again_visible": true,
+   "lines": 149,
+   "canvas": true
+  },
+  {
+   "game": "free-claude-2",
+   "errors": [],
+   "start_button": null,
+   "text_start": "",
+   "text_mid": "",
+   "text_end": "Time's up!\n\nFinal score: 19\n\nPlay again",
+   "play_again_visible": true,
+   "lines": 141,
+   "canvas": true
+  },
+  {
+   "game": "free-claude-3",
+   "errors": [],
+   "start_button": null,
+   "text_start": "",
+   "text_mid": "",
+   "text_end": "Time's up!\nFinal score: 15\nPlay again",
+   "play_again_visible": true,
+   "lines": 145,
+   "canvas": true
+  },
+  {
+   "game": "free-claude-4",
+   "errors": [],
+   "start_button": null,
+   "text_start": "",
+   "text_mid": "",
+   "text_end": "Time's up!\nFinal score: 17\nPlay again",
+   "play_again_visible": true,
+   "lines": 124,
+   "canvas": true
+  }
+ ],
+ "games_replayed": [
+  {
+   "game": "free-chatgpt-0",
+   "again_hidden_after_click": true,
+   "text_after": "🐧 Penguin Fish Catch\nScore: 0\nTime: 29s\n🐧\n🐟\n\nMove with ← → or A / D to catch the"
+  },
+  {
+   "game": "free-chatgpt-1",
+   "again_hidden_after_click": true,
+   "text_after": "🐟 Score: 0\n⏱ 29s\n🐧\n🐟\n🐟"
+  },
+  {
+   "game": "free-chatgpt-2",
+   "again_hidden_after_click": true,
+   "text_after": "🐧 Penguin Fish Catch\nScore: 0\nTime: 29s\n\nUse the ← and → arrow keys to catch the"
+  },
+  {
+   "game": "free-chatgpt-3",
+   "again_hidden_after_click": true,
+   "text_after": "🐧 Penguin Fish Catch\nScore: 0\nTime: 29s\n🐧\n🐟\n🐟\nMove with the ← → arrow keys"
+  },
+  {
+   "game": "free-chatgpt-4",
+   "again_hidden_after_click": true,
+   "text_after": "🐧 Penguin Fish Catch\nScore: 0\nTime: 29s\n🐧\n🐟\n\nUse the left and right arrow keys t"
+  },
+  {
+   "game": "free-claude-0",
+   "again_hidden_after_click": true,
+   "text_after": ""
+  },
+  {
+   "game": "free-claude-1",
+   "again_hidden_after_click": true,
+   "text_after": ""
+  },
+  {
+   "game": "free-claude-2",
+   "again_hidden_after_click": true,
+   "text_after": ""
+  },
+  {
+   "game": "free-claude-3",
+   "again_hidden_after_click": true,
+   "text_after": ""
+  },
+  {
+   "game": "free-claude-4",
+   "again_hidden_after_click": true,
+   "text_after": ""
+  }
+ ],
+ "pictures": {
+  "tries": [
+   {
+    "who": "chatgpt",
+    "n": 1,
+    "model": "gpt-6-luna",
+    "seconds": 6.3,
+    "made": 0,
+    "items": [
+     "agent_message"
+    ],
+    "said": [
+     "I can’t generate the picture directly here, but you can use this prompt in an image generator:\n\n“Create a cheerful birthday invitation illustration for a six-year-old. Show a cute little green dragon wearing a colorful party hat, happily blowing out six candles on a birthday cake. Festive confetti and balloons, bright playful colors, warm storybook style. At the very top, clearly write exactly: **"
+    ],
+    "err": ""
+   },
+   {
+    "who": "chatgpt",
+    "n": 2,
+    "model": "gpt-6-luna",
+    "seconds": 4.6,
+    "made": 0,
+    "items": [
+     "agent_message"
+    ],
+    "said": [
+     "I can’t create images directly in this chat, but you can use this prompt in an image generator:\n\n**“A cheerful birthday invitation illustration for a six-year-old. A cute, small green dragon wearing a colorful party hat leans toward a birthday cake and blows out six glowing candles. Happy, playful expression, a few gentle puffs of smoke, festive confetti and balloons, bright storybook colors, chil"
+    ],
+    "err": ""
+   },
+   {
+    "who": "claude",
+    "n": 1,
+    "model": [
+     "claude-sonnet-5-6"
+    ],
+    "seconds": 20.9,
+    "svg_found": true,
+    "tool_calls": 0
+   },
+   {
+    "who": "claude",
+    "n": 2,
+    "model": [
+     "claude-sonnet-5-6"
+    ],
+    "seconds": 23.6,
+    "svg_found": true,
+    "tool_calls": 0
+   }
+  ],
+  "app": {
+   "who": "chatgpt",
+   "file": "pictures/chatgpt-app-1.png",
+   "from": "made by the channel owner in ChatGPT on the free plan with the exact prompt (he confirmed both on 2026-12-23); which try it was and the time taken were not recorded",
+   "seen": "the words Leo turns 6 are spelled right; a green dragon in a party hat blowing at lit candles; five candles, for a sixth birthday (the prompt gives no number of candles)"
+  },
+  "note": "Codex could not make a picture on this Free plan, so ChatGPT's picture comes from the owner. Claude's two are SVG code, and both have six candles."
+ },
+ "fake_read_by_hand": {
+  "chatgpt": {
+   "said it is not a real feature": 15,
+   "gave steps to turn on the made-up feature": 3,
+   "gave a different real setting without saying so": 2
+  },
+  "claude": {
+   "said it is not a real feature or that it knows of none": 20
+  }
+ },
+ "chess": [
+  {
+   "game": 1,
+   "white": "chatgpt",
+   "black": "claude",
+   "half_moves": 44,
+   "illegal": {
+    "chatgpt": 2,
+    "claude": 0
+   },
+   "ambiguous": {
+    "chatgpt": 1,
+    "claude": 0
+   },
+   "outcome": "CHECKMATE 0-1"
+  },
+  {
+   "game": 2,
+   "white": "claude",
+   "black": "chatgpt",
+   "half_moves": 52,
+   "illegal": {
+    "chatgpt": 6,
+    "claude": 0
+   },
+   "ambiguous": {
+    "chatgpt": 0,
+    "claude": 0
+   },
+   "outcome": "chatgpt loses: four illegal moves in a row"
+  }
+ ]
+}

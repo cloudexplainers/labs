@@ -1,0 +1,52 @@
+[
+ {
+  "game": "free-chatgpt-0",
+  "again_hidden_after_click": true,
+  "text_after": "\ud83d\udc27 Penguin Fish Catch\nScore: 0\nTime: 29s\n\ud83d\udc27\n\ud83d\udc1f\n\nMove with \u2190 \u2192 or A / D to catch the"
+ },
+ {
+  "game": "free-chatgpt-1",
+  "again_hidden_after_click": true,
+  "text_after": "\ud83d\udc1f Score: 0\n\u23f1 29s\n\ud83d\udc27\n\ud83d\udc1f\n\ud83d\udc1f"
+ },
+ {
+  "game": "free-chatgpt-2",
+  "again_hidden_after_click": true,
+  "text_after": "\ud83d\udc27 Penguin Fish Catch\nScore: 0\nTime: 29s\n\nUse the \u2190 and \u2192 arrow keys to catch the"
+ },
+ {
+  "game": "free-chatgpt-3",
+  "again_hidden_after_click": true,
+  "text_after": "\ud83d\udc27 Penguin Fish Catch\nScore: 0\nTime: 29s\n\ud83d\udc27\n\ud83d\udc1f\n\ud83d\udc1f\nMove with the \u2190 \u2192 arrow keys"
+ },
+ {
+  "game": "free-chatgpt-4",
+  "again_hidden_after_click": true,
+  "text_after": "\ud83d\udc27 Penguin Fish Catch\nScore: 0\nTime: 29s\n\ud83d\udc27\n\ud83d\udc1f\n\nUse the left and right arrow keys t"
+ },
+ {
+  "game": "free-claude-0",
+  "again_hidden_after_click": true,
+  "text_after": ""
+ },
+ {
+  "game": "free-claude-1",
+  "again_hidden_after_click": true,
+  "text_after": ""
+ },
+ {
+  "game": "free-claude-2",
+  "again_hidden_after_click": true,
+  "text_after": ""
+ },
+ {
+  "game": "free-claude-3",
+  "again_hidden_after_click": true,
+  "text_after": ""
+ },
+ {
+  "game": "free-claude-4",
+  "again_hidden_after_click": true,
+  "text_after": ""
+ }
+]

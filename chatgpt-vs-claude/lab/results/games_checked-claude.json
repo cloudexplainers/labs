@@ -1,0 +1,57 @@
+[
+ {
+  "game": "free-claude-0",
+  "errors": [],
+  "start_button": null,
+  "text_start": "",
+  "text_mid": "",
+  "text_end": "Time's up!\nFinal score: 17\nPlay again",
+  "play_again_visible": true,
+  "lines": 139,
+  "canvas": true
+ },
+ {
+  "game": "free-claude-1",
+  "errors": [],
+  "start_button": null,
+  "text_start": "",
+  "text_mid": "",
+  "text_end": "Time's up!\n\nFinal score: 21\n\nPlay again",
+  "play_again_visible": true,
+  "lines": 149,
+  "canvas": true
+ },
+ {
+  "game": "free-claude-2",
+  "errors": [],
+  "start_button": null,
+  "text_start": "",
+  "text_mid": "",
+  "text_end": "Time's up!\n\nFinal score: 19\n\nPlay again",
+  "play_again_visible": true,
+  "lines": 141,
+  "canvas": true
+ },
+ {
+  "game": "free-claude-3",
+  "errors": [],
+  "start_button": null,
+  "text_start": "",
+  "text_mid": "",
+  "text_end": "Time's up!\nFinal score: 15\nPlay again",
+  "play_again_visible": true,
+  "lines": 145,
+  "canvas": true
+ },
+ {
+  "game": "free-claude-4",
+  "errors": [],
+  "start_button": null,
+  "text_start": "",
+  "text_mid": "",
+  "text_end": "Time's up!\nFinal score: 17\nPlay again",
+  "play_again_visible": true,
+  "lines": 124,
+  "canvas": true
+ }
+]
