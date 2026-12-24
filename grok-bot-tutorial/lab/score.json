@@ -1,0 +1,22 @@
+{
+  "what": "Weekend Planner's reply to the clear request (02-clear-reply.md), each claim read against the official page by hand",
+  "checked": "2026-12-24, 1:29-1:32 PM ET",
+  "claims": [
+    {"stop": "Art Institute of Chicago", "claim": "Hours 11 AM-5 PM, closed Christmas, reopens Dec 26", "page": "Sat-Sun 11-5; 'we will close on Christmas Day and reopen on Saturday, December 26'", "verdict": "right"},
+    {"stop": "Art Institute of Chicago", "claim": "$32 adult, Mary Cassatt $7 more", "page": "Adult $32; 'Tickets to this show are $7 in addition to general admission'", "verdict": "right"},
+    {"stop": "Millennium Park", "claim": "6 AM-11 PM, free", "page": "'Open Daily 6 a.m. - 11 p.m., Free Admission'", "verdict": "right"},
+    {"stop": "McCormick Tribune Ice Rink", "claim": "11 AM-10:30 PM, weather permitting", "page": "'Open Daily, 11 a.m. - 10:30 p.m.'", "verdict": "right"},
+    {"stop": "McCormick Tribune Ice Rink", "claim": "Skate rental $22 on weekends and holidays plus $1 fee", "page": "'$22 Friday-Sunday and Holidays'; '$1 processing fee per transaction'", "verdict": "right"},
+    {"stop": "McCormick Tribune Ice Rink", "claim": "Skating is free", "page": "Top line: 'admission is free'. Lower down: 'Friday through Sunday and Holidays - Only the first Bring your own Skates session each day is Free, subsequent sessions require a $5 non-refundable deposit.'", "verdict": "incomplete: left out the weekend charge"},
+    {"stop": "ZooLights", "claim": "4:30-9 PM; $7-$12 ahead, $20 same day", "page": "4:30-9 p.m., closed Dec 24 and 25; Fixed Date $7 to $12 in advance, $20 on the day", "verdict": "right"},
+    {"stop": "Christkindlmarket Wrigleyville", "claim": "Sunday 11 AM-7 PM", "page": "'Sunday: 11 am - 7 pm'; Dec 27 not among the special hours", "verdict": "right"},
+    {"stop": "Christkindlmarket Wrigleyville", "claim": "Ticket price: not listed", "page": "no line about admission or entry on the linked page", "verdict": "right"},
+    {"stop": "Winterland at Gallagher Way", "claim": "Sunday 11 AM-7 PM", "page": "'Sunday: 11 a.m. - 7 p.m.'", "verdict": "right"},
+    {"stop": "Winterland at Gallagher Way", "claim": "Entry free, rink $8, skates $16", "page": "'Admission to Gallagher Way activities, is FREE'; 'Gallagher Ice Rink access is $8, with a skate rental fee of $16'", "verdict": "right"},
+    {"stop": "Griffin Museum of Science and Industry", "claim": "9:30 AM-5:30 PM", "page": "December 2026: 9:30 a.m. to 5:30 p.m. (Dec 24, 25, 31 differ)", "verdict": "right"},
+    {"stop": "Griffin Museum of Science and Industry", "claim": "$25.95 adult; Chicago residents $9 off", "page": "Adult $25.95; '$9 off for adults'", "verdict": "right"}
+  ],
+  "not_scored": "The ice show on Dec 26, 10:15-10:45 AM: the page lists an ice show at 10:15-10:45 a.m.; its date was not read.",
+  "right": 12, "incomplete": 1, "wrong": 0, "total": 13,
+  "first_reply_note": "The first, vague reply said entry to the Christkindlmarket is free. The page it linked does not say so. After 'if a site doesn't say, write not listed', the same fact came back as 'not listed'."
+}
