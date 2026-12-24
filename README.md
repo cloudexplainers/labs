@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How to Fix Claude Code 'Usage Limit Reached'](https://youtu.be/KTHBMKB1BrU) | [page](https://cloudexplainers.com/how-to-fix-claude-code-usage-limit-reached/) | [claude-code-usage-limit](claude-code-usage-limit/) |
 | [OpenRouter: Full Tutorial for Beginners](https://youtu.be/C-cxAhrBk7k) | [page](https://cloudexplainers.com/openrouter-full-tutorial-for-beginners/) | [openrouter-tutorial](openrouter-tutorial/) |
 | [ChatGPT vs Claude: Which One Should You Use?](https://youtu.be/2ywgnayZKEY) | [page](https://cloudexplainers.com/chatgpt-vs-claude-which-one-should-you-use/) | [chatgpt-vs-claude](chatgpt-vs-claude/) |
 | [How to Fix SSH 'Permissions Are Too Open' Errors](https://youtu.be/KwSApiwwTHY) | [page](https://cloudexplainers.com/how-to-fix-ssh-permissions-are-too-open-errors/) | [ssh-permissions-too-open](ssh-permissions-too-open/) |

@@ -1,0 +1,1143 @@
+{
+ "fresh_warmup": {
+  "cmd": "claude -p \"Reply with OK.\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:07:26",
+  "seconds": 4.7,
+  "turns": 1,
+  "result": "OK",
+  "session": "chat-1",
+  "session_total_usd": 0.0560924,
+  "input": 2,
+  "cache_write": 6700,
+  "cache_read": 12022,
+  "output": 4,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 6700,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 4,
+    "cacheReadInputTokens": 12022,
+    "cacheCreationInputTokens": 6700,
+    "webSearchRequests": 0,
+    "costUSD": 0.0560924,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 6700,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:07:26-0500",
+  "own_usd": 0.0561
+ },
+ "fresh_ask": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:07:31",
+  "seconds": 4.6,
+  "turns": 1,
+  "result": "HTTP 404 means the server was reached but couldn't find the requested resource at that URL.",
+  "session": "chat-2",
+  "session_total_usd": 0.0449428,
+  "input": 2,
+  "cache_write": 5201,
+  "cache_read": 13534,
+  "output": 31,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 5201,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 31,
+    "cacheReadInputTokens": 13534,
+    "cacheCreationInputTokens": 5201,
+    "webSearchRequests": 0,
+    "costUSD": 0.0449428,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 5201,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:07:31-0500",
+  "own_usd": 0.0449
+ },
+ "long_fill": {
+  "cmd": "claude -p \"These are the last four days of our shop's server log. Keep them in mind. Reply with OK.\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:07:32",
+  "seconds": 1.2,
+  "turns": 1,
+  "result": "OK",
+  "session": "chat-3",
+  "session_total_usd": 0.9760508,
+  "input": 2,
+  "cache_write": 121657,
+  "cache_read": 13534,
+  "output": 4,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 121657,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 4,
+    "cacheReadInputTokens": 13534,
+    "cacheCreationInputTokens": 121657,
+    "webSearchRequests": 0,
+    "costUSD": 0.9760508,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 121657,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:07:32-0500",
+  "own_usd": 0.9761
+ },
+ "long_ask": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:07:37",
+  "seconds": 4.4,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the resource you requested.",
+  "session": "chat-4",
+  "session_total_usd": 1.003945,
+  "input": 2,
+  "cache_write": 46,
+  "cache_read": 135191,
+  "output": 24,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 46,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 4,
+    "outputTokens": 28,
+    "thinkingTokens": 0,
+    "cacheReadInputTokens": 148725,
+    "cacheCreationInputTokens": 121703,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 121703,
+    "webSearchRequests": 0,
+    "costUSD": 1.003945,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T20:07:37-0500",
+  "own_usd": 0.0279
+ },
+ "long_ask_2": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:07:41",
+  "seconds": 4.3,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the requested resource at that URL.",
+  "session": "chat-5",
+  "session_total_usd": 1.0036462,
+  "input": 2,
+  "cache_write": 0,
+  "cache_read": 135237,
+  "output": 27,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 4,
+    "outputTokens": 31,
+    "thinkingTokens": 0,
+    "cacheReadInputTokens": 148771,
+    "cacheCreationInputTokens": 121657,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 121657,
+    "webSearchRequests": 0,
+    "costUSD": 1.0036462,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T20:07:41-0500",
+  "own_usd": 0.0276
+ },
+ "long_ask_sonnet": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-sonnet-5-6",
+  "at": "2026-12-23T20:07:47",
+  "seconds": 6.1,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the resource you requested.",
+  "session": "chat-6",
+  "session_total_usd": 1.470437,
+  "input": 2,
+  "cache_write": 123235,
+  "cache_read": 12022,
+  "output": 24,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 123235,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 4,
+    "thinkingTokens": 0,
+    "cacheReadInputTokens": 13534,
+    "cacheCreationInputTokens": 121657,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 121657,
+    "webSearchRequests": 0,
+    "costUSD": 0.9760508,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000
+   },
+   "claude-sonnet-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 24,
+    "cacheReadInputTokens": 12022,
+    "cacheCreationInputTokens": 123235,
+    "webSearchRequests": 0,
+    "costUSD": 0.4943862,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 123235,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T20:07:47-0500",
+  "own_usd": 0.4944
+ },
+ "long_compact": {
+  "cmd": "claude -p /compact --model claude-opus-5-6",
+  "at": "2026-12-23T20:08:10",
+  "seconds": 23.4,
+  "turns": 0,
+  "result": "",
+  "session": "chat-7",
+  "session_total_usd": 1.0667218,
+  "input": 0,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 0,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 1735,
+    "outputTokens": 2839,
+    "thinkingTokens": 941,
+    "cacheReadInputTokens": 148729,
+    "cacheCreationInputTokens": 121657,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 121657,
+    "webSearchRequests": 0,
+    "costUSD": 1.0667218,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T20:08:10-0500",
+  "own_usd": 0.0
+ },
+ "compact_ask": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:08:15",
+  "seconds": 4.7,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the resource you requested.",
+  "session": "chat-7",
+  "session_total_usd": 1.1292446,
+  "input": 2,
+  "cache_write": 7416,
+  "cache_read": 13534,
+  "output": 24,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 7416,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 1737,
+    "outputTokens": 2863,
+    "thinkingTokens": 941,
+    "cacheReadInputTokens": 162263,
+    "cacheCreationInputTokens": 129073,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 129073,
+    "webSearchRequests": 0,
+    "costUSD": 1.1292446,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T20:08:15-0500",
+  "own_usd": 0.0625
+ },
+ "fix_opus_1": {
+  "cmd": "claude -p \"npm test fails. Find the bug, fix it in split.js and run npm test until all tests pass.\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:08:33",
+  "seconds": 17.3,
+  "turns": 7,
+  "result": "I fixed the bug in `split.js`, and all 6 tests now pass.\n\n**Bug:** `splitBill` rounded one share and gave that same amount to everyone, so leftover cents disappeared. For example, $100 between 3 people came to 3 \u00d7 $33.33 = $99.99.\n\n**Fix:** `splitBill` (`split.js:17`) now divides the total in whole cents and gives any leftover cents, one each, to the first people in the list. $100 between 3 is now $33.34, $33.33 and $33.33, so the shares always add up to the total.\n\nFriends' shares can now differ by a cent. `page.js` needs no changes, because it already lists each share separately. I didn't op",
+  "session": "chat-8",
+  "session_total_usd": 0.1256892,
+  "input": 10,
+  "cache_write": 9715,
+  "cache_read": 96946,
+  "output": 1427,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 9715,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 10,
+    "outputTokens": 1427,
+    "cacheReadInputTokens": 96946,
+    "cacheCreationInputTokens": 9715,
+    "webSearchRequests": 0,
+    "costUSD": 0.1256892,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 9715,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:08:33-0500",
+  "own_usd": 0.1257,
+  "tests": [
+   "\u2139 pass 6",
+   "\u2139 fail 0"
+  ]
+ },
+ "fix_opus_2": {
+  "cmd": "claude -p \"npm test fails. Find the bug, fix it in split.js and run npm test until all tests pass.\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:08:50",
+  "seconds": 16.8,
+  "turns": 7,
+  "result": "I fixed the bug in `split.js`, and all 6 tests now pass.\n\n**Bug:** `splitBill` rounded one share to the nearest cent and gave that same amount to everyone, so the shares didn't always add up to the total. For example, $100 between 3 people gave 3 \u00d7 $33.33 = $99.99.\n\n**Fix:** it now splits the total in whole cents and gives any leftover cents to the first people in the list, one each. $100 between 3 is now $33.34, $33.33 and $33.33.\n\nThis means shares can differ by a cent when a bill doesn't divide evenly. `page.js` lists each share separately, so it needed no changes. I haven't committed the f",
+  "session": "chat-9",
+  "session_total_usd": 0.1154464,
+  "input": 10,
+  "cache_write": 8587,
+  "cache_read": 96052,
+  "output": 1375,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 8587,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 10,
+    "outputTokens": 1375,
+    "cacheReadInputTokens": 96052,
+    "cacheCreationInputTokens": 8587,
+    "webSearchRequests": 0,
+    "costUSD": 0.1154464,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 8587,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:08:50-0500",
+  "own_usd": 0.1154,
+  "tests": [
+   "\u2139 pass 6",
+   "\u2139 fail 0"
+  ]
+ },
+ "fix_opus_3": {
+  "cmd": "claude -p \"npm test fails. Find the bug, fix it in split.js and run npm test until all tests pass.\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:09:06",
+  "seconds": 16.2,
+  "turns": 7,
+  "result": "I fixed the bug in `split.js`, and all 6 tests now pass.\n\n**Bug:** `splitBill` rounded one share and gave that same amount to everyone, so the rounding error added up. $100 between 3 people came to 3 \u00d7 $33.33 = $99.99, a cent short.\n\n**Fix:** `splitBill` now works in whole cents. It gives everyone the rounded-down share, then hands out the leftover cents one each, starting from the top of the list. $100 between 3 is now $33.34, $33.33 and $33.33, which adds up to exactly $100.\n\nShares can now differ by a cent when a bill doesn't divide evenly. The page already lists each person's share separat",
+  "session": "chat-10",
+  "session_total_usd": 0.12015719999999999,
+  "input": 10,
+  "cache_write": 9069,
+  "cache_read": 97426,
+  "output": 1404,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 9069,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 10,
+    "outputTokens": 1404,
+    "cacheReadInputTokens": 97426,
+    "cacheCreationInputTokens": 9069,
+    "webSearchRequests": 0,
+    "costUSD": 0.12015719999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 16,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 9069,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:09:06-0500",
+  "own_usd": 0.1202,
+  "tests": [
+   "\u2139 pass 6",
+   "\u2139 fail 0"
+  ]
+ },
+ "fix_sonnet_1": {
+  "cmd": "claude -p \"npm test fails. Find the bug, fix it in split.js and run npm test until all tests pass.\" --model claude-sonnet-5-6",
+  "at": "2026-12-23T20:09:18",
+  "seconds": 11.4,
+  "turns": 7,
+  "result": "I fixed the bug in `split.js`, and `npm test` now passes all 6 tests.\n\n**The bug:** `splitBill` rounded one share and gave it to everyone, so the shares didn't always add up to the total. $100 split 3 ways came to $99.99, and the $56.05 bill came to $56.04.\n\n**The fix:** `splitBill` now divides the total in whole cents and gives any leftover cents, one each, to the first people in the list. $100 between 3 people is now $33.34, $33.33 and $33.33.\n\nSo some people may pay a cent more than others. I didn't change the tests or any other file, and I haven't committed the change.",
+  "session": "chat-11",
+  "session_total_usd": 0.07067760000000001,
+  "input": 12,
+  "cache_write": 11286,
+  "cache_read": 117796,
+  "output": 1373,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 11286,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 12,
+    "outputTokens": 1373,
+    "cacheReadInputTokens": 117796,
+    "cacheCreationInputTokens": 11286,
+    "webSearchRequests": 0,
+    "costUSD": 0.07067760000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 112,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 11286,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:09:18-0500",
+  "own_usd": 0.0707,
+  "tests": [
+   "\u2139 pass 6",
+   "\u2139 fail 0"
+  ]
+ },
+ "fix_sonnet_2": {
+  "cmd": "claude -p \"npm test fails. Find the bug, fix it in split.js and run npm test until all tests pass.\" --model claude-sonnet-5-6",
+  "at": "2026-12-23T20:09:29",
+  "seconds": 10.5,
+  "turns": 6,
+  "result": "All 6 tests now pass. The bug was in `splitBill` in `split.js`: it rounded one share and gave it to everyone, so the shares didn't always add up to the total. $100 split 3 ways collected $99.99, and the $56.05 case came out a cent short at $56.04.\n\nIt now splits the total in whole cents and gives any leftover cents, one each, to the first people in the list. So $100 between 3 is $33.34, $33.33, $33.33. This means shares can differ by one cent.\n\nI changed only `split.js`, and I haven't committed it.",
+  "session": "chat-12",
+  "session_total_usd": 0.0565746,
+  "input": 8,
+  "cache_write": 9243,
+  "cache_read": 76166,
+  "output": 1197,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 9243,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 8,
+    "outputTokens": 1197,
+    "cacheReadInputTokens": 76166,
+    "cacheCreationInputTokens": 9243,
+    "webSearchRequests": 0,
+    "costUSD": 0.0565746,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 251,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 9243,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:09:29-0500",
+  "own_usd": 0.0566,
+  "tests": [
+   "\u2139 pass 6",
+   "\u2139 fail 0"
+  ]
+ },
+ "fix_sonnet_3": {
+  "cmd": "claude -p \"npm test fails. Find the bug, fix it in split.js and run npm test until all tests pass.\" --model claude-sonnet-5-6",
+  "at": "2026-12-23T20:09:41",
+  "seconds": 12.0,
+  "turns": 7,
+  "result": "I fixed the bug in `split.js`, and `npm test` now passes all 6 tests (2 were failing before).\n\n**Bug:** `splitBill` rounded one share and gave it to everyone, so the shares didn't always add up to the total. For example, $100 between 3 people collected only $99.99.\n\n**Fix:** it now splits the total in whole cents and gives any leftover cents, one each, to the first people in the list. $100 between 3 is now $33.34, $33.33 and $33.33.\n\n`page.js` already lists each share separately, so it needs no change. I didn't open the page in a browser, and I haven't committed the change.",
+  "session": "chat-13",
+  "session_total_usd": 0.0658619,
+  "input": 12,
+  "cache_write": 9579,
+  "cache_read": 121719,
+  "output": 1535,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 9579,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-sonnet-5-6": {
+    "inputTokens": 12,
+    "outputTokens": 1535,
+    "cacheReadInputTokens": 121719,
+    "cacheCreationInputTokens": 9579,
+    "webSearchRequests": 0,
+    "costUSD": 0.0658619,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 137,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 9579,
+    "canonicalModel": "claude-sonnet-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:09:41-0500",
+  "own_usd": 0.0659,
+  "tests": [
+   "\u2139 pass 6",
+   "\u2139 fail 0"
+  ]
+ },
+ "fix_haiku_1": {
+  "cmd": "claude -p \"npm test fails. Find the bug, fix it in split.js and run npm test until all tests pass.\" --model claude-haiku-5-5",
+  "at": "2026-12-23T20:09:49",
+  "seconds": 8.3,
+  "turns": 6,
+  "result": "All 6 tests pass now.\n\n**The bug:** `splitBill` in `split.js` rounded each person's share to the cent on its own. Rounding can drop or add cents, so the shares didn't add up to the bill. For example, $100 split three ways became 33.33 \u00d7 3 = $99.99, and $56.05 split four ways became 4 \u00d7 $14.01 = $56.04.\n\n**The fix:** `splitBill` now works in whole cents. It divides the total with tip into equal cents and gives the leftover cents, at most one per person, to the first few people. So $100 between 3 becomes $33.34, $33.33, $33.33, and $56.05 between 4 becomes $14.02, $14.01, $14.01, $14.01. Each sp",
+  "session": "chat-14",
+  "session_total_usd": 0.0036945800000000007,
+  "input": 8,
+  "cache_write": 11202,
+  "cache_read": 74238,
+  "output": 1422,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 11202,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-haiku-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 1422,
+    "cacheReadInputTokens": 74238,
+    "cacheCreationInputTokens": 11202,
+    "webSearchRequests": 0,
+    "costUSD": 0.0036945800000000007,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 268,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 11202,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:09:49-0500",
+  "own_usd": 0.0037,
+  "tests": [
+   "\u2139 pass 6",
+   "\u2139 fail 0"
+  ]
+ },
+ "fix_haiku_2": {
+  "cmd": "claude -p \"npm test fails. Find the bug, fix it in split.js and run npm test until all tests pass.\" --model claude-haiku-5-5",
+  "at": "2026-12-23T20:10:01",
+  "seconds": 11.3,
+  "turns": 6,
+  "result": "`npm test` now passes: 6 of 6 tests.\n\n**The bug:** `splitBill` in `split.js` rounded each person's share to the cent on its own. Dividing $100 three ways gives $33.33 each, which adds up to $99.99, not $100. The same thing lost a cent in the $47.50 + 18% case.\n\n**The fix:** `splitBill` now works in whole cents. It takes the total in cents, gives each person the floor of an equal share, and hands the leftover cents to the first people in the list. For example, $100 between 3 people is $33.34, $33.33, $33.33, and the $56.05 bill between 4 people is $14.02, $14.01, $14.01, $14.01.\n\n**Choice I mad",
+  "session": "chat-15",
+  "session_total_usd": 0.00392036,
+  "input": 10,
+  "cache_write": 9637,
+  "cache_read": 101196,
+  "output": 1960,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 9637,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-haiku-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 1960,
+    "cacheReadInputTokens": 101196,
+    "cacheCreationInputTokens": 9637,
+    "webSearchRequests": 0,
+    "costUSD": 0.00392036,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 529,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 9637,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:10:01-0500",
+  "own_usd": 0.0039,
+  "tests": [
+   "\u2139 pass 6",
+   "\u2139 fail 0"
+  ]
+ },
+ "fix_haiku_3": {
+  "cmd": "claude -p \"npm test fails. Find the bug, fix it in split.js and run npm test until all tests pass.\" --model claude-haiku-5-5",
+  "at": "2026-12-23T20:10:11",
+  "seconds": 9.7,
+  "turns": 5,
+  "result": "All 6 tests now pass with `npm test`.\n\n**The bug:** `splitBill` in `split.js` rounded each person's share to the cent on its own. That loses cents when the total doesn't divide evenly. For $100 split three ways, each person owed $33.33, so the group paid $99.99. For $47.50 plus 18% (total $56.05) split four ways, each share was $14.01, so the group paid $56.04.\n\n**The fix:** `splitBill` now works in whole cents. It divides the total into equal base shares and gives the leftover cents to the first people in the list. So $100 becomes $33.34, $33.33, $33.33, and $56.05 becomes $14.02, $14.01, $14",
+  "session": "chat-16",
+  "session_total_usd": 0.0034066500000000006,
+  "input": 8,
+  "cache_write": 9076,
+  "cache_read": 77165,
+  "output": 1638,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 9076,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-haiku-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 1638,
+    "cacheReadInputTokens": 77165,
+    "cacheCreationInputTokens": 9076,
+    "webSearchRequests": 0,
+    "costUSD": 0.0034066500000000006,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 392,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 9076,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:10:11-0500",
+  "own_usd": 0.0034,
+  "tests": [
+   "\u2139 pass 6",
+   "\u2139 fail 0"
+  ]
+ },
+ "review_one": {
+  "cmd": "claude -p \"Review split.js, page.js, index.html and style.css. Give one improvement for each file, one line each. Change nothing. Do it yourself, without subagents.\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:10:18",
+  "seconds": 6.7,
+  "turns": 5,
+  "result": "- **split.js:18**: Split in whole cents and hand the leftover cents to the first few people, because rounding each share equally makes $100 / 3 collect only $99.99.\n- **page.js:7**: Check that `people` is a whole number of at least 1 before calling `splitBill`, because typing 2.5 or -1 makes `Array(people)` throw and leaves the old results on screen.\n- **index.html:4**: Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />`, because without it phones show the page zoomed out at desktop width.\n- **style.css:21**: Replace `float: right` with `display: flex; justify-content:",
+  "session": "chat-17",
+  "session_total_usd": 0.07420399999999999,
+  "input": 4,
+  "cache_write": 6791,
+  "cache_read": 32300,
+  "output": 670,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 6791,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 4,
+    "outputTokens": 670,
+    "cacheReadInputTokens": 32300,
+    "cacheCreationInputTokens": 6791,
+    "webSearchRequests": 0,
+    "costUSD": 0.07420399999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 129,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 6791,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:10:18-0500",
+  "own_usd": 0.0742
+ },
+ "review_crowd": {
+  "cmd": "claude -p \"Review split.js, page.js, index.html and style.css. Give one improvement for each file, one line each. Change nothing. Use one subagent for each file, four in parallel.\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:10:38",
+  "seconds": 19.6,
+  "turns": 1,
+  "result": "- **`split.js:18`**: Split in whole cents and hand out the leftovers, because rounding every share equally makes the default $100 between 3 people collect only $99.99.\n- **`page.js:7`**: Check that `people` is a whole number of at least 1 before calling `splitBill`, because typing 2.5 or -1 throws an error and leaves the old result on screen.\n- **`index.html:4`**: Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />`, because without it phones show a shrunken desktop layout.\n- **`style.css:20`**: Add `font: inherit;` to the `input` rule, because browsers otherwise show t",
+  "session": "chat-18",
+  "session_total_usd": 0.39448219999999995,
+  "input": 2,
+  "cache_write": 1681,
+  "cache_read": 22883,
+  "output": 289,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 1681,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 40,
+    "outputTokens": 4343,
+    "cacheReadInputTokens": 252836,
+    "cacheCreationInputTokens": 44761,
+    "webSearchRequests": 0,
+    "costUSD": 0.39448219999999995,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 520,
+    "cacheCreationEphemeral5mInputTokens": 33731,
+    "cacheCreationEphemeral1hInputTokens": 11030,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 4,
+  "resumed": false,
+  "ended": "2026-12-23T20:10:38-0500",
+  "own_usd": 0.0238
+ },
+ "rules_small_first": {
+  "cmd": "claude -p \"Reply with OK.\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:10:39",
+  "seconds": 1.5,
+  "turns": 1,
+  "result": "OK",
+  "session": "chat-19",
+  "session_total_usd": 0.0509068,
+  "input": 2,
+  "cache_write": 6014,
+  "cache_read": 13534,
+  "output": 4,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 6014,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 4,
+    "cacheReadInputTokens": 13534,
+    "cacheCreationInputTokens": 6014,
+    "webSearchRequests": 0,
+    "costUSD": 0.0509068,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 6014,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:10:39-0500",
+  "own_usd": 0.0509
+ },
+ "rules_small_ask": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:10:41",
+  "seconds": 2.0,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the requested resource at that URL.",
+  "session": "chat-19",
+  "session_total_usd": 0.0557324,
+  "input": 2,
+  "cache_write": 46,
+  "cache_read": 19548,
+  "output": 27,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 46,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 4,
+    "outputTokens": 31,
+    "thinkingTokens": 0,
+    "cacheReadInputTokens": 33082,
+    "cacheCreationInputTokens": 6060,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 6060,
+    "webSearchRequests": 0,
+    "costUSD": 0.0557324,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T20:10:41-0500",
+  "own_usd": 0.0048
+ },
+ "rules_big_first": {
+  "cmd": "claude -p \"Reply with OK.\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:10:43",
+  "seconds": 1.4,
+  "turns": 1,
+  "result": "OK",
+  "session": "chat-20",
+  "session_total_usd": 0.5974668,
+  "input": 2,
+  "cache_write": 74334,
+  "cache_read": 13534,
+  "output": 4,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 74334,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 2,
+    "outputTokens": 4,
+    "cacheReadInputTokens": 13534,
+    "cacheCreationInputTokens": 74334,
+    "webSearchRequests": 0,
+    "costUSD": 0.5974668,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 74334,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": false,
+  "ended": "2026-12-23T20:10:43-0500",
+  "own_usd": 0.5975
+ },
+ "rules_big_ask": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:10:44",
+  "seconds": 1.4,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the resource you requested at that URL.",
+  "session": "chat-20",
+  "session_total_usd": 0.6159764,
+  "input": 2,
+  "cache_write": 46,
+  "cache_read": 87868,
+  "output": 28,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 46,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 4,
+    "outputTokens": 32,
+    "thinkingTokens": 0,
+    "cacheReadInputTokens": 101402,
+    "cacheCreationInputTokens": 74380,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 74380,
+    "webSearchRequests": 0,
+    "costUSD": 0.6159764,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T20:10:44-0500",
+  "own_usd": 0.0185
+ },
+ "short_ask_2": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:13:18",
+  "seconds": 4.2,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the resource you requested.",
+  "session": "chat-21",
+  "session_total_usd": 0.049761799999999995,
+  "input": 2,
+  "cache_write": 73,
+  "cache_read": 18735,
+  "output": 24,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 73,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 4,
+    "outputTokens": 55,
+    "thinkingTokens": 0,
+    "cacheReadInputTokens": 32269,
+    "cacheCreationInputTokens": 5274,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 5274,
+    "webSearchRequests": 0,
+    "costUSD": 0.049761799999999995,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T20:13:18-0500",
+  "own_usd": 0.0048
+ },
+ "short_ask_3": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:13:23",
+  "seconds": 5.0,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the resource you requested.",
+  "session": "chat-22",
+  "session_total_usd": 0.0491924,
+  "input": 2,
+  "cache_write": 0,
+  "cache_read": 18808,
+  "output": 24,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 4,
+    "outputTokens": 55,
+    "thinkingTokens": 0,
+    "cacheReadInputTokens": 32342,
+    "cacheCreationInputTokens": 5201,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 5201,
+    "webSearchRequests": 0,
+    "costUSD": 0.0491924,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T20:13:23-0500",
+  "own_usd": 0.0042
+ },
+ "short_ask_4": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T20:13:28",
+  "seconds": 4.8,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the resource you requested.",
+  "session": "chat-23",
+  "session_total_usd": 0.0491924,
+  "input": 2,
+  "cache_write": 0,
+  "cache_read": 18808,
+  "output": 24,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 4,
+    "outputTokens": 55,
+    "thinkingTokens": 0,
+    "cacheReadInputTokens": 32342,
+    "cacheCreationInputTokens": 5201,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 5201,
+    "webSearchRequests": 0,
+    "costUSD": 0.0491924,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T20:13:28-0500",
+  "own_usd": 0.0042
+ },
+ "long_ask_cold": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T21:14:17",
+  "seconds": 1.7,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the resource you requested.",
+  "session": "chat-24",
+  "session_total_usd": 1.9528696,
+  "input": 2,
+  "cache_write": 121703,
+  "cache_read": 13534,
+  "output": 24,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 121703,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 4,
+    "outputTokens": 28,
+    "thinkingTokens": 0,
+    "cacheReadInputTokens": 27068,
+    "cacheCreationInputTokens": 243360,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 243360,
+    "webSearchRequests": 0,
+    "costUSD": 1.9528696,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T21:14:17-0500",
+  "own_usd": 0.9768
+ },
+ "compact_ask_cold": {
+  "cmd": "claude -p \"In one short sentence, what does HTTP status 404 mean?\" --model claude-opus-5-6",
+  "at": "2026-12-23T21:14:19",
+  "seconds": 1.4,
+  "turns": 1,
+  "result": "HTTP 404 means the server couldn't find the requested resource.",
+  "session": "chat-25",
+  "session_total_usd": 1.1922754,
+  "input": 2,
+  "cache_write": 7482,
+  "cache_read": 13534,
+  "output": 23,
+  "ttl": {
+   "ephemeral_1h_input_tokens": 7482,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "models": {
+   "claude-opus-5-6": {
+    "inputTokens": 1739,
+    "outputTokens": 2886,
+    "thinkingTokens": 941,
+    "cacheReadInputTokens": 175797,
+    "cacheCreationInputTokens": 136555,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 136555,
+    "webSearchRequests": 0,
+    "costUSD": 1.1922754,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-opus-5-6",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "subagents": 0,
+  "resumed": true,
+  "ended": "2026-12-23T21:14:19-0500",
+  "own_usd": 0.063
+ }
+}
