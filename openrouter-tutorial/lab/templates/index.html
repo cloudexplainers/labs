@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Draw-off</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f4f6fb; color: #172033; font: 18px/1.4 system-ui, sans-serif }
+  header { display: flex; align-items: center; gap: 16px; padding: 18px 28px; background: #fff; border-bottom: 1px solid #dfe4ee }
+  h1 { font-size: 26px; margin: 0 12px 0 0 }
+  input { flex: 1; font: inherit; font-size: 21px; padding: 11px 16px; border: 2px solid #c6cfe0; border-radius: 10px }
+  button { font: inherit; font-size: 21px; font-weight: 700; padding: 11px 30px; border: 0; border-radius: 10px; background: #4f46e5; color: #fff }
+  main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 20px 28px }
+  article { background: #fff; border: 2px solid #dfe4ee; border-radius: 14px; overflow: hidden }
+  article.working { border-color: #8b93f8 }
+  article.done { border-color: #16a34a }
+  article.failed { border-color: #dc2626 }
+  .art { height: 236px; display: grid; place-items: center; color: #6b7690; font-size: 20px; padding: 8px }
+  .art img { width: 100%; height: 220px; object-fit: contain }
+  footer { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; border-top: 1px solid #e8ecf4; font-size: 18px; font-weight: 600 }
+  footer span:last-child { color: #46516b; font-variant-numeric: tabular-nums; white-space: nowrap }
+</style>
+<header>
+  <h1>Draw-off</h1>
+  <input id="what" placeholder="What should they draw?" autocomplete="off" aria-label="What to draw">
+  <button id="go">Draw</button>
+</header>
+<main>
+  {% for m in models %}
+  <article data-model="{{ m }}">
+    <div class="art">ready</div>
+    <footer><span class="who">{{ m.split("/")[1].removesuffix(":free") }}</span><span class="time"></span></footer>
+  </article>
+  {% endfor %}
+</main>
+<script>
+// Turns the SVG text we have so far into a picture. The browser closes any shape that is only half written, and an
+// <img> never runs scripts, so a model's code can only ever be a drawing.
+function picture(text) {
+  const start = text.indexOf("<svg"), end = text.lastIndexOf(">");
+  if (start < 0 || end < start) return null;
+  const box = document.createElement("template");
+  box.innerHTML = text.slice(start, end + 1);
+  const svg = box.content.querySelector("svg");
+  return svg && "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+}
+
+async function draw(card, what) {
+  const art = card.querySelector(".art"), time = card.querySelector(".time"), began = performance.now();
+  card.className = "working";
+  art.textContent = "thinking...";
+  const clock = setInterval(() => time.textContent = ((performance.now() - began) / 1000).toFixed(1) + " s", 100);
+  try {
+    const reply = await fetch(`/draw?model=${encodeURIComponent(card.dataset.model)}&what=${encodeURIComponent(what)}`);
+    if (!reply.ok) throw new Error((reply.status === 429 ? "busy: error " : "error ") + reply.status);
+    const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader();
+    for (let text = "", part; !(part = await reader.read()).done;) {
+      text += part.value;
+      const artist = text.match(/^<!-- (.+?) -->/)?.[1];
+      if (artist && artist !== card.dataset.model) card.querySelector(".who").textContent = "drawn by " + artist.split("/")[1].replace(":free", "");
+      const src = picture(text);
+      if (!src) continue;
+      if (!art.querySelector("img")) art.replaceChildren(new Image());
+      art.firstChild.src = src;
+    }
+    if (!art.querySelector("img")) throw new Error("no drawing came back");
+    card.className = "done";
+  } catch (problem) {
+    card.className = "failed";
+    art.textContent = problem.message;
+  }
+  clearInterval(clock);
+}
+
+document.querySelector("#go").onclick = () => {
+  const what = document.querySelector("#what").value;
+  document.querySelectorAll("article").forEach(card => draw(card, what));
+};
+</script>

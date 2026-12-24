@@ -1,0 +1,6 @@
+nvidia/nemotron-3-ultra-550b-a55b:free
+nvidia/nemotron-3.5-super-vl:free
+liquid/lfm-3-1.7b:free
+recursive/flint-v1.1:free
+SIXTH
+google/gemma-4-31b-it:free
