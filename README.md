@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Windows vs Linux: Which One Should You Use?](https://youtu.be/5ywh5NQltEU) | [page](https://cloudexplainers.com/windows-vs-linux-which-one-should-you-use/) | [windows-vs-linux](windows-vs-linux/) |
 | [Grok Bot: Full Tutorial for Beginners](https://youtu.be/PugPTzXKCIg) | [page](https://cloudexplainers.com/grok-bot-full-tutorial-for-beginners/) | [grok-bot-tutorial](grok-bot-tutorial/) |
 | [VPN vs Proxy: What's the Difference?](https://youtu.be/6Fyor3gNEtA) | [page](https://cloudexplainers.com/vpn-vs-proxy-what-s-the-difference/) | [vpn-vs-proxy](vpn-vs-proxy/) |
 | [Jellyfin vs Plex for Your Homelab: Which One Should You Use?](https://youtu.be/O-5Omih9Dmk) | [page](https://cloudexplainers.com/jellyfin-vs-plex-for-your-homelab-which-one-should-you-use/) | [jellyfin-vs-plex](jellyfin-vs-plex/) |

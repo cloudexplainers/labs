@@ -1,0 +1,36 @@
+{
+ "os": "win",
+ "runs": [
+  {
+   "off_s": 32.92,
+   "panel_s": 61.98,
+   "usable_s": 63.16
+  },
+  {
+   "off_s": 18.11,
+   "panel_s": 41.98,
+   "usable_s": 43.42
+  },
+  {
+   "off_s": 14.25,
+   "panel_s": 38.06,
+   "usable_s": 39.35
+  },
+  {
+   "off_s": 13.59,
+   "panel_s": 38.97,
+   "usable_s": 39.87
+  },
+  {
+   "off_s": 13.06,
+   "panel_s": 36.99,
+   "usable_s": 38.26
+  },
+  {
+   "off_s": 12.96,
+   "panel_s": 36.9,
+   "usable_s": 38.15
+  }
+ ],
+ "lost": []
+}

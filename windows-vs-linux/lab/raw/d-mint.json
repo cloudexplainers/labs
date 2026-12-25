@@ -1,0 +1,36 @@
+{
+ "os": "mint",
+ "runs": [
+  {
+   "off_s": 3.91,
+   "panel_s": 25.66,
+   "usable_s": 26.2
+  },
+  {
+   "off_s": 3.97,
+   "panel_s": 24.96,
+   "usable_s": 25.29
+  },
+  {
+   "off_s": 3.99,
+   "panel_s": 25.19,
+   "usable_s": 25.54
+  },
+  {
+   "off_s": 4.0,
+   "panel_s": 25.22,
+   "usable_s": 25.55
+  },
+  {
+   "off_s": 3.99,
+   "panel_s": 24.79,
+   "usable_s": 25.14
+  },
+  {
+   "off_s": 4.0,
+   "panel_s": 25.12,
+   "usable_s": 25.47
+  }
+ ],
+ "lost": []
+}

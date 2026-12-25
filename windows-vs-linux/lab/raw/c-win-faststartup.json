@@ -1,0 +1,28 @@
+{
+    "os":  "Microsoft Windows 11 Pro",
+    "version":  "26H2",
+    "build":  "26300.10251",
+    "uptime_s":  4173,
+    "ram_total_bytes":  8549838848,
+    "ram_available_bytes":  5810331648,
+    "ram_used_bytes":  2739507200,
+    "disk_used_bytes":  31836831744,
+    "processes":  137,
+    "top":  [
+                "MsMpEng 299 MB",
+                "explorer 171 MB",
+                "StartMenuExperienceHost 138 MB",
+                "msedge 135 MB",
+                "msedgewebview2 125 MB",
+                "SystemSettings 115 MB",
+                "SearchHost 111 MB",
+                "dwm 96 MB",
+                "powershell 90 MB",
+                "msedgewebview2 89 MB",
+                "OneDrive 89 MB",
+                "WindowsTerminal 80 MB",
+                "ShellExperienceHost 73 MB",
+                "svchost 64 MB",
+                "svchost 60 MB"
+            ]
+}

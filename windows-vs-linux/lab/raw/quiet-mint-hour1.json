@@ -1,0 +1,32 @@
+{
+ "pc": "mint",
+ "run": "hour1",
+ "start": "2026-12-25T13:43:01Z",
+ "seconds": 3600,
+ "dns_names": [
+  "_http._tcp.archive.ubuntu.com",
+  "_http._tcp.packages.linuxmint.com",
+  "_http._tcp.security.ubuntu.com",
+  "archive.ubuntu.com",
+  "cdn.fwupd.org",
+  "connectivity-check.ubuntu.com",
+  "packages.linuxmint.com",
+  "security.ubuntu.com"
+ ],
+ "tls_names": [
+  "cdn.fwupd.org"
+ ],
+ "names": [
+  "_http._tcp.archive.ubuntu.com",
+  "_http._tcp.packages.linuxmint.com",
+  "_http._tcp.security.ubuntu.com",
+  "archive.ubuntu.com",
+  "cdn.fwupd.org",
+  "connectivity-check.ubuntu.com",
+  "packages.linuxmint.com",
+  "security.ubuntu.com"
+ ],
+ "tcp_connections_opened": 17,
+ "sent_bytes": 19109,
+ "received_bytes": 2077299
+}

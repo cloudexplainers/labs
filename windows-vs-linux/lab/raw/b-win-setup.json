@@ -1,0 +1,32 @@
+{
+ "install_click_to_first_question_s": 1317.2,
+ "restarts": 2,
+ "date": "2026-12-25",
+ "pages_after_install": [
+  "pc-name",
+  "use",
+  "update-starts",
+  "update-later",
+  "account",
+  "account-form"
+ ],
+ "restarts_in_all": 5,
+ "clicks": [
+  "pc-name-answer",
+  "pc-name-answer",
+  "use-answer",
+  "use-answer",
+  "slide-1",
+  "slide-2",
+  "slide-3",
+  "slide-4",
+  "slide-5",
+  "slide-6",
+  "slide-7",
+  "update-later",
+  "update-later-again",
+  "sign-in"
+ ],
+ "rest_film_power_on_to_account_form_s": 293.0,
+ "note": "Install to first question: one run, alone on the lab. The lab's own KVM fault then stopped the PC in the restart after Windows' update check (b-win-crash.txt; CVE-2026-64513, fixed in Ubuntu kernel 6.8.0-163), so the rest was filmed after a new power-on (b-win-rest). restarts_in_all: 2 while installing, 1 after the first update check (seen in the practice run), 1 after the PC name, 1 after Update later. pages and clicks here are those of b-win-rest; country, keyboard and second keyboard came before them."
+}

@@ -1,0 +1,28 @@
+{
+ "os": "Linux Mint 27",
+ "kernel": "7.0.0-56-generic",
+ "uptime_s": 629,
+ "ram_total_bytes": 8281665536,
+ "ram_available_bytes": 7090622464,
+ "ram_used_bytes": 1191043072,
+ "disk_used_bytes": 11552309248,
+ "processes": 100,
+ "kernel_threads": 108,
+ "top": [
+  "cinnamon 246 MB",
+  "velocitty 201 MB",
+  "Xorg 127 MB",
+  "cinnamon-backgr 109 MB",
+  "mintUpdate 103 MB",
+  "clockenstein-da 82 MB",
+  "nemo-desktop 74 MB",
+  "mintreport-tray 65 MB",
+  "blueman-applet 60 MB",
+  "clockenstein-no 54 MB",
+  "cinnamon-launch 53 MB",
+  "cinnamon-killer 50 MB",
+  "applet.py 43 MB",
+  "ibus-extension- 34 MB",
+  "csd-media-keys 29 MB"
+ ]
+}
