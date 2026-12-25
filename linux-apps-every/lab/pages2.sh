@@ -1,0 +1,5 @@
+cd /tmp
+one(){ local name=$1 w=$2; shift 2; mkdir -p out-$name; for f in "$@"; do b=$(basename $f .docx); [ -s out-$name/$b.pdf ] || true; done; timeout 110 soffice -env:UserInstallation=file:///tmp/prof-$name-$w --headless --convert-to pdf --outdir out-$name "$@" >/dev/null 2>&1; }
+pass(){ local name=$1; for r in 1 2 3; do miss=(); for f in /files/docx/*.docx; do b=$(basename $f .docx); [ -s out-$name/$b.pdf ] || miss+=($f); done; [ ${#miss[@]} = 0 ] && break; n=$(( (${#miss[@]}+3)/4 )); [ $r = 3 ] && n=1; printf '%s\n' "${miss[@]}" | xargs -P 4 -n $n bash -c 'w=$$; cd /tmp; timeout 110 soffice -env:UserInstallation=file:///tmp/prof-x-$w --headless --convert-to pdf --outdir out-'$name' "$@" >/dev/null 2>&1; rm -rf /tmp/prof-x-$w' _; done
+for f in out-$name/*.pdf; do echo "$(basename $f .pdf) $(pdfinfo $f 2>/dev/null | awk '/^Pages/{print $2}')"; done > /files/docx/$name.txt; }
+mkdir -p out-fonts; export FONTCONFIG_FILE=/tmp/fcx.conf; fc-match Calibri > /files/docx/fc.txt; pass fonts; echo done > /files/docx/DONE

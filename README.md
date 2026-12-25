@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [The Linux Apps You Actually Need](https://youtu.be/x2mIeLHFYr8) | [page](https://cloudexplainers.com/the-linux-apps-you-actually-need/) | [linux-apps-every](linux-apps-every/) |
 | [Windows vs Linux: Which One Should You Use?](https://youtu.be/5ywh5NQltEU) | [page](https://cloudexplainers.com/windows-vs-linux-which-one-should-you-use/) | [windows-vs-linux](windows-vs-linux/) |
 | [Grok Bot: Full Tutorial for Beginners](https://youtu.be/PugPTzXKCIg) | [page](https://cloudexplainers.com/grok-bot-full-tutorial-for-beginners/) | [grok-bot-tutorial](grok-bot-tutorial/) |
 | [VPN vs Proxy: What's the Difference?](https://youtu.be/6Fyor3gNEtA) | [page](https://cloudexplainers.com/vpn-vs-proxy-what-s-the-difference/) | [vpn-vs-proxy](vpn-vs-proxy/) |
