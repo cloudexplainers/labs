@@ -1,0 +1,52 @@
+[
+ {
+  "action": "type",
+  "selector": "input[type=password]",
+  "text": "router-login-1",
+  "id": "r-password",
+  "after": 0.3
+ },
+ {
+  "action": "press",
+  "key": "Enter",
+  "id": "r-login",
+  "after": 3.5
+ },
+ {
+  "action": "click",
+  "selector": "[data-sid=lan] .cbi-button-edit, [data-sid=lan] button:has-text('Edit')",
+  "id": "edit",
+  "after": 2.2
+ },
+ {
+  "action": "click",
+  "selector": ".modal a:has-text('DHCP Server')",
+  "id": "dhcp",
+  "after": 1.8
+ },
+ {
+  "action": "type",
+  "selector": ".modal [data-name=dhcp_option] input >> visible=true >> nth=0",
+  "text": "6,192.168.1.50",
+  "id": "option",
+  "after": 0.6
+ },
+ {
+  "action": "press",
+  "key": "Enter",
+  "id": "option-enter",
+  "after": 1.5
+ },
+ {
+  "action": "click",
+  "selector": ".modal .btn.cbi-button-positive.important, .modal button:has-text('Save') >> nth=-1",
+  "id": "save",
+  "after": 2.5
+ },
+ {
+  "action": "click",
+  "selector": ".cbi-page-actions .cbi-button-apply, button:has-text('Save & Apply')",
+  "id": "apply",
+  "after": 7
+ }
+]

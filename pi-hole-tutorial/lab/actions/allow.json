@@ -1,0 +1,33 @@
+[
+ {
+  "action": "type",
+  "selector": "input[type=password]",
+  "text": "change-me-please",
+  "id": "password",
+  "after": 0.4
+ },
+ {
+  "action": "press",
+  "key": "Enter",
+  "id": "login",
+  "after": 3
+ },
+ {
+  "action": "click",
+  "selector": ".sidebar-menu a[href$='queries']",
+  "id": "log",
+  "after": 2.5
+ },
+ {
+  "action": "mark",
+  "selector": "tr:has-text('dpbolvw.net') >> nth=0",
+  "id": "row",
+  "after": 1.5
+ },
+ {
+  "action": "click",
+  "selector": "tr:has-text('dpbolvw.net') button:has-text('Allow') >> nth=0",
+  "id": "allow",
+  "after": 4
+ }
+]

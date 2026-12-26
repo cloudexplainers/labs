@@ -1,0 +1,34 @@
+[
+ {
+  "name": "mkdir",
+  "type": "mkdir pihole && cd pihole"
+ },
+ {
+  "name": "infolder",
+  "key": "enter"
+ },
+ {
+  "name": "nano_cmd",
+  "type": "nano docker-compose.yml"
+ },
+ {
+  "name": "empty",
+  "key": "enter"
+ },
+ {
+  "name": "pasted",
+  "paste": "/lab/docker-compose.yml"
+ },
+ {
+  "name": "write",
+  "key": "^O"
+ },
+ {
+  "name": "saved",
+  "key": "enter"
+ },
+ {
+  "name": "done",
+  "key": "^X"
+ }
+]

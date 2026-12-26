@@ -1,0 +1,27 @@
+[
+ {
+  "action": "type",
+  "selector": "input[type=password]",
+  "text": "change-me-please",
+  "id": "password",
+  "after": 0.4
+ },
+ {
+  "action": "press",
+  "key": "Enter",
+  "id": "login",
+  "after": 3
+ },
+ {
+  "action": "mark",
+  "selector": ".small-box.bg-aqua, .small-box >> nth=0",
+  "id": "total",
+  "after": 1
+ },
+ {
+  "action": "mark",
+  "selector": ".small-box >> nth=3",
+  "id": "domains",
+  "after": 1.5
+ }
+]

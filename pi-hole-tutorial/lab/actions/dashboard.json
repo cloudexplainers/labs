@@ -1,0 +1,45 @@
+[
+ {
+  "action": "type",
+  "selector": "input[type=password]",
+  "text": "change-me-please",
+  "id": "password",
+  "after": 0.4
+ },
+ {
+  "action": "press",
+  "key": "Enter",
+  "id": "login",
+  "after": 3
+ },
+ {
+  "action": "mark",
+  "selector": ".small-box >> nth=0",
+  "id": "total",
+  "after": 1.2
+ },
+ {
+  "action": "mark",
+  "selector": ".small-box >> nth=1",
+  "id": "blocked",
+  "after": 1.2
+ },
+ {
+  "action": "mark",
+  "selector": ".small-box >> nth=2",
+  "id": "percent",
+  "after": 1.5
+ },
+ {
+  "action": "scroll",
+  "dy": 620,
+  "id": "down",
+  "after": 2
+ },
+ {
+  "action": "scroll",
+  "dy": 700,
+  "id": "down2",
+  "after": 3
+ }
+]

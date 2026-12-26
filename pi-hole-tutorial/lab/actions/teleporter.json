@@ -1,0 +1,33 @@
+[
+ {
+  "action": "type",
+  "selector": "input[type=password]",
+  "text": "change-me-please",
+  "id": "password",
+  "after": 0.4
+ },
+ {
+  "action": "press",
+  "key": "Enter",
+  "id": "login",
+  "after": 3
+ },
+ {
+  "action": "click",
+  "selector": ".sidebar-menu a:has-text('Settings') >> nth=0",
+  "id": "settings",
+  "after": 1.2
+ },
+ {
+  "action": "click",
+  "selector": ".sidebar-menu a[href$='teleporter']",
+  "id": "tele",
+  "after": 2
+ },
+ {
+  "action": "mark",
+  "selector": "#GETTeleporter, .btn:has-text('Export')",
+  "id": "export",
+  "after": 2.5
+ }
+]

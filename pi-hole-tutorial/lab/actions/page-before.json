@@ -1,0 +1,42 @@
+[
+ {
+  "action": "mark",
+  "at": [
+   230,
+   230,
+   220,
+   60
+  ],
+  "id": "word",
+  "after": 1.5
+ },
+ {
+  "action": "scroll",
+  "dy": 480,
+  "id": "down",
+  "after": 6
+ },
+ {
+  "action": "mark",
+  "at": [
+   1110,
+   420,
+   300,
+   260
+  ],
+  "id": "side",
+  "after": 2.5
+ },
+ {
+  "action": "scroll",
+  "dy": 700,
+  "id": "down2",
+  "after": 5
+ },
+ {
+  "action": "scroll",
+  "dy": -1180,
+  "id": "up",
+  "after": 3
+ }
+]

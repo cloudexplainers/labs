@@ -1,0 +1,14 @@
+[
+ {
+  "action": "mark",
+  "selector": "a[href*='dpbolvw.net'] >> visible=true",
+  "id": "button",
+  "after": 1
+ },
+ {
+  "action": "click",
+  "selector": "a[href*='dpbolvw.net'] >> visible=true",
+  "id": "click",
+  "after": 9
+ }
+]

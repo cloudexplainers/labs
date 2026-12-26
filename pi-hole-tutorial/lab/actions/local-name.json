@@ -1,0 +1,47 @@
+[
+ {
+  "action": "type",
+  "selector": "input[type=password]",
+  "text": "change-me-please",
+  "id": "password",
+  "after": 0.4
+ },
+ {
+  "action": "press",
+  "key": "Enter",
+  "id": "login",
+  "after": 3
+ },
+ {
+  "action": "click",
+  "selector": ".sidebar-menu a:has-text('Settings') >> nth=0",
+  "id": "settings",
+  "after": 1.2
+ },
+ {
+  "action": "click",
+  "selector": ".sidebar-menu a[href$='dnsrecords']",
+  "id": "local",
+  "after": 2
+ },
+ {
+  "action": "type",
+  "selector": "#Hdomain",
+  "text": "movies.lan",
+  "id": "name",
+  "after": 0.6
+ },
+ {
+  "action": "type",
+  "selector": "#Hip",
+  "text": "192.168.1.50",
+  "id": "address",
+  "after": 0.6
+ },
+ {
+  "action": "click",
+  "selector": "#btnAdd-host",
+  "id": "add",
+  "after": 3
+ }
+]
