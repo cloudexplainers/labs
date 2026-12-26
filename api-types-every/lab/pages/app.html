@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Pizza app</title><meta name="viewport" content="width=device-width">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff6e6;color:#2a1b12;min-height:100vh}
+header{background:#e8553a;color:#fff;padding:22px 26px 20px;border-radius:0 0 26px 26px}h1{margin:0;font-size:30px;letter-spacing:-.02em}header p{margin:4px 0 0;font-size:17px;opacity:.95}
+main{padding:18px 20px}h2{font-size:18px;margin:4px 6px 12px}
+.p{display:flex;align-items:center;gap:16px;background:#fff;border:2.5px solid #2a1b12;border-radius:20px;padding:11px 14px;margin-bottom:12px;cursor:pointer;width:100%;font:inherit;color:inherit;text-align:left}
+.p b{display:block;font-size:21px}.p span{font-size:16px;color:#6d5548}.p em{margin-left:auto;font-style:normal;font-weight:800;font-size:21px}
+.sk{height:92px;border-radius:20px;background:#f3e3c8;margin-bottom:12px}
+.big{display:block;margin:6px auto 4px}.btn{display:block;width:100%;border:2.5px solid #2a1b12;background:#ffc53d;border-radius:18px;padding:17px;font:800 23px Inter,sans-serif;margin-top:16px;cursor:pointer;color:#2a1b12}.btn:active{transform:translateY(2px)}
+.st{background:#fff;border:2.5px solid #2a1b12;border-radius:18px;padding:14px 18px;font-size:19px;font-weight:700;margin-top:14px;display:flex;gap:12px;align-items:center}
+</style><body><div id="r"></div><script>
+const Q = new URLSearchParams(location.search), API = Q.get("api") || "rest", R = document.getElementById("r");
+const TOP = { 3: ["#c33b2b", 7], 5: ["#4d9a4a", 8], 8: ["#8f1f24", 6] };
+const pie = (id, s) => { const [c, n] = TOP[id] || ["#c33b2b", 6]; let d = ""; for (let i = 0; i < n; i++) { const a = i * 2.4, r = 9 + (i % 3) * 7; d += `<circle cx="${40 + r * Math.cos(a)}" cy="${40 + r * Math.sin(a)}" r="4.6" fill="${c}" stroke="#2a1b12" stroke-width="1.6"/>`; } return `<svg width="${s}" height="${s}" viewBox="0 0 80 80"><circle cx="40" cy="40" r="37" fill="#d9924a" stroke="#2a1b12" stroke-width="3"/><circle cx="40" cy="40" r="29" fill="#ffd873"/>${d}</svg>`; };
+const j = (u, o) => fetch(u, o).then((r) => r.json());
+async function rest() {
+  const [user, fav] = await Promise.all([j("/users/7"), j("/users/7/favorites")]);
+  const list = await Promise.all(fav.pizzas.map(async (id) => { const [p, r] = await Promise.all([j("/pizzas/" + id), j("/pizzas/" + id + "/rating")]); return { id, name: p.name, price: p.price, stars: r.stars }; }));
+  return { firstName: user.first_name, favorites: list };
+}
+async function graphql() {
+  const query = "{ user(id: 7) { firstName favorites { id name price stars } } }";
+  return (await j("/graphql", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query }) })).data.user;
+}
+const home = (u) => { R.innerHTML = `<header><h1>Hi ${u ? u.firstName : "…"}</h1><p>Hungry?</p></header><main><h2>Your favorites</h2>` + (u ? u.favorites.map((p) => `<button class="p" data-id="${p.id}">${pie(p.id, 68)}<div><b>${p.name}</b><span>★ ${p.stars}</span></div><em>$${p.price}</em></button>`).join("") : '<div class="sk"></div>'.repeat(3)) + "</main>"; R.querySelectorAll(".p").forEach((b) => (b.onclick = () => one(u.favorites.find((p) => p.id == b.dataset.id)))); };
+const one = (p) => { R.innerHTML = `<header><h1>${p.name}</h1><p>★ ${p.stars}</p></header><main><div class="big" style="width:210px">${pie(p.id, 210)}</div><button class="btn" id="order">Order · $${p.price}</button><div id="s"></div></main>`; document.getElementById("order").onclick = async () => { const o = await j("/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pizza: p.id, quantity: 1 }) }); document.getElementById("s").innerHTML = `<div class="st" id="n">🧾 Order ${o.id} received</div>`; }; };
+home(null); (API === "rest" ? rest : graphql)().then(home);
+</script>

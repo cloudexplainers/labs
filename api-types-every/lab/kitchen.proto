@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+service Kitchen {
+  rpc Cook (Order) returns (Ticket);
+}
+
+message Order {
+  int32 id = 1;
+  string pizza = 2;
+  int32 quantity = 3;
+  bool extra_cheese = 4;
+}
+
+message Ticket {
+  int32 oven = 1;
+  int32 minutes = 2;
+}

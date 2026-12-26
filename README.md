@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [The 7 Types of API You Actually Need](https://youtu.be/TjVOwMrni1k) | [page](https://cloudexplainers.com/the-7-types-of-api-you-actually-need/) | [api-types-every](api-types-every/) |
 | [Pi-hole for Your Homelab: Full Tutorial for Beginners](https://youtu.be/vVFq3HhKEFA) | [page](https://cloudexplainers.com/pi-hole-for-your-homelab-full-tutorial-for-beginners/) | [pi-hole-tutorial](pi-hole-tutorial/) |
 | [The Linux Apps You Actually Need](https://youtu.be/x2mIeLHFYr8) | [page](https://cloudexplainers.com/the-linux-apps-you-actually-need/) | [linux-apps-every](linux-apps-every/) |
 | [Windows vs Linux: Which One Should You Use?](https://youtu.be/5ywh5NQltEU) | [page](https://cloudexplainers.com/windows-vs-linux-which-one-should-you-use/) | [windows-vs-linux](windows-vs-linux/) |

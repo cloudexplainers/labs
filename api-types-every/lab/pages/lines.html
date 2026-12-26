@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Two lines</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff6e6;color:#2a1b12;height:100vh;display:flex;gap:28px;padding:34px}
+section{flex:1;border:3px solid #2a1b12;border-radius:26px;background:#fff;display:flex;flex-direction:column;overflow:hidden}h1{margin:0;padding:20px 26px;font-size:32px;border-bottom:3px solid #2a1b12;display:flex;justify-content:space-between;align-items:center}
+#a h1{background:#bfe6dc}#b h1{background:#d5ccff}h1 span{font-size:21px;border:3px solid #2a1b12;border-radius:30px;padding:5px 16px;background:#fff}
+p{margin:0;padding:26px;font-size:35px;line-height:1.42;font-weight:600}</style>
+<section id="a"><h1>SSE <span id="sa">connecting</span></h1><p id="ta"></p></section><section id="b"><h1>WebSocket <span id="sb">connecting</span></h1><p id="tb"></p></section>
+<script>
+const el = (i) => document.getElementById(i), H = "//" + location.hostname + ":8001", add = (n, w) => (el(n).textContent += (/^[.,!]$/.test(w) ? "" : " ") + w), st = (n, t, c) => { el(n).textContent = t; el(n).style.background = c; };
+const es = new EventSource("http:" + H + "/answer"); es.onopen = () => st("sa", "connected", "#b9ecc4"); es.onerror = () => st("sa", "redialing…", "#ffd873"); es.onmessage = (e) => add("ta", e.data); es.addEventListener("done", () => { es.close(); st("sa", "finished", "#b9ecc4"); });
+const ws = new WebSocket("ws:" + H + "/answer-ws"); ws.onopen = () => st("sb", "connected", "#b9ecc4"); ws.onclose = (e) => st("sb", e.code === 1000 ? "finished" : "line dead", e.code === 1000 ? "#b9ecc4" : "#ffb3a8"); ws.onmessage = (e) => add("tb", e.data);
+</script>

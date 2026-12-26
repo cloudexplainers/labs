@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<Envelope xmlns="http://schemas.xmlsoap.org/soap/envelope/">
+  <Body>
+    <checkVat xmlns="urn:ec.europa.eu:taxud:vies:services:checkVat:types">
+      <countryCode>DE</countryCode>
+      <vatNumber>100</vatNumber>
+    </checkVat>
+  </Body>
+</Envelope>
