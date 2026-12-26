@@ -1,0 +1,68 @@
+{
+ "src_dierks": {
+  "cmd": "Tim Dierks, who edited the TLS 1.0 standard, on his blog, May 2014",
+  "out": "As a part of the horsetrading, we had to make some changes to SSL 3.0 (so it wouldn't look the IETF was just rubberstamping Netscape's protocol), and we had to rename the protocol (for the same reason). And thus was born TLS 1.0 (which was really SSL 3.1). And of course, now, in retrospect, the whole thing looks silly.",
+  "source": "https://tim.dierks.org/2014/05/security-standards-and-name-changes-in.html",
+  "on": "source"
+ },
+ "src_ssl3_dead": {
+  "cmd": "RFC 7568, Deprecating Secure Sockets Layer Version 3.0, June 2015",
+  "out": "SSLv3 MUST NOT be used.",
+  "source": "https://www.rfc-editor.org/rfc/rfc7568",
+  "on": "source"
+ },
+ "src_ssl2_dead": {
+  "cmd": "RFC 6176, Prohibiting SSL Version 2.0, March 2011",
+  "out": "SSL version 2.0 must never be negotiated.",
+  "source": "https://www.rfc-editor.org/rfc/rfc6176",
+  "on": "source"
+ },
+ "src_tls10_dead": {
+  "cmd": "RFC 8996, Deprecating TLS 1.0 and TLS 1.1, March 2021",
+  "out": "TLS 1.0 and TLS 1.1 are formally deprecated.",
+  "source": "https://www.rfc-editor.org/rfc/rfc8996",
+  "on": "source"
+ },
+ "src_tls10": {
+  "cmd": "RFC 2246, The TLS Protocol Version 1.0, January 1999",
+  "out": "The version of this document: 3.1. The TLS version number is 3,1 because TLS 1.0 is a minor change to SSL 3.0, which is 3,0.",
+  "source": "https://www.rfc-editor.org/rfc/rfc2246",
+  "on": "source"
+ },
+ "src_history": {
+  "cmd": "The versions and their years",
+  "out": "SSL 1.0: never released. SSL 2.0: 1995 (Netscape). SSL 3.0: 1996. TLS 1.0: 1999. TLS 1.1: 2006. TLS 1.2: 2008. TLS 1.3: 2018.",
+  "source": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+  "on": "source"
+ },
+ "src_poodle": {
+  "cmd": "Google Security Blog, This POODLE bites, October 14, 2014",
+  "out": "SSL 3.0 is nearly 18 years old, but support for it remains widespread. To work around bugs in HTTPS servers, browsers will retry failed connections with older protocol versions, including SSL 3.0. Because a network attacker can cause connection failures, they can trigger the use of SSL 3.0 and then exploit this issue.",
+  "source": "https://security.googleblog.com/2014/10/this-poodle-bites-exploiting-ssl-30.html",
+  "on": "source"
+ },
+ "src_poodle_256": {
+  "cmd": "POODLE: Padding Oracle On Downgraded Legacy Encryption (Moller, Duong, Kotowicz; Google, 2014)",
+  "out": "SSL 3.0 does not check the padding bytes that fill up the last block. On average 256 requests reveal one byte of a login cookie.",
+  "source": "https://en.wikipedia.org/wiki/POODLE",
+  "on": "source"
+ },
+ "src_openssl4": {
+  "cmd": "OpenSSL 4.0 release notes, April 14, 2026",
+  "out": "Support for SSLv3 has been removed. It had been off by default since OpenSSL 1.1.0 (2016).",
+  "source": "https://openssl-library.org/post/2026-04-14-openssl-40-final-release/",
+  "on": "source"
+ },
+ "src_letsencrypt": {
+  "cmd": "letsencrypt.org, filmed 2026-12-26 (clips/letsencrypt.mp4)",
+  "out": "A nonprofit providing free TLS certificates to more than 700M websites.",
+  "source": "https://letsencrypt.org/",
+  "on": "source"
+ },
+ "src_cloudflare": {
+  "cmd": "Cloudflare docs: Minimum TLS Version",
+  "out": "Minimum TLS Version only allows HTTPS connections from visitors that support the selected TLS protocol version or newer.",
+  "source": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/minimum-tls/",
+  "on": "source"
+ }
+}
