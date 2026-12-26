@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How Does sudo Actually Work on Linux?](https://youtu.be/O1wabq-wHD0) | [page](https://cloudexplainers.com/how-does-sudo-actually-work-on-linux/) | [sudo-works](sudo-works/) |
 | [HTTPS vs SSL vs TLS: What's the Difference?](https://youtu.be/Ta-8xVJllsc) | [page](https://cloudexplainers.com/https-vs-ssl-vs-tls-what-s-the-difference/) | [https-vs-ssl-vs-tls](https-vs-ssl-vs-tls/) |
 | [The 7 Types of API You Actually Need](https://youtu.be/TjVOwMrni1k) | [page](https://cloudexplainers.com/the-7-types-of-api-you-actually-need/) | [api-types-every](api-types-every/) |
 | [Pi-hole for Your Homelab: Full Tutorial for Beginners](https://youtu.be/vVFq3HhKEFA) | [page](https://cloudexplainers.com/pi-hole-for-your-homelab-full-tutorial-for-beginners/) | [pi-hole-tutorial](pi-hole-tutorial/) |
