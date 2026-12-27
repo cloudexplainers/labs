@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Practice house</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { height: 100vh; overflow: hidden; background: #111d3f; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; }
+  svg { flex: 1; min-height: 0; width: 100%; display: block; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 14px; display: flex; gap: 10px; justify-content: center; align-items: center; }
+  button { font: 700 17px Inter, system-ui, sans-serif; padding: 11px 18px; border-radius: 13px; border: 2px solid #1b2140; background: #fff; color: #1b2140; cursor: pointer; }
+  button:hover { background: #ffe9a8; } button.on { background: #ffd489; }
+  .gap { width: 14px; }
+</style></head>
+<body>
+<svg id="stage" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"></svg>
+<div class="bar">
+  <button data-do="bed">Bed</button><button data-do="bathroom">Bathroom</button><button data-do="sofa">Sofa</button><button data-do="kitchen">Kitchen</button><span class="gap"></span>
+  <button data-do="sit">Sit still</button><button data-do="wave">Wave</button><span class="gap"></span>
+  <button id="sun">Make it day</button><button data-do="wash">Start a wash</button><button data-do="door">Front door</button>
+</div>
+<script src="house.js"></script>
+<script>
+  const stage = document.getElementById("stage"), q = new URLSearchParams(location.search);
+  stage.innerHTML = HOUSE.markup("h");
+  if (q.get("view")) stage.setAttribute("viewBox", q.get("view"));                 // e.g. ?view=690,170,420,250 looks into the bathroom
+  if (q.has("bare")) document.querySelector(".bar").style.display = "none";
+  let S = null, shown = { night: 1, b: {}, k: {}, door: 0, tags: 0, watts: 1, drum: 0 }, walk = null, last = performance.now(), tags = q.has("tags");
+  const X = { bed: 310, bathroom: 905, sofa: 450, kitchen: 850 }, down = (r) => r === "sofa" || r === "kitchen";
+  new EventSource("/events").onmessage = (e) => {
+    const n = JSON.parse(e.data), was = S; S = n;
+    if (was && was.person.at !== n.person.at && n.person.left) walk = { from: was.person.at, to: n.person.at, t: performance.now() };
+    if (was && was.person.at !== n.person.at && !n.person.left) walk = null;
+    if (was && n.person.wave !== was.person.wave) S.waving = performance.now(); else S.waving = was?.waving;
+    document.getElementById("sun").textContent = n.night ? "Make it day" : "Make it night";
+  };
+  const send = (what) => fetch("/do", { method: "POST", body: what });
+  document.querySelectorAll("[data-do]").forEach((b) => b.onclick = () => send(b.dataset.do));
+  document.getElementById("sun").onclick = () => send(S.night ? "day" : "night");
+  addEventListener("keydown", (e) => { if (e.key === "t") tags = !tags; });
+  const near = (a, b, dt, speed) => a + (b - a) * Math.min(1, dt * speed);
+  const frame = (now) => {
+    requestAnimationFrame(frame);
+    if (!S) return;
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    shown.t = now / 1000;
+    shown.night = near(shown.night, S.night ? 1 : 0, dt, 5);
+    for (const r in S.lights) { const l = S.lights[r]; shown.b[r] = near(shown.b[r] ?? 0, l.on ? l.b / 255 : 0, dt, 11); if (shown.b[r] < 0.004) shown.b[r] = 0; shown.k[r] = l.k; }
+    shown.door = near(shown.door, S.door ? 1 : 0, dt, 8); shown.tags = near(shown.tags, tags ? 1 : 0, dt, 8);
+    shown.watts = S.watts; shown.washing = !!S.wash; if (S.wash && S.watts > 100) shown.drum += dt * (S.doing === "spinning" ? 900 : 160);
+    shown.motion = S.motion; shown.rays = S.motion ? 0.45 + 0.45 * Math.abs(Math.sin(now / 260)) : 0; shown.temp = S.temp;
+    const p = S.person;
+    shown.down = down(p.at); shown.px = X[p.at]; shown.dir = 1; shown.awake = !S.night;
+    if (walk) {
+      const same = down(walk.from) === down(walk.to), a = same ? X[walk.from] : X[walk.to] < 640 ? 640 : 700, gone = (now - walk.t) / 1000 * 210, d = Math.abs(X[walk.to] - a);
+      if (gone >= d) walk = null; else { shown.dir = X[walk.to] > a ? 1 : -1; shown.px = a + shown.dir * gone; shown.pose = "walk"; shown.step = gone / 15; }
+    }
+    if (!walk) {
+      const waving = S.waving && now - S.waving < 1600;
+      shown.step = now / 75;
+      shown.pose = p.at === "bed" ? "lie" : p.at === "sofa" ? (waving ? "wave" : "sit") : p.sit ? (waving ? "wave" : "sit") : waving ? "wavestand" : "stand";
+      if (p.sit && p.at === "bathroom") shown.dir = -1;
+    }
+    HOUSE.draw(stage, "h", shown);
+  };
+  requestAnimationFrame(frame);
+</script>
+</body></html>

@@ -1,0 +1,25 @@
+# Home Assistant, plus a pretend house to practise on. No smart devices needed.
+#   docker compose up -d
+#   Home Assistant: http://localhost:8123      The practice house: http://localhost:8080
+name: practice-house
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+    volumes:
+      - ./config:/config
+
+  broker:                       # the post office: devices leave messages here, Home Assistant picks them up
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  house:                        # the pretend house: 8 devices that speak the same language as real ones
+    build: ./house
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
