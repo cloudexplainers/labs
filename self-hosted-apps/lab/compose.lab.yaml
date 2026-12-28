@@ -1,0 +1,4 @@
+# Only for filming: a pretend food blog for Mealie to read, and Mealie's own setting that lets it read a page on the home network.
+services:
+  mealie: { environment: { HTTP_ALLOW_LIST: blog } }
+  blog: { image: "caddy:2.11.9", command: "caddy file-server --root /srv --listen :80", volumes: ["./blog:/srv:ro"], ports: ["8089:80"] }

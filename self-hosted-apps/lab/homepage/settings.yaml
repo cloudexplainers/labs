@@ -1,0 +1,9 @@
+title: Home
+theme: dark
+color: slate
+headerStyle: clean
+statusStyle: dot
+layout:
+  Yours now: { style: row, columns: 4 }
+  Paper and PDFs: { style: row, columns: 4 }
+  The house: { style: row, columns: 4 }

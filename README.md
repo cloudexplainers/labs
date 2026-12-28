@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [The 12 Self-Hosted Apps You Actually Need](https://youtu.be/pjgYk6DuCvo) | [page](https://cloudexplainers.com/the-12-self-hosted-apps-you-actually-need/) | [self-hosted-apps](self-hosted-apps/) |
 | [Home Assistant: Full Tutorial for Beginners](https://youtu.be/xnrod21mC9I) | [page](https://cloudexplainers.com/home-assistant-full-tutorial-for-beginners/) | [home-assistant-tutorial](home-assistant-tutorial/) |
 | [How Does sudo Actually Work on Linux?](https://youtu.be/O1wabq-wHD0) | [page](https://cloudexplainers.com/how-does-sudo-actually-work-on-linux/) | [sudo-works](sudo-works/) |
 | [HTTPS vs SSL vs TLS: What's the Difference?](https://youtu.be/Ta-8xVJllsc) | [page](https://cloudexplainers.com/https-vs-ssl-vs-tls-what-s-the-difference/) | [https-vs-ssl-vs-tls](https-vs-ssl-vs-tls/) |

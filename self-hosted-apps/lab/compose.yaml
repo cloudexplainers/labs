@@ -1,0 +1,156 @@
+# The apps from "The 12 Self-Hosted Apps You Actually Need", on one computer.
+# Start one:   docker compose up -d immich
+# Start all:   docker compose up -d
+# Everything the apps save goes under ./data, so that one folder is what you back up.
+# Each image is the exact version we tested on 27 December 2026. To update an app: change its number, then run the same command again.
+name: home
+
+x-app: &app
+  restart: unless-stopped
+
+services:
+  # ---------------------------------------------------------------- photos: http://<server>:2283
+  immich:
+    <<: *app
+    image: ghcr.io/immich-app/immich-server:v4.0.1
+    environment: &immich
+      DB_HOSTNAME: immich-db
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE_NAME: immich
+      REDIS_HOSTNAME: immich-redis
+      IMMICH_MACHINE_LEARNING_URL: http://immich-ml:3003
+      TZ: ${TZ}
+    volumes: ["./data/immich/photos:/data"]
+    ports: ["2283:2283"]
+    depends_on: [immich-db, immich-redis, immich-ml]
+  immich-ml:
+    <<: *app
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.1
+    environment: { IMMICH_HOST: 0.0.0.0 }
+    volumes: ["./data/immich/models:/cache"]
+  immich-redis:
+    <<: *app
+    image: docker.io/valkey/valkey:9.2.2
+  immich-db:
+    <<: *app
+    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+    shm_size: 128mb
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: postgres
+      POSTGRES_DB: immich
+      POSTGRES_INITDB_ARGS: --data-checksums
+    volumes: ["./data/immich/db:/var/lib/postgresql/data"]
+
+  # ---------------------------------------------------------------- films and shows: http://<server>:8096
+  jellyfin:
+    <<: *app
+    image: jellyfin/jellyfin:12.4
+    volumes: ["./data/jellyfin/config:/config", "./data/jellyfin/cache:/cache", "./data/films:/films:ro"]
+    ports: ["8096:8096"]
+
+  # ---------------------------------------------------------------- files: http://<server>:8080
+  nextcloud:
+    <<: *app
+    image: nextcloud:35.0.4-apache
+    environment:
+      SQLITE_DATABASE: nextcloud
+      NEXTCLOUD_ADMIN_USER: you
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: ${SERVER} localhost nextcloud
+    volumes: ["./data/nextcloud:/var/www/html"]
+    ports: ["8080:80"]
+
+  # ---------------------------------------------------------------- passwords: https://<server>:8443 (through caddy)
+  vaultwarden:
+    <<: *app
+    image: vaultwarden/server:1.38.0
+    environment:
+      DOMAIN: https://${SERVER}:8443
+    volumes: ["./data/vaultwarden:/data"]
+    ports: ["8081:80"]
+    depends_on: [caddy]          # it only opens on https, and Caddy is what gives it that
+  caddy:
+    <<: *app
+    image: caddy:2.11.9
+    environment: { SERVER: "${SERVER}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "./data/caddy:/data"]
+    ports: ["8443:8443"]
+
+  # ---------------------------------------------------------------- paper: http://<server>:8000
+  paperless:
+    <<: *app
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
+    environment:
+      PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRET}
+      PAPERLESS_REDIS: redis://paperless-redis:6379
+      PAPERLESS_ADMIN_USER: you
+      PAPERLESS_ADMIN_PASSWORD: ${PAPERLESS_PASSWORD}
+      PAPERLESS_URL: http://${SERVER}:8000
+      PAPERLESS_ALLOWED_HOSTS: "*"
+      PAPERLESS_TIME_ZONE: ${TZ}
+    volumes: ["./data/paperless/data:/usr/src/paperless/data", "./data/paperless/media:/usr/src/paperless/media", "./data/paperless/inbox:/usr/src/paperless/consume"]
+    ports: ["8000:8000"]
+    depends_on: [paperless-redis]
+  paperless-redis:
+    <<: *app
+    image: docker.io/valkey/valkey:9.2.2
+
+  # ---------------------------------------------------------------- PDFs: http://<server>:8082
+  stirling:
+    <<: *app
+    image: stirlingtools/stirling-pdf:3.6.3
+    environment: { SECURITY_ENABLELOGIN: "false" }
+    volumes: ["./data/stirling:/configs"]
+    ports: ["8082:8080"]
+
+  # ---------------------------------------------------------------- recipes: http://<server>:9000
+  mealie:
+    <<: *app
+    image: ghcr.io/mealie-recipes/mealie:v3.33.0
+    environment: { BASE_URL: "http://${SERVER}:9000", TZ: "${TZ}" }
+    volumes: ["./data/mealie:/app/data"]
+    ports: ["9000:9000"]
+
+  # ---------------------------------------------------------------- ads: http://<server>:8053/admin
+  pihole:
+    <<: *app
+    image: pihole/pihole:2026.12.0
+    environment:
+      TZ: ${TZ}
+      FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD}
+      FTLCONF_dns_listeningMode: all
+    volumes: ["./data/pihole:/etc/pihole"]
+    ports: ["${DNS_BIND:-0.0.0.0}:53:53/tcp", "${DNS_BIND:-0.0.0.0}:53:53/udp", "8053:80"]
+
+  # ---------------------------------------------------------------- smart home: http://<server>:8123
+  homeassistant:
+    <<: *app
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3
+    environment: { TZ: "${TZ}" }
+    volumes: ["./data/homeassistant:/config"]
+    ports: ["8123:8123"]
+
+  # ---------------------------------------------------------------- is it up? http://<server>:3001
+  uptimekuma:
+    <<: *app
+    image: louislam/uptime-kuma:2.5.13
+    volumes: ["./data/uptimekuma:/app/data"]
+    ports: ["3001:3001"]
+
+  # ---------------------------------------------------------------- one front page: http://<server>:3000
+  homepage:
+    <<: *app
+    image: ghcr.io/gethomepage/homepage:v2.11.0
+    environment: { HOMEPAGE_ALLOWED_HOSTS: "*", HOMEPAGE_VAR_SERVER: "${SERVER}" }
+    volumes: ["./homepage:/app/config", "/var/run/docker.sock:/var/run/docker.sock:ro"]
+    ports: ["3000:3000"]
+
+  # ---------------------------------------------------------------- backups: http://<server>:9898
+  backrest:
+    <<: *app
+    image: garethgeorge/backrest:v1.15.1
+    environment: { BACKREST_DATA: /data, BACKREST_CONFIG: /config/config.json, XDG_CACHE_HOME: /cache, TZ: "${TZ}" }
+    volumes: ["./data/backrest/data:/data", "./data/backrest/config:/config", "./data/backrest/cache:/cache", "./data:/home-data", "${BACKUP_DIR:-./backup-drive}:/backup"]
+    ports: ["9898:9898"]

@@ -1,0 +1,1 @@
+- resources: { label: This laptop, memory: true, cpu: true, disk: / }

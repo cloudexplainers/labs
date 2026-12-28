@@ -1,0 +1,746 @@
+{
+ "ladder": {
+  "at": "2026-12-27 12:42",
+  "steps": [
+   {
+    "app": null,
+    "total_mib": 2909,
+    "used_mib": 427,
+    "available_mib": 2481,
+    "swap_used_mib": 0,
+    "load1": 0.02978515625
+   },
+   {
+    "app": "immich",
+    "containers": {
+     "immich": {
+      "mib": 634.2,
+      "cpu": 0.52
+     },
+     "immich-ml": {
+      "mib": 199.2,
+      "cpu": 0.31
+     },
+     "immich-db": {
+      "mib": 655.9,
+      "cpu": 0.05
+     },
+     "immich-redis": {
+      "mib": 13.6,
+      "cpu": 0.44
+     }
+    },
+    "app_mib": 1502.9,
+    "all_apps_mib": 1502.9,
+    "ready_s": 4,
+    "answers": true,
+    "settled_s": 64,
+    "page_s": 0.014,
+    "total_mib": 2909,
+    "used_mib": 1753,
+    "available_mib": 1155,
+    "swap_used_mib": 2,
+    "load1": 0.86376953125,
+    "docker_stats": "home-immich-1 634.2MiB / 2.84GiB 0.52%\nhome-immich-db-1 655.9MiB / 2.84GiB 0.05%\nhome-immich-ml-1 199.2MiB / 2.84GiB 0.31%\nhome-immich-redis-1 13.62MiB / 2.84GiB 0.44%\n"
+   },
+   {
+    "app": "jellyfin",
+    "containers": {
+     "jellyfin": {
+      "mib": 261.1,
+      "cpu": 0.05
+     }
+    },
+    "app_mib": 261.1,
+    "all_apps_mib": 1706.4,
+    "ready_s": -3,
+    "answers": true,
+    "settled_s": 25,
+    "page_s": 0.009,
+    "total_mib": 2909,
+    "used_mib": 1902,
+    "available_mib": 1007,
+    "swap_used_mib": 9,
+    "load1": 0.7451171875,
+    "docker_stats": "home-jellyfin-1 261.1MiB / 2.84GiB 0.05%\nhome-immich-1 607.6MiB / 2.84GiB 2.38%\nhome-immich-db-1 638MiB / 2.84GiB 0.05%\nhome-immich-ml-1 188.7MiB / 2.84GiB 0.34%\nhome-immich-redis-1 11.04MiB / 2.84GiB 0.42%\n"
+   },
+   {
+    "app": "nextcloud",
+    "containers": {
+     "nextcloud": {
+      "mib": 271.9,
+      "cpu": 0.01
+     }
+    },
+    "app_mib": 271.9,
+    "all_apps_mib": 1768.2,
+    "ready_s": 30,
+    "answers": true,
+    "settled_s": 52,
+    "page_s": 0.082,
+    "total_mib": 2909,
+    "used_mib": 1872,
+    "available_mib": 1037,
+    "swap_used_mib": 139,
+    "load1": 0.48193359375,
+    "docker_stats": "home-nextcloud-1 271.9MiB / 2.84GiB 0.01%\nhome-jellyfin-1 208.5MiB / 2.84GiB 0.01%\nhome-immich-1 539.1MiB / 2.84GiB 0.31%\nhome-immich-db-1 590.4MiB / 2.84GiB 0.14%\nhome-immich-ml-1 148.2MiB / 2.84GiB 21.46%\nhome-immich-redis-1 10.13MiB / 2.84GiB 1.31%\n"
+   },
+   {
+    "app": "paperless",
+    "containers": {
+     "paperless": {
+      "mib": 623.6,
+      "cpu": 0.59
+     },
+     "paperless-redis": {
+      "mib": 6.5,
+      "cpu": 0.65
+     }
+    },
+    "app_mib": 630.1,
+    "all_apps_mib": 1919.2,
+    "ready_s": 52,
+    "answers": true,
+    "settled_s": 66,
+    "page_s": 0.019,
+    "total_mib": 2909,
+    "used_mib": 2170,
+    "available_mib": 739,
+    "swap_used_mib": 432,
+    "load1": 0.736328125,
+    "docker_stats": "home-paperless-1 623.6MiB / 2.84GiB 0.59%\nhome-paperless-redis-1 6.461MiB / 2.84GiB 0.65%\nhome-nextcloud-1 102.1MiB / 2.84GiB 0.01%\nhome-jellyfin-1 154.2MiB / 2.84GiB 0.65%\nhome-immich-1 477.4MiB / 2.84GiB 0.24%\nhome-immich-db-1 451MiB / 2.84GiB 0.00%\nhome-immich-ml-1 97.26MiB / 2.84GiB 0.34%\nhome-immich-redis-1 7.145MiB / 2.84GiB 0.50%\n"
+   },
+   {
+    "app": "stirling",
+    "containers": {
+     "stirling": {
+      "mib": 659.9,
+      "cpu": 0.45
+     }
+    },
+    "app_mib": 659.9,
+    "all_apps_mib": 1973.3,
+    "ready_s": 193,
+    "answers": true,
+    "settled_s": 26,
+    "page_s": 0.009,
+    "total_mib": 2909,
+    "used_mib": 2158,
+    "available_mib": 750,
+    "swap_used_mib": 1028,
+    "load1": 0.96142578125,
+    "docker_stats": "home-stirling-1 659.9MiB / 2.84GiB 0.45%\nhome-paperless-1 344.9MiB / 2.84GiB 0.26%\nhome-paperless-redis-1 4.188MiB / 2.84GiB 0.46%\nhome-nextcloud-1 70.11MiB / 2.84GiB 0.00%\nhome-jellyfin-1 128.2MiB / 2.84GiB 0.01%\nhome-immich-1 383.2MiB / 2.84GiB 2.86%\nhome-immich-db-1 317.1MiB / 2.84GiB 0.48%\nhome-immich-ml-1 59.97MiB / 2.84GiB 0.34%\nhome-immich-redis-1 5.703MiB / 2.84GiB 0.35%\n"
+   },
+   {
+    "app": "homeassistant",
+    "containers": {
+     "homeassistant": {
+      "mib": 412.6,
+      "cpu": 0.17
+     }
+    },
+    "app_mib": 412.6,
+    "all_apps_mib": 2020.0,
+    "ready_s": 11,
+    "answers": true,
+    "settled_s": 39,
+    "page_s": 0.01,
+    "total_mib": 2909,
+    "used_mib": 2224,
+    "available_mib": 684,
+    "swap_used_mib": 1326,
+    "load1": 0.99169921875,
+    "docker_stats": "home-homeassistant-1 412.6MiB / 2.84GiB 0.17%\nhome-stirling-1 588.8MiB / 2.84GiB 0.56%\nhome-paperless-1 228.8MiB / 2.84GiB 0.55%\nhome-paperless-redis-1 3.086MiB / 2.84GiB 0.45%\nhome-nextcloud-1 52.41MiB / 2.84GiB 0.01%\nhome-jellyfin-1 119.4MiB / 2.84GiB 0.02%\nhome-immich-1 291.9MiB / 2.84GiB 0.12%\nhome-immich-db-1 263.2MiB / 2.84GiB 0.06%\nhome-immich-ml-1 54.46MiB / 2.84GiB 0.29%\nhome-immich-redis-1 5.336MiB / 2.84GiB 0.40%\n"
+   },
+   {
+    "app": "mealie",
+    "containers": {
+     "mealie": {
+      "mib": 310.8,
+      "cpu": 0.24
+     }
+    },
+    "app_mib": 310.8,
+    "all_apps_mib": 1967.2,
+    "ready_s": 35,
+    "answers": true,
+    "settled_s": 40,
+    "page_s": 0.008,
+    "total_mib": 2909,
+    "used_mib": 2127,
+    "available_mib": 781,
+    "swap_used_mib": 1676,
+    "load1": 1.15625,
+    "docker_stats": "home-mealie-1 310.8MiB / 2.84GiB 0.24%\nhome-homeassistant-1 310.7MiB / 2.84GiB 0.00%\nhome-stirling-1 502.3MiB / 2.84GiB 0.34%\nhome-paperless-1 174.3MiB / 2.84GiB 0.25%\nhome-paperless-redis-1 2.93MiB / 2.84GiB 0.50%\nhome-nextcloud-1 40.23MiB / 2.84GiB 0.01%\nhome-jellyfin-1 88.68MiB / 2.84GiB 0.06%\nhome-immich-1 259.2MiB / 2.84GiB 0.03%\nhome-immich-db-1 222.5MiB / 2.84GiB 0.00%\nhome-immich-ml-1 49.83MiB / 2.84GiB 20.40%\nhome-immich-redis-1 5.754MiB / 2.84GiB 0.22%\n"
+   },
+   {
+    "app": "vaultwarden",
+    "containers": {
+     "vaultwarden": {
+      "mib": 24.7,
+      "cpu": 0.18
+     },
+     "caddy": {
+      "mib": 24.3,
+      "cpu": 0.0
+     }
+    },
+    "app_mib": 49.0,
+    "all_apps_mib": 1899.9,
+    "ready_s": 3,
+    "answers": true,
+    "settled_s": 52,
+    "page_s": 0.017,
+    "total_mib": 2909,
+    "used_mib": 2081,
+    "available_mib": 828,
+    "swap_used_mib": 1766,
+    "load1": 0.958984375,
+    "docker_stats": "home-caddy-1 24.3MiB / 2.84GiB 0.00%\nhome-vaultwarden-1 24.67MiB / 2.84GiB 0.18%\nhome-mealie-1 304.8MiB / 2.84GiB 0.31%\nhome-homeassistant-1 285.9MiB / 2.84GiB 0.00%\nhome-stirling-1 476.2MiB / 2.84GiB 0.35%\nhome-paperless-1 153.1MiB / 2.84GiB 0.48%\nhome-paperless-redis-1 2.602MiB / 2.84GiB 0.53%\nhome-nextcloud-1 38.41MiB / 2.84GiB 0.01%\nhome-jellyfin-1 115.4MiB / 2.84GiB 0.10%\nhome-immich-1 217.7MiB / 2.84GiB 0.41%\nhome-immich-db-1 198.7MiB / 2.84GiB 4.11%\nhome-immich-ml-1 51.84MiB / 2.84GiB 0.38%\nhome-immich-redis-1 6.324MiB / 2.84GiB 0.43%\n"
+   },
+   {
+    "app": "pihole",
+    "containers": {
+     "pihole": {
+      "mib": 41.2,
+      "cpu": 0.31
+     }
+    },
+    "app_mib": 41.2,
+    "all_apps_mib": 1869.4,
+    "ready_s": 7,
+    "answers": true,
+    "settled_s": 51,
+    "page_s": 0.003,
+    "total_mib": 2909,
+    "used_mib": 2060,
+    "available_mib": 848,
+    "swap_used_mib": 1840,
+    "load1": 0.60986328125,
+    "docker_stats": "home-pihole-1 41.21MiB / 2.84GiB 0.31%\nhome-caddy-1 21.51MiB / 2.84GiB 0.00%\nhome-vaultwarden-1 29.43MiB / 2.84GiB 0.00%\nhome-mealie-1 277.4MiB / 2.84GiB 0.37%\nhome-homeassistant-1 256MiB / 2.84GiB 0.00%\nhome-stirling-1 511.1MiB / 2.84GiB 0.48%\nhome-paperless-1 144.1MiB / 2.84GiB 0.61%\nhome-paperless-redis-1 2.539MiB / 2.84GiB 0.54%\nhome-nextcloud-1 36.05MiB / 2.84GiB 0.01%\nhome-jellyfin-1 113MiB / 2.84GiB 0.23%\nhome-immich-1 210MiB / 2.84GiB 1.86%\nhome-immich-db-1 169.6MiB / 2.84GiB 0.01%\nhome-immich-ml-1 51.51MiB / 2.84GiB 0.37%\nhome-immich-redis-1 6.074MiB / 2.84GiB 0.39%\n"
+   },
+   {
+    "app": "uptimekuma",
+    "containers": {
+     "uptimekuma": {
+      "mib": 125.7,
+      "cpu": 0.0
+     }
+    },
+    "app_mib": 125.7,
+    "all_apps_mib": 1914.5,
+    "ready_s": -5,
+    "answers": true,
+    "settled_s": 101,
+    "page_s": 0.01,
+    "total_mib": 2909,
+    "used_mib": 2087,
+    "available_mib": 822,
+    "swap_used_mib": 1951,
+    "load1": 0.6337890625,
+    "docker_stats": "home-uptimekuma-1 125.7MiB / 2.84GiB 0.00%\nhome-pihole-1 32.46MiB / 2.84GiB 0.28%\nhome-caddy-1 18.2MiB / 2.84GiB 0.00%\nhome-vaultwarden-1 21.97MiB / 2.84GiB 0.00%\nhome-mealie-1 201.4MiB / 2.84GiB 0.30%\nhome-homeassistant-1 199.4MiB / 2.84GiB 0.14%\nhome-stirling-1 472.7MiB / 2.84GiB 47.33%\nhome-paperless-1 244.3MiB / 2.84GiB 0.52%\nhome-paperless-redis-1 3.902MiB / 2.84GiB 0.44%\nhome-nextcloud-1 87.6MiB / 2.84GiB 0.01%\nhome-jellyfin-1 107.7MiB / 2.84GiB 0.02%\nhome-immich-1 203.7MiB / 2.84GiB 0.08%\nhome-immich-db-1 143.4MiB / 2.84GiB 0.00%\nhome-immich-ml-1 46.07MiB / 2.84GiB 0.30%\nhome-immich-redis-1 5.879MiB / 2.84GiB 0.50%\n"
+   },
+   {
+    "app": "homepage",
+    "containers": {
+     "homepage": {
+      "mib": 128.9,
+      "cpu": 0.0
+     }
+    },
+    "app_mib": 128.9,
+    "all_apps_mib": 1920.4,
+    "ready_s": 7,
+    "answers": true,
+    "settled_s": 63,
+    "page_s": 0.014,
+    "total_mib": 2909,
+    "used_mib": 2111,
+    "available_mib": 797,
+    "swap_used_mib": 2047,
+    "load1": 0.22216796875,
+    "docker_stats": "home-homepage-1 128.9MiB / 2.84GiB 0.00%\nhome-uptimekuma-1 98.83MiB / 2.84GiB 0.00%\nhome-pihole-1 20.29MiB / 2.84GiB 0.31%\nhome-caddy-1 18.91MiB / 2.84GiB 0.00%\nhome-vaultwarden-1 13.74MiB / 2.84GiB 0.00%\nhome-mealie-1 172.7MiB / 2.84GiB 0.34%\nhome-homeassistant-1 166.1MiB / 2.84GiB 0.07%\nhome-stirling-1 415.8MiB / 2.84GiB 0.49%\nhome-paperless-1 223.9MiB / 2.84GiB 1.27%\nhome-paperless-redis-1 3.387MiB / 2.84GiB 0.97%\nhome-nextcloud-1 88.95MiB / 2.84GiB 0.01%\nhome-jellyfin-1 99.66MiB / 2.84GiB 0.42%\nhome-immich-1 297.4MiB / 2.84GiB 0.12%\nhome-immich-db-1 118.9MiB / 2.84GiB 0.01%\nhome-immich-ml-1 44.61MiB / 2.84GiB 0.38%\nhome-immich-redis-1 8.316MiB / 2.84GiB 0.61%\n"
+   },
+   {
+    "app": "backrest",
+    "containers": {
+     "backrest": {
+      "mib": 19.5,
+      "cpu": 0.01
+     }
+    },
+    "app_mib": 19.5,
+    "all_apps_mib": 1916.9,
+    "ready_s": 3,
+    "answers": true,
+    "settled_s": 27,
+    "page_s": 0.008,
+    "total_mib": 2909,
+    "used_mib": 2128,
+    "available_mib": 781,
+    "swap_used_mib": 2048,
+    "load1": 0.19091796875,
+    "docker_stats": "home-backrest-1 19.53MiB / 2.84GiB 0.01%\nhome-homepage-1 127.5MiB / 2.84GiB 0.00%\nhome-uptimekuma-1 103MiB / 2.84GiB 0.00%\nhome-pihole-1 17.38MiB / 2.84GiB 0.24%\nhome-caddy-1 11.94MiB / 2.84GiB 0.00%\nhome-vaultwarden-1 18.55MiB / 2.84GiB 0.00%\nhome-mealie-1 165.2MiB / 2.84GiB 0.36%\nhome-homeassistant-1 156.6MiB / 2.84GiB 0.07%\nhome-stirling-1 413.4MiB / 2.84GiB 7.68%\nhome-paperless-1 226.6MiB / 2.84GiB 0.70%\nhome-paperless-redis-1 3.031MiB / 2.84GiB 0.43%\nhome-nextcloud-1 97.36MiB / 2.84GiB 0.01%\nhome-jellyfin-1 98.31MiB / 2.84GiB 0.03%\nhome-immich-1 285MiB / 2.84GiB 0.11%\nhome-immich-db-1 126.4MiB / 2.84GiB 0.00%\nhome-immich-ml-1 40.07MiB / 2.84GiB 0.34%\nhome-immich-redis-1 6.984MiB / 2.84GiB 0.53%\n"
+   }
+  ]
+ },
+ "readings": [
+  {
+   "label": "all twelve, before app fixes",
+   "at": "2026-12-27 12:42:28",
+   "all_apps_mib": 1898.6,
+   "total_mib": 2909,
+   "used_mib": 2133,
+   "available_mib": 776,
+   "swap_used_mib": 2048,
+   "load1": 0.17529296875,
+   "page_s": {
+    "immich": 0.035,
+    "jellyfin": 0.021,
+    "nextcloud": 0.276,
+    "paperless": 0.015,
+    "stirling": 0.009,
+    "homeassistant": 0.006,
+    "mealie": 0.006,
+    "vaultwarden": 0.046,
+    "pihole": 0.004,
+    "uptimekuma": 0.006,
+    "homepage": 0.049,
+    "backrest": 0.006
+   },
+   "all_apps_swap_mib": 1984.5,
+   "containers": {
+    "backrest": {
+     "mib": 20.9,
+     "swap_mib": 0.0,
+     "cpu": 0.11
+    },
+    "homepage": {
+     "mib": 125.3,
+     "swap_mib": 2.2,
+     "cpu": 6.03
+    },
+    "uptimekuma": {
+     "mib": 101.0,
+     "swap_mib": 21.0,
+     "cpu": 0.03
+    },
+    "pihole": {
+     "mib": 30.1,
+     "swap_mib": 2.0,
+     "cpu": 1.7
+    },
+    "caddy": {
+     "mib": 11.7,
+     "swap_mib": 1.3,
+     "cpu": 0.0
+    },
+    "vaultwarden": {
+     "mib": 17.0,
+     "swap_mib": 2.4,
+     "cpu": 0.01
+    },
+    "mealie": {
+     "mib": 162.6,
+     "swap_mib": 138.4,
+     "cpu": 0.26
+    },
+    "homeassistant": {
+     "mib": 154.9,
+     "swap_mib": 240.0,
+     "cpu": 0.0
+    },
+    "stirling": {
+     "mib": 408.5,
+     "swap_mib": 220.6,
+     "cpu": 0.36
+    },
+    "paperless": {
+     "mib": 221.4,
+     "swap_mib": 337.6,
+     "cpu": 0.33
+    },
+    "paperless-redis": {
+     "mib": 2.8,
+     "swap_mib": 2.1,
+     "cpu": 0.38
+    },
+    "nextcloud": {
+     "mib": 94.9,
+     "swap_mib": 35.2,
+     "cpu": 0.01
+    },
+    "jellyfin": {
+     "mib": 92.8,
+     "swap_mib": 94.6,
+     "cpu": 0.01
+    },
+    "immich": {
+     "mib": 287.6,
+     "swap_mib": 252.9,
+     "cpu": 0.12
+    },
+    "immich-db": {
+     "mib": 122.1,
+     "swap_mib": 504.5,
+     "cpu": 0.0
+    },
+    "immich-ml": {
+     "mib": 38.6,
+     "swap_mib": 127.4,
+     "cpu": 0.24
+    },
+    "immich-redis": {
+     "mib": 6.4,
+     "swap_mib": 2.3,
+     "cpu": 0.43
+    }
+   },
+   "docker_stats": "home-backrest-1 20.88MiB / 2.84GiB 0.11%\nhome-homepage-1 125.3MiB / 2.84GiB 6.03%\nhome-uptimekuma-1 101MiB / 2.84GiB 0.03%\nhome-pihole-1 30.12MiB / 2.84GiB 1.70%\nhome-caddy-1 11.68MiB / 2.84GiB 0.00%\nhome-vaultwarden-1 17.04MiB / 2.84GiB 0.01%\nhome-mealie-1 162.6MiB / 2.84GiB 0.26%\nhome-homeassistant-1 154.9MiB / 2.84GiB 0.00%\nhome-stirling-1 408.5MiB / 2.84GiB 0.36%\nhome-paperless-1 221.4MiB / 2.84GiB 0.33%\nhome-paperless-redis-1 2.781MiB / 2.84GiB 0.38%\nhome-nextcloud-1 94.91MiB / 2.84GiB 0.01%\nhome-jellyfin-1 92.82MiB / 2.84GiB 0.01%\nhome-immich-1 287.6MiB / 2.84GiB 0.12%\nhome-immich-db-1 122.1MiB / 2.84GiB 0.00%\nhome-immich-ml-1 38.57MiB / 2.84GiB 0.24%\nhome-immich-redis-1 6.391MiB / 2.84GiB 0.43%\n"
+  },
+  {
+   "label": "after the small PDF edition",
+   "at": "2026-12-27 12:45:42",
+   "all_apps_mib": 1711.1,
+   "total_mib": 2909,
+   "used_mib": 1869,
+   "available_mib": 1040,
+   "swap_used_mib": 2008,
+   "load1": 0.814453125,
+   "page_s": {
+    "immich": 0.032,
+    "jellyfin": 0.012,
+    "nextcloud": 0.044,
+    "paperless": 0.012,
+    "stirling": 0.013,
+    "homeassistant": 0.006,
+    "mealie": 0.005,
+    "vaultwarden": 0.018,
+    "pihole": 0.004,
+    "uptimekuma": 0.004,
+    "homepage": 0.012,
+    "backrest": 0.004
+   },
+   "all_apps_swap_mib": 1943.0,
+   "containers": {
+    "stirling": {
+     "mib": 285.8,
+     "swap_mib": 18.2,
+     "cpu": 10.34
+    },
+    "backrest": {
+     "mib": 13.8,
+     "swap_mib": 0.9,
+     "cpu": 0.0
+    },
+    "homepage": {
+     "mib": 111.8,
+     "swap_mib": 28.0,
+     "cpu": 0.05
+    },
+    "uptimekuma": {
+     "mib": 93.9,
+     "swap_mib": 45.7,
+     "cpu": 0.0
+    },
+    "pihole": {
+     "mib": 22.0,
+     "swap_mib": 3.7,
+     "cpu": 0.2
+    },
+    "caddy": {
+     "mib": 15.7,
+     "swap_mib": 2.2,
+     "cpu": 0.02
+    },
+    "vaultwarden": {
+     "mib": 31.1,
+     "swap_mib": 3.4,
+     "cpu": 0.9
+    },
+    "mealie": {
+     "mib": 143.7,
+     "swap_mib": 173.1,
+     "cpu": 0.28
+    },
+    "homeassistant": {
+     "mib": 136.4,
+     "swap_mib": 267.6,
+     "cpu": 0.0
+    },
+    "paperless": {
+     "mib": 256.5,
+     "swap_mib": 311.9,
+     "cpu": 0.27
+    },
+    "paperless-redis": {
+     "mib": 3.9,
+     "swap_mib": 2.2,
+     "cpu": 0.38
+    },
+    "nextcloud": {
+     "mib": 94.1,
+     "swap_mib": 36.2,
+     "cpu": 0.01
+    },
+    "jellyfin": {
+     "mib": 94.8,
+     "swap_mib": 98.8,
+     "cpu": 0.08
+    },
+    "immich": {
+     "mib": 266.1,
+     "swap_mib": 288.9,
+     "cpu": 0.57
+    },
+    "immich-db": {
+     "mib": 88.8,
+     "swap_mib": 532.5,
+     "cpu": 0.0
+    },
+    "immich-ml": {
+     "mib": 46.5,
+     "swap_mib": 127.4,
+     "cpu": 0.3
+    },
+    "immich-redis": {
+     "mib": 6.2,
+     "swap_mib": 2.3,
+     "cpu": 0.42
+    }
+   },
+   "docker_stats": "home-stirling-1 285.8MiB / 2.84GiB 10.34%\nhome-backrest-1 13.82MiB / 2.84GiB 0.00%\nhome-homepage-1 111.8MiB / 2.84GiB 0.05%\nhome-uptimekuma-1 93.88MiB / 2.84GiB 0.00%\nhome-pihole-1 22MiB / 2.84GiB 0.20%\nhome-caddy-1 15.66MiB / 2.84GiB 0.02%\nhome-vaultwarden-1 31.07MiB / 2.84GiB 0.90%\nhome-mealie-1 143.7MiB / 2.84GiB 0.28%\nhome-homeassistant-1 136.4MiB / 2.84GiB 0.00%\nhome-paperless-1 256.5MiB / 2.84GiB 0.27%\nhome-paperless-redis-1 3.918MiB / 2.84GiB 0.38%\nhome-nextcloud-1 94.13MiB / 2.84GiB 0.01%\nhome-jellyfin-1 94.75MiB / 2.84GiB 0.08%\nhome-immich-1 266.1MiB / 2.84GiB 0.57%\nhome-immich-db-1 88.77MiB / 2.84GiB 0.00%\nhome-immich-ml-1 46.48MiB / 2.84GiB 0.30%\nhome-immich-redis-1 6.156MiB / 2.84GiB 0.42%\n"
+  },
+  {
+   "label": "small PDF edition, all twelve up again",
+   "at": "2026-12-27 12:46:30",
+   "all_apps_mib": 1717.9,
+   "total_mib": 2909,
+   "used_mib": 1845,
+   "available_mib": 1064,
+   "swap_used_mib": 2036,
+   "load1": 0.85205078125,
+   "page_s": {
+    "immich": 0.029,
+    "jellyfin": 0.012,
+    "nextcloud": 0.045,
+    "paperless": 0.017,
+    "stirling": 0.005,
+    "homeassistant": 0.005,
+    "mealie": 0.005,
+    "vaultwarden": 0.002,
+    "pihole": 0.003,
+    "uptimekuma": 0.004,
+    "homepage": 0.019,
+    "backrest": 0.005
+   },
+   "all_apps_swap_mib": 1967.8,
+   "containers": {
+    "stirling": {
+     "mib": 280.6,
+     "swap_mib": 19.0,
+     "cpu": 3.93
+    },
+    "backrest": {
+     "mib": 13.5,
+     "swap_mib": 1.0,
+     "cpu": 0.0
+    },
+    "homepage": {
+     "mib": 106.0,
+     "swap_mib": 30.6,
+     "cpu": 5.02
+    },
+    "uptimekuma": {
+     "mib": 101.0,
+     "swap_mib": 47.4,
+     "cpu": 0.0
+    },
+    "pihole": {
+     "mib": 27.9,
+     "swap_mib": 3.8,
+     "cpu": 24.08
+    },
+    "caddy": {
+     "mib": 14.8,
+     "swap_mib": 2.1,
+     "cpu": 0.0
+    },
+    "vaultwarden": {
+     "mib": 31.8,
+     "swap_mib": 3.5,
+     "cpu": 0.0
+    },
+    "mealie": {
+     "mib": 141.4,
+     "swap_mib": 175.0,
+     "cpu": 0.16
+    },
+    "homeassistant": {
+     "mib": 131.5,
+     "swap_mib": 270.5,
+     "cpu": 0.12
+    },
+    "paperless": {
+     "mib": 246.9,
+     "swap_mib": 320.8,
+     "cpu": 0.14
+    },
+    "paperless-redis": {
+     "mib": 4.2,
+     "swap_mib": 2.2,
+     "cpu": 0.3
+    },
+    "nextcloud": {
+     "mib": 93.8,
+     "swap_mib": 36.4,
+     "cpu": 0.01
+    },
+    "jellyfin": {
+     "mib": 101.4,
+     "swap_mib": 98.7,
+     "cpu": 0.1
+    },
+    "immich": {
+     "mib": 266.1,
+     "swap_mib": 292.9,
+     "cpu": 6.33
+    },
+    "immich-db": {
+     "mib": 99.3,
+     "swap_mib": 534.2,
+     "cpu": 0.06
+    },
+    "immich-ml": {
+     "mib": 49.9,
+     "swap_mib": 127.4,
+     "cpu": 0.17
+    },
+    "immich-redis": {
+     "mib": 7.8,
+     "swap_mib": 2.3,
+     "cpu": 0.38
+    }
+   },
+   "docker_stats": "home-stirling-1 280.6MiB / 2.84GiB 3.93%\nhome-backrest-1 13.51MiB / 2.84GiB 0.00%\nhome-homepage-1 106MiB / 2.84GiB 5.02%\nhome-uptimekuma-1 101MiB / 2.84GiB 0.00%\nhome-pihole-1 27.86MiB / 2.84GiB 24.08%\nhome-caddy-1 14.8MiB / 2.84GiB 0.00%\nhome-vaultwarden-1 31.75MiB / 2.84GiB 0.00%\nhome-mealie-1 141.4MiB / 2.84GiB 0.16%\nhome-homeassistant-1 131.5MiB / 2.84GiB 0.12%\nhome-paperless-1 246.9MiB / 2.84GiB 0.14%\nhome-paperless-redis-1 4.176MiB / 2.84GiB 0.30%\nhome-nextcloud-1 93.83MiB / 2.84GiB 0.01%\nhome-jellyfin-1 101.4MiB / 2.84GiB 0.10%\nhome-immich-1 266.1MiB / 2.84GiB 6.33%\nhome-immich-db-1 99.35MiB / 2.84GiB 0.06%\nhome-immich-ml-1 49.88MiB / 2.84GiB 0.17%\nhome-immich-redis-1 7.824MiB / 2.84GiB 0.38%\n"
+  },
+  {
+   "label": "seeded, all apps up",
+   "at": "2026-12-27 12:59:25",
+   "all_apps_mib": 1929.3,
+   "total_mib": 2909,
+   "used_mib": 2075,
+   "available_mib": 834,
+   "swap_used_mib": 2048,
+   "load1": 110.6865234375,
+   "page_s": {
+    "immich": 3.339,
+    "jellyfin": 2.388,
+    "nextcloud": 2.679,
+    "paperless": 0.21,
+    "stirling": 0.021,
+    "homeassistant": 0.074,
+    "mealie": 0.029,
+    "vaultwarden": 0.053,
+    "pihole": 0.024,
+    "uptimekuma": 0.108,
+    "homepage": 0.065,
+    "backrest": 0.03
+   },
+   "all_apps_swap_mib": 1948.0,
+   "containers": {
+    "mealie": {
+     "mib": 104.3,
+     "swap_mib": 168.3,
+     "cpu": 0.19
+    },
+    "blog": {
+     "mib": 10.3,
+     "swap_mib": 1.6,
+     "cpu": 0.0
+    },
+    "stirling": {
+     "mib": 170.5,
+     "swap_mib": 120.0,
+     "cpu": 4.29
+    },
+    "backrest": {
+     "mib": 52.4,
+     "swap_mib": 2.1,
+     "cpu": 0.0
+    },
+    "homepage": {
+     "mib": 84.8,
+     "swap_mib": 46.6,
+     "cpu": 0.0
+    },
+    "uptimekuma": {
+     "mib": 22.9,
+     "swap_mib": 84.3,
+     "cpu": 0.0
+    },
+    "pihole": {
+     "mib": 6.3,
+     "swap_mib": 5.6,
+     "cpu": 0.16
+    },
+    "caddy": {
+     "mib": 13.8,
+     "swap_mib": 2.3,
+     "cpu": 0.0
+    },
+    "vaultwarden": {
+     "mib": 13.3,
+     "swap_mib": 5.0,
+     "cpu": 0.0
+    },
+    "homeassistant": {
+     "mib": 214.6,
+     "swap_mib": 166.0,
+     "cpu": 7.52
+    },
+    "paperless": {
+     "mib": 468.2,
+     "swap_mib": 322.1,
+     "cpu": 63.61
+    },
+    "paperless-redis": {
+     "mib": 3.9,
+     "swap_mib": 2.2,
+     "cpu": 0.33
+    },
+    "nextcloud": {
+     "mib": 94.7,
+     "swap_mib": 47.4,
+     "cpu": 0.0
+    },
+    "jellyfin": {
+     "mib": 200.3,
+     "swap_mib": 67.5,
+     "cpu": 0.01
+    },
+    "immich": {
+     "mib": 278.7,
+     "swap_mib": 223.7,
+     "cpu": 0.03
+    },
+    "immich-db": {
+     "mib": 74.9,
+     "swap_mib": 499.4,
+     "cpu": 1.11
+    },
+    "immich-ml": {
+     "mib": 109.8,
+     "swap_mib": 181.0,
+     "cpu": 0.24
+    },
+    "immich-redis": {
+     "mib": 5.6,
+     "swap_mib": 2.9,
+     "cpu": 0.29
+    }
+   },
+   "docker_stats": "home-mealie-1 104.3MiB / 2.84GiB 0.19%\nhome-blog-1 10.34MiB / 2.84GiB 0.00%\nhome-stirling-1 170.5MiB / 2.84GiB 4.29%\nhome-backrest-1 52.38MiB / 2.84GiB 0.00%\nhome-homepage-1 84.79MiB / 2.84GiB 0.00%\nhome-uptimekuma-1 22.95MiB / 2.84GiB 0.00%\nhome-pihole-1 6.281MiB / 2.84GiB 0.16%\nhome-caddy-1 13.85MiB / 2.84GiB 0.00%\nhome-vaultwarden-1 13.29MiB / 2.84GiB 0.00%\nhome-homeassistant-1 214.6MiB / 2.84GiB 7.52%\nhome-paperless-1 468.2MiB / 2.84GiB 63.61%\nhome-paperless-redis-1 3.922MiB / 2.84GiB 0.33%\nhome-nextcloud-1 94.73MiB / 2.84GiB 0.00%\nhome-jellyfin-1 200.3MiB / 2.84GiB 0.01%\nhome-immich-1 278.7MiB / 2.84GiB 0.03%\nhome-immich-db-1 74.88MiB / 2.84GiB 1.11%\nhome-immich-ml-1 109.8MiB / 2.84GiB 0.24%\nhome-immich-redis-1 5.582MiB / 2.84GiB 0.29%\n"
+  }
+ ]
+}

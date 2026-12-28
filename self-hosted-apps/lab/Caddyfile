@@ -1,0 +1,8 @@
+{
+	auto_https disable_redirects
+	default_sni {$SERVER}
+}
+https://{$SERVER}:8443 {
+	tls internal
+	reverse_proxy vaultwarden:80
+}

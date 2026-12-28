@@ -1,0 +1,4 @@
+# For an old laptop: docker compose -f compose.yaml -f compose.light.yaml up -d
+services:
+  # the small edition: no text recognition and no Office conversion, everything else stays
+  stirling: { image: "stirlingtools/stirling-pdf:3.6.3-ultra-lite" }

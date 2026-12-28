@@ -1,0 +1,18 @@
+{
+ "compose_up": {
+  "cmd": "docker compose up -d immich",
+  "out": "[+] up 4/4\n ✔ Container home-immich-db-1    Started                                                        0.4s\n ✔ Container home-immich-ml-1    Started                                                        0.7s\n ✔ Container home-immich-redis-1 Started                                                        0.9s\n ✔ Container home-immich-1       Started                                                        0.9s",
+  "on": "thinkpad",
+  "note": "Final screen of a 100-column terminal; colours and the spinner's earlier frames left out. The four containers had been removed first, the images were already downloaded."
+ },
+ "photo_import": {
+  "cmd": "18 samples about 10 s apart: /proc/meminfo, docker stats, cgroup swap",
+  "out": "least available 391 MiB at 12:49:49 (used 2517 of 2909, swap 2043); Immich's four containers at most 2178 MiB in memory and swap together at 12:54:20",
+  "on": "thinkpad"
+ },
+ "http_message": {
+  "cmd": "open the password app on its plain http address (recording clips/vault_http.mp4)",
+  "out": "You are not using a secure context which is required for the Subtle Crypto API to work. You need to enable HTTPS!",
+  "on": "thinkpad"
+ }
+}

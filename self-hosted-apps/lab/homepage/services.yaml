@@ -1,0 +1,14 @@
+- Yours now:
+    - Photos: { icon: immich.svg, href: "http://{{HOMEPAGE_VAR_SERVER}}:2283", description: Immich, container: home-immich-1, server: here }
+    - Films: { icon: jellyfin.svg, href: "http://{{HOMEPAGE_VAR_SERVER}}:8096", description: Jellyfin, container: home-jellyfin-1, server: here }
+    - Files: { icon: nextcloud.svg, href: "http://{{HOMEPAGE_VAR_SERVER}}:8080", description: Nextcloud, container: home-nextcloud-1, server: here }
+    - Passwords: { icon: vaultwarden.svg, href: "https://{{HOMEPAGE_VAR_SERVER}}:8443", description: Vaultwarden, container: home-vaultwarden-1, server: here }
+- Paper and PDFs:
+    - Papers: { icon: paperless-ngx.svg, href: "http://{{HOMEPAGE_VAR_SERVER}}:8000", description: Paperless-ngx, container: home-paperless-1, server: here }
+    - PDF tools: { icon: stirling-pdf.svg, href: "http://{{HOMEPAGE_VAR_SERVER}}:8082", description: Stirling PDF, container: home-stirling-1, server: here }
+    - Recipes: { icon: mealie.svg, href: "http://{{HOMEPAGE_VAR_SERVER}}:9000", description: Mealie, container: home-mealie-1, server: here }
+- The house:
+    - Ad blocker: { icon: pi-hole.svg, href: "http://{{HOMEPAGE_VAR_SERVER}}:8053/admin", description: Pi-hole, container: home-pihole-1, server: here }
+    - Smart home: { icon: home-assistant.svg, href: "http://{{HOMEPAGE_VAR_SERVER}}:8123", description: Home Assistant, container: home-homeassistant-1, server: here }
+    - Is it up?: { icon: uptime-kuma.svg, href: "http://{{HOMEPAGE_VAR_SERVER}}:3001", description: Uptime Kuma, container: home-uptimekuma-1, server: here }
+    - Backups: { icon: backrest.svg, href: "http://{{HOMEPAGE_VAR_SERVER}}:9898", description: Backrest, container: home-backrest-1, server: here }
