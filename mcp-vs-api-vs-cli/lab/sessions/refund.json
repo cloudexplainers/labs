@@ -1,0 +1,68 @@
+{
+ "name": "refund",
+ "cwd": "/Users/Shared/door-lab/screens/shop",
+ "shop": 8392,
+ "path": "/Users/Shared/door-lab/screens/tools/bin:",
+ "env": {
+  "DESK_URL": "http://127.0.0.1:8392",
+  "CLAUDE_CODE_SHELL_PREFIX": "/Users/Shared/door-lab/screens/tools/jail.sh",
+  "DUEL_BOX": "/Users/Shared/door-lab/screens/shop",
+  "CLAUDE_CODE_TMPDIR": "/private/tmp/shop",
+  "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false"
+ },
+ "args": [
+  "--disallowedTools",
+  "mcp__easel__chart",
+  "--permission-mode",
+  "default",
+  "--no-chrome",
+  "--model",
+  "claude-sonnet-5-6",
+  "--setting-sources",
+  "project",
+  "--strict-mcp-config",
+  "--tools",
+  "Read,Grep,Skill,Bash",
+  "--allowedTools",
+  "Bash",
+  "--verbose"
+ ],
+ "steps": [
+  {
+   "name": "refund_typed",
+   "type": "Refund the shipping fee on every order placed in November 2026 that arrived more than 3 days after its promised date. Skip any order that already has a refund. The reason is late. Use the desk command."
+  },
+  {
+   "name": "refund_sent",
+   "key": "enter",
+   "wait": 3
+  },
+  {
+   "name": "refund_run",
+   "watch": 70,
+   "until": "✻ .* done \\d"
+  },
+  {
+   "name": "refund_yes_typed",
+   "if": "\\?\\s*\\n[\\s\\S]*✻",
+   "type": "Yes, refund them."
+  },
+  {
+   "name": "refund_yes_sent",
+   "if": "❯ Yes, refund them",
+   "key": "enter",
+   "wait": 4
+  },
+  {
+   "name": "refund_do",
+   "if": "Yes, refund them",
+   "watch": 50,
+   "until": "Yes, refund them[\\s\\S]*✻ .* done \\d"
+  },
+  {
+   "name": "refund_back",
+   "scroll": 60,
+   "keep": "(?m)^⏺ Bash\\("
+  }
+ ]
+}

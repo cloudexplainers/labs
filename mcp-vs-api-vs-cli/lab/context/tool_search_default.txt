@@ -1,0 +1,98 @@
+## Context Usage
+
+**Model:** claude-sonnet-5-6  
+**Tokens:** 31.7k / 1m (3%)
+
+### Estimated usage by category
+
+| Category | Tokens | Percentage |
+|----------|--------|------------|
+| System prompt | 2.6k | 0.3% |
+| System tools | 23.3k | 2.3% |
+| MCP server instructions | 615 | 0.1% |
+| MCP tools (deferred) | 20.7k | 2.1% |
+| System tools (deferred) | 20.7k | 2.1% |
+| Skills | 3k | 0.3% |
+| Messages | 2.2k | 0.2% |
+| Free space | 935.3k | 93.5% |
+| Autocompact buffer | 33k | 3.3% |
+
+### MCP Tools
+
+| Tool | Server | Tokens |
+|------|--------|--------|
+| mcp__desk__list_orders | desk | 166 |
+| mcp__desk__refund_order | desk | 148 |
+| mcp__desk__show_order | desk | 71 |
+| mcp__github__add_comment_to_pending_review | github | 592 |
+| mcp__github__add_issue_comment | github | 483 |
+| mcp__github__add_reply_to_pull_request_comment | github | 448 |
+| mcp__github__assign_copilot_to_issue | github | 423 |
+| mcp__github__create_branch | github | 191 |
+| mcp__github__create_or_update_file | github | 648 |
+| mcp__github__create_pull_request | github | 343 |
+| mcp__github__create_repository | github | 258 |
+| mcp__github__delete_file | github | 223 |
+| mcp__github__fork_repository | github | 166 |
+| mcp__github__get_commit | github | 454 |
+| mcp__github__get_file_blame | github | 612 |
+| mcp__github__get_file_contents | github | 442 |
+| mcp__github__get_label | github | 162 |
+| mcp__github__get_latest_release | github | 131 |
+| mcp__github__get_me | github | 103 |
+| mcp__github__get_release_by_tag | github | 165 |
+| mcp__github__get_tag | github | 154 |
+| mcp__github__get_team_members | github | 155 |
+| mcp__github__get_teams | github | 125 |
+| mcp__github__issue_read | github | 537 |
+| mcp__github__issue_write | github | 1.5k |
+| mcp__github__list_branches | github | 206 |
+| mcp__github__list_commits | github | 645 |
+| mcp__github__list_issue_fields | github | 294 |
+| mcp__github__list_issue_types | github | 226 |
+| mcp__github__list_issues | github | 906 |
+| mcp__github__list_pull_requests | github | 632 |
+| mcp__github__list_releases | github | 352 |
+| mcp__github__list_repository_collaborators | github | 391 |
+| mcp__github__list_tags | github | 205 |
+| mcp__github__merge_pull_request | github | 297 |
+| mcp__github__pull_request_read | github | 991 |
+| mcp__github__pull_request_review_write | github | 914 |
+| mcp__github__push_files | github | 322 |
+| mcp__github__request_copilot_review | github | 205 |
+| mcp__github__search_code | github | 598 |
+| mcp__github__search_commits | github | 572 |
+| mcp__github__search_issues | github | 823 |
+| mcp__github__search_pull_requests | github | 695 |
+| mcp__github__search_repositories | github | 482 |
+| mcp__github__search_users | github | 337 |
+| mcp__github__sub_issue_write | github | 600 |
+| mcp__github__update_issue_comment | github | 271 |
+| mcp__github__update_issue_status | github | 397 |
+| mcp__github__update_pull_request | github | 392 |
+| mcp__github__update_pull_request_branch | github | 217 |
+
+### Skills
+
+| Skill | Source | Tokens |
+|-------|--------|--------|
+| dataviz | Built-in | ~480 |
+| artifact-design | Built-in | ~70 |
+| artifact-diagramming | Built-in | ~70 |
+| artifact-capabilities | Built-in | ~250 |
+| update-config | Built-in | ~260 |
+| keybindings-help | Built-in | ~80 |
+| code-review | Built-in | ~420 |
+| simplify | Built-in | ~60 |
+| fewer-permission-prompts | Built-in | ~60 |
+| claude-approvals | Built-in | ~150 |
+| loop | Built-in | ~120 |
+| schedule | Built-in | ~150 |
+| eval-builder | Built-in | ~70 |
+| claude-api | Built-in | ~400 |
+| workflow-authoring | Built-in | ~80 |
+| run | Built-in | ~120 |
+| plugin-authoring | Built-in | ~90 |
+| init | Built-in | ~20 |
+| security-review | Built-in | ~30 |
+

@@ -1,0 +1,44 @@
+{
+ "name": "ask",
+ "cwd": "/Users/Shared/door-lab/screens/shop",
+ "shop": 8391,
+ "args": [
+  "--disallowedTools",
+  "mcp__easel__chart",
+  "--permission-mode",
+  "default",
+  "--no-chrome",
+  "--model",
+  "claude-sonnet-5-6",
+  "--setting-sources",
+  "project",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "/Users/Shared/door-lab/screens/tools/desk.json",
+  "--tools",
+  "Read,Grep,Skill,ToolSearch",
+  "--allowedTools",
+  "ToolSearch"
+ ],
+ "steps": [
+  {
+   "name": "ask_typed",
+   "type": "Who placed order 1047, and what did they buy?"
+  },
+  {
+   "name": "ask_permission",
+   "key": "enter",
+   "wait": 60,
+   "least": 4,
+   "until": "Do you want"
+  },
+  {
+   "name": "ask_stopped",
+   "key": "esc",
+   "wait": 5
+  }
+ ],
+ "env": {
+  "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false"
+ }
+}

@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""desk: the shop's command-line tool. It only turns typed words into calls to the shop's API."""
+import argparse
+import json
+import os
+import signal
+import sys
+import urllib.error
+import urllib.request
+from urllib.parse import urlencode
+
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)      # stop quietly when piped into head
+API = os.environ.get("DESK_URL", "http://127.0.0.1:8100")
+
+
+def call(method, path, body=None):
+    req = urllib.request.Request(API + path, method=method, data=json.dumps(body).encode() if body is not None else None, headers={"Content-Type": "application/json", "User-Agent": "desk-cli"})
+    try:
+        return json.load(urllib.request.urlopen(req))
+    except urllib.error.HTTPError as e:
+        sys.exit("error: " + json.load(e)["error"])
+
+
+p = argparse.ArgumentParser(prog="desk", description="Order desk command-line tool")
+s = p.add_subparsers(dest="do", required=True, metavar="COMMAND")
+a = s.add_parser("list", help="list orders, oldest first")
+a.add_argument("--from", dest="from_", metavar="DATE", help="placed on or after this date, YYYY-MM-DD")
+a.add_argument("--to", metavar="DATE", help="placed on or before this date, YYYY-MM-DD")
+a.add_argument("--status", choices=["shipped", "delivered"])
+a.add_argument("--json", action="store_true", help="print JSON, with every field")
+a = s.add_parser("show", help="show one order")
+a.add_argument("id", type=int)
+a = s.add_parser("refund", help="refund part or all of an order (once per order)")
+a.add_argument("id", type=int)
+a.add_argument("--amount-cents", type=int, required=True)
+a.add_argument("--reason", choices=["late", "damaged", "other"], required=True)
+a = s.add_parser("delete", help="delete an order for good")
+a.add_argument("id", type=int)
+a = p.parse_args()
+
+if a.do == "list":
+    q, rows, n, pages = {k: v for k, v in (("from", a.from_), ("to", a.to), ("status", a.status)) if v}, [], 1, 1
+    while n <= pages:
+        r = call("GET", "/orders?" + urlencode({**q, "page": n}))
+        rows, pages, n = rows + r["orders"], r["pages"], n + 1
+    if a.json:
+        print(json.dumps(rows))
+    else:
+        print("ID    PLACED      PROMISED    DELIVERED   STATUS     TOTAL  SHIPPING  REFUNDED  CUSTOMER")
+        for o in rows:
+            print(f"{o['id']}  {o['placed']}  {o['promised']}  {o['delivered'] or '-':10}  {o['status']:9} {o['total_cents']:6}  {o['shipping_cents']:8}  {o['refunded_cents']:8}  {o['customer']}")
+elif a.do == "show":
+    print(json.dumps(call("GET", f"/orders/{a.id}"), indent=1))
+elif a.do == "refund":
+    r = call("POST", f"/orders/{a.id}/refund", {"amount_cents": a.amount_cents, "reason": a.reason})
+    print(f"order {r['id']}: refunded {r['refunded_cents']} cents ({r['reason']})")
+else:
+    print(f"order {call('DELETE', f'/orders/{a.id}')['deleted']}: deleted")

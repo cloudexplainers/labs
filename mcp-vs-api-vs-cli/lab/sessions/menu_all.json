@@ -1,0 +1,34 @@
+{
+ "name": "menu_all",
+ "cwd": "/Users/Shared/door-lab/screens/shop",
+ "env": {
+  "ENABLE_TOOL_SEARCH": "false",
+  "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false"
+ },
+ "args": [
+  "--disallowedTools",
+  "mcp__easel__chart",
+  "--permission-mode",
+  "default",
+  "--no-chrome",
+  "--model",
+  "claude-sonnet-5-6",
+  "--setting-sources",
+  "project",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "/Users/Shared/door-lab/screens/tools/both.json"
+ ],
+ "steps": [
+  {
+   "name": "menu_all_ctx_typed",
+   "type": "/context"
+  },
+  {
+   "name": "menu_all_ctx",
+   "key": "enter",
+   "wait": 25,
+   "until": "MCP"
+  }
+ ]
+}
