@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Mouse Chase for Cats</title>
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #183d46;
+    touch-action: none;
+    font-family: ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, system-ui, -apple-system, sans-serif;
+  }
+
+  #game {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
+
+  .hud {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .score-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px 8px 12px;
+    border-radius: 999px;
+    background: rgba(16, 42, 49, 0.72);
+    border: 2px solid rgba(255, 228, 166, 0.38);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff6de;
+    transform-origin: center;
+    transition: transform 0.12s cubic-bezier(0.22, 1.6, 0.36, 1);
+  }
+
+  .badge.pop {
+    transform: scale(1.22);
+    border-color: rgba(255, 220, 102, 0.9);
+  }
+
+  .mouse-icon {
+    width: 30px;
+    height: 30px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .score-num {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    min-width: 24px;
+    text-align: center;
+    color: #ffe28a;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  .speed-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(16, 42, 49, 0.62);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #d8f0f2;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  .speed-bar {
+    width: 44px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+  }
+
+  .speed-fill {
+    height: 100%;
+    width: 14%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7be3b5, #ffd166, #ff6b6b);
+    transition: width 0.3s ease;
+  }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.24);
+    background: rgba(16, 42, 49, 0.66);
+    color: #fff6de;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.1s ease, background 0.15s ease;
+    padding: 0;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.9);
+    background: rgba(255, 226, 138, 0.28);
+  }
+
+  .icon-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .sound-hint {
+    position: fixed;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(16, 42, 49, 0.72);
+    border: 1.5px solid rgba(255, 228, 166, 0.35);
+    color: #fff3cf;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    white-space: nowrap;
+  }
+
+  .sound-hint.hidden {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<div class="hud">
+  <div class="score-group">
+    <div class="badge" id="scoreBadge" aria-label="Catches">
+      <svg class="mouse-icon" viewBox="0 0 40 40" fill="none">
+        <path d="M12 27C7 30 5 35 11 36" stroke="#f2a6b3" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="15" cy="13" r="6.5" fill="#d9cbb8"/>
+        <circle cx="15" cy="13" r="3.6" fill="#f2a6b3"/>
+        <circle cx="25" cy="13" r="6.5" fill="#d9cbb8"/>
+        <circle cx="25" cy="13" r="3.6" fill="#f2a6b3"/>
+        <ellipse cx="20" cy="23" rx="10" ry="9" fill="#efe4d2"/>
+        <circle cx="16.5" cy="21" r="1.7" fill="#2a2420"/>
+        <circle cx="23.5" cy="21" r="1.7" fill="#2a2420"/>
+        <circle cx="17" cy="20.4" r="0.6" fill="#fff"/>
+        <circle cx="24" cy="20.4" r="0.6" fill="#fff"/>
+        <ellipse cx="20" cy="24.8" rx="2.4" ry="1.8" fill="#f08ea0"/>
+      </svg>
+      <span class="score-num" id="scoreNum">0</span>
+    </div>
+    <div class="speed-pill" id="speedPill">
+      <span id="speedLabel">1.0×</span>
+      <div class="speed-bar"><div class="speed-fill" id="speedFill"></div></div>
+    </div>
+  </div>
+
+  <div class="controls" id="controls">
+    <button class="icon-btn" id="soundBtn" title="Toggle Sound" aria-label="Toggle Sound">
+      <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+        <path d="M19 5a9.5 9.5 0 0 1 0 14"/>
+      </svg>
+      <svg id="soundOffIcon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <line x1="22" y1="9" x2="16" y2="15"/>
+        <line x1="16" y1="9" x2="22" y2="15"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="resetBtn" title="Reset Score & Speed" aria-label="Reset Score and Speed">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+        <path d="M3 3v5h5"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<div class="sound-hint" id="soundHint">Tap the mouse! Sound turns on automatically</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const bgCanvas = document.createElement('canvas');
+  const bgCtx = bgCanvas.getContext('2d');
+
+  const scoreBadge = document.getElementById('scoreBadge');
+  const scoreNum = document.getElementById('scoreNum');
+  const speedLabel = document.getElementById('speedLabel');
+  const speedFill = document.getElementById('speedFill');
+  const soundBtn = document.getElementById('soundBtn');
+  const soundOnIcon = document.getElementById('soundOnIcon');
+  const soundOffIcon = document.getElementById('soundOffIcon');
+  const resetBtn = document.getElementById('resetBtn');
+  const controls = document.getElementById('controls');
+  const soundHint = document.getElementById('soundHint');
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+
+  // Game state
+  let catches = 0;
+  let soundEnabled = true;
+  let audioCtx = null;
+  let audioUnlocked = false;
+  let lastTime = performance.now();
+  let globalTime = 0;
+  let shakeTime = 0;
+  let shakeIntensity = 0;
+  let catchCooldown = 0;
+
+  // Visual effects
+  const particles = [];
+  const ripples = [];
+  const pawPrints = [];
+  const popups = [];
+  const dustMotes = [];
+  const trail = [];
+
+  const WORDS = ['SQUEAK!', 'GOTCHA!', 'NICE!', 'ZOOM!', 'MEEP!', 'PAW!', 'YAY!'];
+
+  // Mouse entity
+  const mouse = {
+    x: 300,
+    y: 300,
+    vx: 0,
+    vy: 0,
+    angle: 0,
+    targetAngle: 0,
+    scale: 1,
+    speed: 210,
+    targetX: 400,
+    targetY: 300,
+    state: 'scurry', // 'scurry', 'pause', 'flee'
+    stateTimer: 1.5,
+    stride: 0,
+    whiskerPhase: 0,
+    earWiggle: 0,
+    stunTimer: 0,
+    squashX: 1,
+    squashY: 1,
+    hitFlash: 0,
+    fleeBoost: 0,
+    dustTimer: 0,
+    tail: []
+  };
+
+  function initTail() {
+    mouse.tail = [];
+    for (let i = 0; i < 11; i++) {
+      mouse.tail.push({
+        x: mouse.x - Math.cos(mouse.angle) * (20 + i * 6.5),
+        y: mouse.y - Math.sin(mouse.angle) * (20 + i * 6.5)
+      });
+    }
+  }
+
+  function speedMultiplier() {
+    // Noticeably faster on each catch, smooth asymptotic cap so it stays playable
+    return 1 + 2.4 * (1 - Math.exp(-catches * 0.16));
+  }
+
+  function baseSpeedForScreen() {
+    const diag = Math.hypot(width || 900, height || 600);
+    return Math.max(175, Math.min(280, diag * 0.21));
+  }
+
+  function mouseScaleForScreen() {
+    const minDim = Math.min(width || 768, height || 1024);
+    return Math.max(0.88, Math.min(1.28, minDim / 640));
+  }
+
+  // Web Audio synthesized squeak
+  function unlockAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    if (!audioUnlocked && audioCtx) {
+      audioUnlocked = true;
+      soundHint.classList.add('hidden');
+    }
+  }
+
+  function playSqueak() {
+    if (!soundEnabled) return;
+    unlockAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const basePitch = 1550 + Math.random() * 650 + Math.min(catches * 35, 500);
+
+    // Primary double-chirp mouse squeak
+    for (let i = 0; i < 2; i++) {
+      const t0 = now + i * 0.085;
+      const dur = i === 0 ? 0.085 : 0.13;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = i === 0 ? 'sine' : 'triangle';
+
+      osc.frequency.setValueAtTime(basePitch * (i === 0 ? 0.92 : 1.08), t0);
+      osc.frequency.exponentialRampToValueAtTime(basePitch * (i === 0 ? 1.75 : 1.95), t0 + dur * 0.35);
+      osc.frequency.exponentialRampToValueAtTime(basePitch * 1.15, t0 + dur);
+
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(i === 0 ? 0.16 : 0.12, t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+
+    // Gentle joyful sparkle chime underneath
+    const chime = audioCtx.createOscillator();
+    const chimeGain = audioCtx.createGain();
+    chime.type = 'sine';
+    chime.frequency.setValueAtTime(523.25 * (1 + (catches % 6) * 0.08), now);
+    chime.frequency.exponentialRampToValueAtTime(880 + (catches % 5) * 60, now + 0.14);
+    chimeGain.gain.setValueAtTime(0.0001, now);
+    chimeGain.gain.linearRampToValueAtTime(0.055, now + 0.015);
+    chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+    chime.connect(chimeGain);
+    chimeGain.connect(audioCtx.destination);
+    chime.start(now);
+    chime.stop(now + 0.22);
+  }
+
+  function playSoftTap() {
+    if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(280 + Math.random() * 80, now);
+    osc.frequency.exponentialRampToValueAtTime(120, now + 0.06);
+    gain.gain.setValueAtTime(0.04, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.07);
+  }
+
+  // Wake Lock to keep tablet awake while cat plays
+  let wakeLock = null;
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator && !wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      }
+    } catch (_) {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') requestWakeLock();
+  });
+
+  // Procedural cozy cat-friendly background (blue-teal woven rug with warm sunbeams & props)
+  function buildBackground() {
+    bgCanvas.width = Math.max(1, Math.floor(width * dpr));
+    bgCanvas.height = Math.max(1, Math.floor(height * dpr));
+    bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Rich teal-slate gradient base (high contrast for both cat eyes and cream mouse)
+    const grad = bgCtx.createRadialGradient(
+      width * 0.45, height * 0.42, Math.min(width, height) * 0.06,
+      width * 0.5, height * 0.5, Math.max(width, height) * 0.78
+    );
+    grad.addColorStop(0, '#2b6f7c');
+    grad.addColorStop(0.6, '#1f535f');
+    grad.addColorStop(1, '#143841');
+    bgCtx.fillStyle = grad;
+    bgCtx.fillRect(0, 0, width, height);
+
+    // Subtle woven rug crosshatch texture
+    bgCtx.save();
+    bgCtx.strokeStyle = 'rgba(255, 245, 214, 0.035)';
+    bgCtx.lineWidth = 1;
+    const step = 28;
+    for (let x = -height; x < width + height; x += step) {
+      bgCtx.beginPath();
+      bgCtx.moveTo(x, 0);
+      bgCtx.lineTo(x + height, height);
+      bgCtx.stroke();
+    }
+    for (let x = -height; x < width + height; x += step) {
+      bgCtx.beginPath();
+      bgCtx.moveTo(x, height);
+      bgCtx.lineTo(x + height, 0);
+      bgCtx.stroke();
+    }
+    bgCtx.restore();
+
+    // Subtle geometric diamond motifs inside rug
+    bgCtx.save();
+    bgCtx.fillStyle = 'rgba(130, 216, 216, 0.04)';
+    const tile = 96;
+    for (let y = tile / 2; y < height; y += tile) {
+      for (let x = tile / 2; x < width; x += tile) {
+        bgCtx.beginPath();
+        bgCtx.moveTo(x, y - 10);
+        bgCtx.lineTo(x + 10, y);
+        bgCtx.lineTo(x, y + 10);
+        bgCtx.lineTo(x - 10, y);
+        bgCtx.closePath();
+        bgCtx.fill();
+      }
+    }
+    bgCtx.restore();
+
+    // Decorative stitched border frame
+    const pad = 16;
+    bgCtx.save();
+    bgCtx.strokeStyle = 'rgba(255, 224, 150, 0.16)';
+    bgCtx.lineWidth = 3;
+    bgCtx.setLineDash([12, 10]);
+    roundRect(bgCtx, pad, pad, Math.max(20, width - pad * 2), Math.max(20, height - pad * 2), 26);
+    bgCtx.stroke();
+    bgCtx.restore();
+
+    bgCtx.save();
+    bgCtx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+    bgCtx.lineWidth = 1.5;
+    roundRect(bgCtx, pad + 10, pad + 10, Math.max(20, width - (pad + 10) * 2), Math.max(20, height - (pad + 10) * 2), 20);
+    bgCtx.stroke();
+    bgCtx.restore();
+
+    // Soft warm dappled sunbeams from top-left
+    bgCtx.save();
+    const beam = bgCtx.createLinearGradient(0, 0, width * 0.72, height * 0.72);
+    beam.addColorStop(0, 'rgba(255, 234, 165, 0.13)');
+    beam.addColorStop(0.5, 'rgba(255, 234, 165, 0.04)');
+    beam.addColorStop(1, 'rgba(255, 234, 165, 0)');
+    bgCtx.fillStyle = beam;
+    bgCtx.beginPath();
+    bgCtx.moveTo(0, 0);
+    bgCtx.lineTo(width * 0.42, 0);
+    bgCtx.lineTo(width * 0.85, height);
+    bgCtx.lineTo(width * 0.18, height);
+    bgCtx.closePath();
+    bgCtx.fill();
+    bgCtx.restore();
+
+    // Charming corner props (out of the way so cat focuses on the mouse)
+    drawCheeseWedge(bgCtx, width - 72, height - 62, -0.35, 0.92);
+    drawCheeseCrumb(bgCtx, width - 118, height - 38, 6);
+    drawCheeseCrumb(bgCtx, width - 48, height - 108, 4.5);
+    drawCheeseCrumb(bgCtx, width - 102, height - 96, 3.5);
+    drawYarnBall(bgCtx, 68, height - 66, 26);
+    drawDaisy(bgCtx, width * 0.15, height * 0.18, 12, 0.2);
+    drawDaisy(bgCtx, width * 0.84, height * 0.22, 10, 0.9);
+    drawDaisy(bgCtx, width * 0.28, height * 0.85, 11, 0.5);
+    drawLeaf(bgCtx, width * 0.78, height * 0.82, 16, -0.8);
+    drawLeaf(bgCtx, width * 0.18, height * 0.74, 14, 0.6);
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function drawCheeseWedge(c, x, y, rot, s) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot);
+    c.scale(s, s);
+    // shadow
+    c.fillStyle = 'rgba(0,0,0,0.22)';
+    c.beginPath();
+    c.ellipse(2, 18, 30, 12, 0, 0, Math.PI * 2);
+    c.fill();
+    // side
+    c.fillStyle = '#e0a938';
+    c.beginPath();
+    c.moveTo(-28, 12);
+    c.lineTo(28, 16);
+    c.lineTo(28, -2);
+    c.lineTo(-28, -6);
+    c.closePath();
+    c.fill();
+    // top
+    c.fillStyle = '#ffd666';
+    c.beginPath();
+    c.moveTo(-28, -6);
+    c.lineTo(28, -2);
+    c.lineTo(6, -24);
+    c.closePath();
+    c.fill();
+    // holes
+    c.fillStyle = '#cf9627';
+    c.beginPath(); c.arc(-6, 4, 4.5, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(14, 7, 3.2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#f0bc42';
+    c.beginPath(); c.arc(4, -9, 3.6, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(-10, -8, 2.2, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+
+  function drawCheeseCrumb(c, x, y, r) {
+    c.save();
+    c.fillStyle = 'rgba(0,0,0,0.16)';
+    c.beginPath(); c.arc(x + 1.5, y + 2.5, r, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ffd666';
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+
+  function drawYarnBall(c, x, y, r) {
+    c.save();
+    // trailing string
+    c.strokeStyle = 'rgba(242, 132, 158, 0.7)';
+    c.lineWidth = 3;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(x + r * 0.7, y + r * 0.5);
+    c.bezierCurveTo(x + r * 1.9, y + r * 0.9, x + r * 2.2, y - r * 0.2, x + r * 3.1, y + r * 0.35);
+    c.stroke();
+    // shadow
+    c.fillStyle = 'rgba(0,0,0,0.22)';
+    c.beginPath(); c.ellipse(x + 3, y + r * 0.85, r * 0.92, r * 0.32, 0, 0, Math.PI * 2); c.fill();
+    // ball
+    c.fillStyle = '#df6f8b';
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    c.save();
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.clip();
+    c.strokeStyle = '#f5a1b6';
+    c.lineWidth = 2.6;
+    for (let i = -2; i <= 2; i++) {
+      c.beginPath();
+      c.arc(x + i * 8, y - 4, r * 0.95, 0, Math.PI * 2);
+      c.stroke();
+    }
+    c.strokeStyle = '#b94b68';
+    c.lineWidth = 2;
+    for (let i = -2; i <= 2; i++) {
+      c.beginPath();
+      c.ellipse(x, y + i * 7, r * 1.1, r * 0.35, -0.5, 0, Math.PI * 2);
+      c.stroke();
+    }
+    c.restore();
+    // highlight
+    c.fillStyle = 'rgba(255,255,255,0.18)';
+    c.beginPath(); c.arc(x - r * 0.3, y - r * 0.35, r * 0.32, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+
+  function drawDaisy(c, x, y, r, rot) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot);
+    c.globalAlpha = 0.25;
+    c.fillStyle = '#fff8e1';
+    for (let i = 0; i < 6; i++) {
+      c.save();
+      c.rotate((i * Math.PI) / 3);
+      c.beginPath();
+      c.ellipse(0, -r * 0.72, r * 0.36, r * 0.62, 0, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+    c.fillStyle = '#ffd166';
+    c.beginPath(); c.arc(0, 0, r * 0.42, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+
+  function drawLeaf(c, x, y, s, rot) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot);
+    c.globalAlpha = 0.22;
+    c.fillStyle = '#7ad3b0';
+    c.beginPath();
+    c.moveTo(-s, 0);
+    c.quadraticCurveTo(0, -s * 0.9, s, 0);
+    c.quadraticCurveTo(0, s * 0.9, -s, 0);
+    c.fill();
+    c.strokeStyle = '#d3faea';
+    c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(-s * 0.8, 0); c.lineTo(s * 0.7, 0); c.stroke();
+    c.restore();
+  }
+
+  function initDustMotes() {
+    dustMotes.length = 0;
+    for (let i = 0; i < 22; i++) {
+      dustMotes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.5 + Math.random() * 2.8,
+        vx: 6 + Math.random() * 14,
+        vy: 3 + Math.random() * 10,
+        alpha: 0.14 + Math.random() * 0.26,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(width * dpr));
+    canvas.height = Math.max(1, Math.floor(height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    mouse.scale = mouseScaleForScreen();
+    buildBackground();
+    if (dustMotes.length === 0) initDustMotes();
+
+    // Clamp mouse inside safe play area
+    const margin = getPlayMargin();
+    mouse.x = Math.max(margin.left, Math.min(width - margin.right, mouse.x));
+    mouse.y = Math.max(margin.top, Math.min(height - margin.bottom, mouse.y));
+    mouse.targetX = Math.max(margin.left, Math.min(width - margin.right, mouse.targetX));
+    mouse.targetY = Math.max(margin.top, Math.min(height - margin.bottom, mouse.targetY));
+  }
+
+  function getPlayMargin() {
+    return {
+      left: 56,
+      right: 56,
+      top: 96,
+      bottom: 62
+    };
+  }
+
+  function pickNewTarget(awayFromX, awayFromY) {
+    const m = getPlayMargin();
+    const usableW = Math.max(80, width - m.left - m.right);
+    const usableH = Math.max(80, height - m.top - m.bottom);
+
+    let bestX = m.left + Math.random() * usableW;
+    let bestY = m.top + Math.random() * usableH;
+    let bestScore = -1;
+
+    // Sample several candidates so the mouse prefers interesting, longer dashes
+    const tries = awayFromX !== undefined ? 10 : 6;
+    for (let i = 0; i < tries; i++) {
+      const cx = m.left + Math.random() * usableW;
+      const cy = m.top + Math.random() * usableH;
+      const dMouse = Math.hypot(cx - mouse.x, cy - mouse.y);
+      let score = dMouse;
+      if (awayFromX !== undefined) {
+        const dTap = Math.hypot(cx - awayFromX, cy - awayFromY);
+        score = dTap * 1.4 + dMouse * 0.5;
+      }
+      if (dMouse < Math.min(usableW, usableH) * 0.25) score *= 0.4;
+      if (score > bestScore) {
+        bestScore = score;
+        bestX = cx;
+        bestY = cy;
+      }
+    }
+    mouse.targetX = bestX;
+    mouse.targetY = bestY;
+  }
+
+  function normalizeAngle(a) {
+    while (a > Math.PI) a -= Math.PI * 2;
+    while (a < -Math.PI) a += Math.PI * 2;
+    return a;
+  }
+
+  function updateHUD() {
+    scoreNum.textContent = catches;
+    const mult = speedMultiplier();
+    speedLabel.textContent = mult.toFixed(1) + '×';
+    const pct = Math.min(100, Math.max(10, ((mult - 1) / 2.4) * 100));
+    speedFill.style.width = pct + '%';
+  }
+
+  function popScoreBadge() {
+    scoreBadge.classList.remove('pop');
+    void scoreBadge.offsetWidth;
+    scoreBadge.classList.add('pop');
+    setTimeout(() => scoreBadge.classList.remove('pop'), 180);
+  }
+
+  function spawnCatchParticles(x, y) {
+    const colors = ['#ffe066', '#ff8fab', '#7bf1a8', '#fff8e1', '#70d6ff'];
+    // Burst stars & circles
+    for (let i = 0; i < 24; i++) {
+      const ang = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.25;
+      const spd = 110 + Math.random() * 260;
+      particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: 5 + Math.random() * 8,
+        color: colors[i % colors.length],
+        life: 0,
+        maxLife: 0.45 + Math.random() * 0.4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 10,
+        shape: i % 3 === 0 ? 'star' : (i % 3 === 1 ? 'heart' : 'circle')
+      });
+    }
+
+    // Expanding double rings
+    ripples.push({ x, y, r: 12, maxR: 125, life: 0, maxLife: 0.48, color: '#ffe066', width: 5 });
+    ripples.push({ x, y, r: 6, maxR: 88, life: 0, maxLife: 0.36, color: '#ff99b8', width: 4 });
+
+    // Paw print stamp on rug
+    pawPrints.push({
+      x, y,
+      rot: (Math.random() - 0.5) * 1.1,
+      life: 0,
+      maxLife: 3.4,
+      color: 'rgba(255, 224, 150, 0.36)'
+    });
+
+    // Playful floating word
+    const word = catches % 5 === 0 ? `×${catches}!` : WORDS[Math.floor(Math.random() * WORDS.length)];
+    popups.push({
+      x,
+      y: y - 24,
+      vy: -75,
+      text: word,
+      color: catches % 5 === 0 ? '#ffd166' : '#fff7dc',
+      life: 0,
+      maxLife: 0.85,
+      scale: catches % 5 === 0 ? 1.25 : 1
+    });
+  }
+
+  function spawnMissFeedback(x, y) {
+    ripples.push({ x, y, r: 6, maxR: 48, life: 0, maxLife: 0.35, color: 'rgba(255, 240, 200, 0.55)', width: 2.5 });
+    pawPrints.push({
+      x, y,
+      rot: (Math.random() - 0.5) * 1.4,
+      life: 0,
+      maxLife: 2.0,
+      color: 'rgba(255, 255, 255, 0.14)'
+    });
+    // Startle the mouse slightly if tapped close!
+    const dist = Math.hypot(x - mouse.x, y - mouse.y);
+    if (dist < 190 && mouse.state === 'pause') {
+      mouse.state = 'scurry';
+      mouse.stateTimer = 1.2;
+      pickNewTarget(x, y);
+    }
+  }
+
+  function spawnDustPuff(x, y, size) {
+    particles.push({
+      x: x + (Math.random() - 0.5) * 10,
+      y: y + (Math.random() - 0.5) * 10,
+      vx: (Math.random() - 0.5) * 35,
+      vy: (Math.random() - 0.5) * 35,
+      size: size || (5 + Math.random() * 6),
+      color: 'rgba(255, 248, 224, 0.55)',
+      life: 0,
+      maxLife: 0.38 + Math.random() * 0.18,
+      rot: 0,
+      vrot: 0,
+      shape: 'circle'
+    });
+  }
+
+  function handleCatch(tapX, tapY) {
+    catches++;
+    catchCooldown = 0.28;
+    shakeTime = 0.18;
+    shakeIntensity = 7;
+
+    playSqueak();
+    spawnCatchParticles(mouse.x, mouse.y);
+    updateHUD();
+    popScoreBadge();
+
+    // Squash & stretch surprise pop
+    mouse.hitFlash = 0.32;
+    mouse.stunTimer = 0.22;
+    mouse.squashX = 0.72;
+    mouse.squashY = 1.38;
+    mouse.earWiggle = 1.0;
+
+    // Pick a far target away from the tap and zoom off faster!
+    pickNewTarget(tapX, tapY);
+    mouse.state = 'flee';
+    mouse.fleeBoost = 1.75;
+    mouse.stateTimer = 1.15;
+
+    // Immediately face away from tap
+    mouse.angle = Math.atan2(mouse.targetY - mouse.y, mouse.targetX - mouse.x);
+  }
+
+  function handleTap(clientX, clientY) {
+    unlockAudio();
+    requestWakeLock();
+
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+
+    if (catchCooldown > 0) return;
+
+    // Generous feline-friendly hit radius covering plump body + slightly forgiving halo
+    const hitRadius = 56 * mouse.scale;
+    const dist = Math.hypot(x - mouse.x, y - mouse.y);
+
+    // Also allow catching right on the head/nose or front of the tail
+    const headX = mouse.x + Math.cos(mouse.angle) * 20 * mouse.scale;
+    const headY = mouse.y + Math.sin(mouse.angle) * 20 * mouse.scale;
+    const headDist = Math.hypot(x - headX, y - headY);
+
+    let tailHit = false;
+    for (let i = 0; i < Math.min(4, mouse.tail.length); i++) {
+      if (Math.hypot(x - mouse.tail[i].x, y - mouse.tail[i].y) < 30 * mouse.scale) {
+        tailHit = true;
+        break;
+      }
+    }
+
+    if (dist <= hitRadius || headDist <= hitRadius * 0.9 || tailHit) {
+      handleCatch(x, y);
+    } else {
+      playSoftTap();
+      spawnMissFeedback(x, y);
+    }
+  }
+
+  // Input handlers (supports multi-touch paws smoothly)
+  canvas.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    handleTap(e.clientX, e.clientY);
+  }, { passive: false });
+
+  // Prevent tablet zooming / scrolling gestures anywhere on canvas
+  document.addEventListener('touchstart', (e) => {
+    if (!controls.contains(e.target)) {
+      e.preventDefault();
+    }
+    unlockAudio();
+  }, { passive: false });
+
+  document.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+  }, { passive: false });
+
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // Stop HUD taps from spawning rug ripples
+  controls.addEventListener('pointerdown', (e) => e.stopPropagation());
+
+  soundBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    soundEnabled = !soundEnabled;
+    soundOnIcon.style.display = soundEnabled ? 'block' : 'none';
+    soundOffIcon.style.display = soundEnabled ? 'none' : 'block';
+    if (soundEnabled) {
+      unlockAudio();
+      playSqueak();
+    }
+  });
+
+  resetBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    catches = 0;
+    mouse.fleeBoost = 0;
+    mouse.state = 'scurry';
+    mouse.stateTimer = 1.4;
+    updateHUD();
+    popScoreBadge();
+    pickNewTarget();
+    spawnMissFeedback(mouse.x, mouse.y);
+  });
+
+  // Update loop
+  function update(dt) {
+    globalTime += dt;
+    if (catchCooldown > 0) catchCooldown = Math.max(0, catchCooldown - dt);
+    if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+
+    // Gentle squash recovery
+    mouse.squashX += (1 - mouse.squashX) * Math.min(1, dt * 14);
+    mouse.squashY += (1 - mouse.squashY) * Math.min(1, dt * 14);
+    if (mouse.hitFlash > 0) mouse.hitFlash = Math.max(0, mouse.hitFlash - dt);
+    if (mouse.earWiggle > 0) mouse.earWiggle = Math.max(0, mouse.earWiggle - dt * 1.8);
+    if (mouse.fleeBoost > 0) mouse.fleeBoost = Math.max(0, mouse.fleeBoost - dt * 0.9);
+
+    mouse.whiskerPhase += dt * (mouse.state === 'pause' ? 20 : 12);
+
+    const mult = speedMultiplier();
+    const baseSpd = baseSpeedForScreen() * mult;
+
+    // Brief cute stun wiggle right when tapped before darting off
+    if (mouse.stunTimer > 0) {
+      mouse.stunTimer -= dt;
+      mouse.vx *= 0.85;
+      mouse.vy *= 0.85;
+    } else {
+      mouse.stateTimer -= dt;
+
+      if (mouse.state === 'pause') {
+        mouse.vx *= Math.pow(0.05, dt);
+        mouse.vy *= Math.pow(0.05, dt);
+        // Cute look-around head twitch while paused
+        if (Math.random() < dt * 2.8) {
+          mouse.targetAngle = mouse.angle + (Math.random() - 0.5) * 1.3;
+          mouse.earWiggle = 0.6;
+        }
+        const diff = normalizeAngle(mouse.targetAngle - mouse.angle);
+        mouse.angle += diff * Math.min(1, dt * 6);
+
+        if (mouse.stateTimer <= 0) {
+          mouse.state = 'scurry';
+          mouse.stateTimer = 1.1 + Math.random() * 1.8;
+          pickNewTarget();
+        }
+      } else {
+        // Scurry or flee toward target with subtle organic weaving
+        const dx = mouse.targetX - mouse.x;
+        const dy = mouse.targetY - mouse.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 42) {
+          // Real prey behavior: pause briefly to twitch nose when faster? Shorter pauses as speed grows!
+          const pauseChance = Math.max(0.18, 0.42 - catches * 0.015);
+          if (mouse.state !== 'flee' && Math.random() < pauseChance) {
+            mouse.state = 'pause';
+            mouse.stateTimer = Math.max(0.32, (0.55 + Math.random() * 0.55) / Math.sqrt(mult));
+            mouse.targetAngle = mouse.angle;
+          } else {
+            mouse.state = 'scurry';
+            pickNewTarget();
+          }
+        }
+
+        const weave = Math.sin(globalTime * (4.5 + mult * 1.3)) * (mouse.state === 'flee' ? 0.14 : 0.28);
+        const desiredAngle = Math.atan2(dy, dx) + weave;
+        const diff = normalizeAngle(desiredAngle - mouse.angle);
+        const turnRate = mouse.state === 'flee' ? 12 : 8.5 + mult * 1.2;
+        mouse.angle += diff * Math.min(1, dt * turnRate);
+
+        const targetSpeed = baseSpd * (mouse.state === 'flee' ? (1.18 + mouse.fleeBoost * 0.45) : 1.0);
+        mouse.speed += (targetSpeed - mouse.speed) * Math.min(1, dt * 7);
+
+        mouse.vx = Math.cos(mouse.angle) * mouse.speed;
+        mouse.vy = Math.sin(mouse.angle) * mouse.speed;
+        mouse.x += mouse.vx * dt;
+        mouse.y += mouse.vy * dt;
+
+        // Keep strictly inside bounds with smooth bounce
+        const m = getPlayMargin();
+        if (mouse.x < m.left) { mouse.x = m.left; mouse.angle = Math.atan2(mouse.vy, Math.abs(mouse.vx) + 1); pickNewTarget(); }
+        if (mouse.x > width - m.right) { mouse.x = width - m.right; mouse.angle = Math.atan2(mouse.vy, -(Math.abs(mouse.vx) + 1)); pickNewTarget(); }
+        if (mouse.y < m.top) { mouse.y = m.top; mouse.angle = Math.atan2(Math.abs(mouse.vy) + 1, mouse.vx); pickNewTarget(); }
+        if (mouse.y > height - m.bottom) { mouse.y = height - m.bottom; mouse.angle = Math.atan2(-(Math.abs(mouse.vy) + 1), mouse.vx); pickNewTarget(); }
+
+        mouse.stride += dt * (mouse.speed * 0.09);
+
+        // Dust puffs when fleeing or moving fast
+        if (mouse.state === 'flee' || mult > 1.6) {
+          mouse.dustTimer -= dt;
+          if (mouse.dustTimer <= 0) {
+            mouse.dustTimer = mouse.state === 'flee' ? 0.045 : 0.09;
+            spawnDustPuff(
+              mouse.x - Math.cos(mouse.angle) * 18 * mouse.scale,
+              mouse.y - Math.sin(mouse.angle) * 18 * mouse.scale,
+              (mouse.state === 'flee' ? 7 : 4.5) * mouse.scale
+            );
+          }
+        }
+
+        // Motion trail ribbons when fast
+        if (mouse.state === 'flee' || mult > 1.45) {
+          trail.push({
+            x: mouse.x,
+            y: mouse.y,
+            life: 0,
+            maxLife: mouse.state === 'flee' ? 0.28 : 0.18,
+            size: 10 * mouse.scale
+          });
+        }
+
+        if (mouse.state === 'flee' && mouse.stateTimer <= 0) {
+          mouse.state = 'scurry';
+        }
+      }
+    }
+
+    // Update sinuous tail segments (follow-the-leader chain with natural sway)
+    if (mouse.tail.length > 0) {
+      const segLen = 6.2 * mouse.scale;
+      const rearX = mouse.x - Math.cos(mouse.angle) * 20 * mouse.scale;
+      const rearY = mouse.y - Math.sin(mouse.angle) * 20 * mouse.scale;
+      mouse.tail[0].x = rearX;
+      mouse.tail[0].y = rearY;
+
+      for (let i = 1; i < mouse.tail.length; i++) {
+        const prev = mouse.tail[i - 1];
+        const curr = mouse.tail[i];
+        const dx = curr.x - prev.x;
+        const dy = curr.y - prev.y;
+        const d = Math.hypot(dx, dy) || 0.001;
+        let nx = prev.x + (dx / d) * segLen;
+        let ny = prev.y + (dy / d) * segLen;
+
+        // Playful wavy whip sideways
+        const swayAmp = (mouse.state === 'pause' ? 0.7 : 1.15) * (i / mouse.tail.length);
+        const sway = Math.sin(globalTime * 11 - i * 0.7) * swayAmp;
+        const perpX = -dy / d;
+        const perpY = dx / d;
+        nx += perpX * sway;
+        ny += perpY * sway;
+
+        curr.x = nx;
+        curr.y = ny;
+      }
+    }
+
+    // Update floating dust motes
+    for (const m of dustMotes) {
+      m.x += m.vx * dt;
+      m.y += m.vy * dt + Math.sin(globalTime * 1.4 + m.phase) * 5 * dt;
+      if (m.x > width + 10) m.x = -10;
+      if (m.y > height + 10) m.y = -10;
+    }
+
+    // Update trails
+    for (let i = trail.length - 1; i >= 0; i--) {
+      trail[i].life += dt;
+      if (trail[i].life >= trail[i].maxLife) trail.splice(i, 1);
+    }
+
+    // Update particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life += dt;
+      if (p.life >= p.maxLife) {
+        particles.splice(i, 1);
+        continue;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= Math.pow(0.18, dt);
+      p.vy *= Math.pow(0.18, dt);
+      p.rot += p.vrot * dt;
+    }
+
+    // Update ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      ripples[i].life += dt;
+      if (ripples[i].life >= ripples[i].maxLife) ripples.splice(i, 1);
+    }
+
+    // Update paw prints
+    for (let i = pawPrints.length - 1; i >= 0; i--) {
+      pawPrints[i].life += dt;
+      if (pawPrints[i].life >= pawPrints[i].maxLife) pawPrints.splice(i, 1);
+    }
+
+    // Update popups
+    for (let i = popups.length - 1; i >= 0; i--) {
+      const pop = popups[i];
+      pop.life += dt;
+      pop.y += pop.vy * dt;
+      pop.vy *= Math.pow(0.25, dt);
+      if (pop.life >= pop.maxLife) popups.splice(i, 1);
+    }
+  }
+
+  // Rendering helpers
+  function drawStar(c, x, y, r, rot) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot);
+    c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rad = i % 2 === 0 ? r : r * 0.45;
+      const a = (i * Math.PI) / 5 - Math.PI / 2;
+      if (i === 0) c.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      else c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
+
+  function drawHeart(c, x, y, r, rot) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot);
+    const s = r * 0.08;
+    c.beginPath();
+    c.moveTo(0, 6 * s);
+    c.bezierCurveTo(-12 * s, -4 * s, -12 * s, -13 * s, 0, -5 * s);
+    c.bezierCurveTo(12 * s, -13 * s, 12 * s, -4 * s, 0, 6 * s);
+    c.fill();
+    c.restore();
+  }
+
+  function drawPawPrint(c, x, y, rot, color, alpha) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot);
+    c.globalAlpha = alpha;
+    c.fillStyle = color;
+    // Main pad
+    c.beginPath();
+    c.ellipse(0, 6, 11, 8.5, 0, 0, Math.PI * 2);
+    c.fill();
+    // 4 cute toe beans
+    const toes = [[-11, -5], [-4, -11], [4, -11], [11, -5]];
+    for (const [tx, ty] of toes) {
+      c.beginPath();
+      c.ellipse(tx, ty, 4.3, 5.2, tx * 0.04, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.restore();
+  }
+
+  function drawMouse() {
+    const s = mouse.scale;
+
+    // 1. Long trailing tail (in world coordinates for fluid curving)
+    if (mouse.tail.length > 1) {
+      // tail shadow
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.22)';
+      ctx.lineWidth = 6 * s;
+      ctx.beginPath();
+      ctx.moveTo(mouse.tail[0].x + 2, mouse.tail[0].y + 5);
+      for (let i = 1; i < mouse.tail.length; i++) {
+        ctx.lineTo(mouse.tail[i].x + 2, mouse.tail[i].y + 5);
+      }
+      ctx.stroke();
+
+      // tapering pink tail
+      for (let i = 0; i < mouse.tail.length - 1; i++) {
+        const t = i / (mouse.tail.length - 1);
+        ctx.strokeStyle = t > 0.7 ? '#f7b2c0' : '#eb93a5';
+        ctx.lineWidth = Math.max(2, (6.4 - t * 4.5) * s);
+        ctx.beginPath();
+        ctx.moveTo(mouse.tail[i].x, mouse.tail[i].y);
+        ctx.lineTo(mouse.tail[i + 1].x, mouse.tail[i + 1].y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 2. Body group
+    ctx.save();
+    ctx.translate(mouse.x, mouse.y);
+    ctx.rotate(mouse.angle);
+    ctx.scale(s * mouse.squashX, s * mouse.squashY);
+
+    // Subtle hop when running
+    const hop = mouse.stunTimer > 0 ? -7 * Math.sin((mouse.stunTimer / 0.22) * Math.PI) : 0;
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(-1, 6, 26, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.translate(0, hop);
+
+    // Scampering little pink paws
+    const pSwing = mouse.state === 'pause' ? 0 : Math.sin(mouse.stride) * 7;
+    ctx.fillStyle = '#f2a1b0';
+    // Back paws
+    ctx.beginPath(); ctx.ellipse(-12 + pSwing, -13, 6.2, 4, 0.25, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-12 - pSwing, 13, 6.2, 4, -0.25, 0, Math.PI * 2); ctx.fill();
+    // Front paws
+    ctx.beginPath(); ctx.ellipse(9 - pSwing * 0.8, -11, 5.4, 3.6, 0.15, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(9 + pSwing * 0.8, 11, 5.4, 3.6, -0.15, 0, Math.PI * 2); ctx.fill();
+
+    // Plump warm cream-sand fur body (pops wonderfully against deep blue-teal!)
+    const bodyGrad = ctx.createRadialGradient(4, -5, 4, 0, 0, 29);
+    if (mouse.hitFlash > 0) {
+      bodyGrad.addColorStop(0, '#fffef0');
+      bodyGrad.addColorStop(1, '#ffe49e');
+    } else {
+      bodyGrad.addColorStop(0, '#fff6e3');
+      bodyGrad.addColorStop(0.55, '#ead8be');
+      bodyGrad.addColorStop(1, '#c4ae92');
+    }
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.moveTo(28, 0);
+    ctx.bezierCurveTo(22, -16, -8, -22, -24, -10);
+    ctx.quadraticCurveTo(-30, 0, -24, 10);
+    ctx.bezierCurveTo(-8, 22, 22, 16, 28, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    // Soft back shading highlight
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.ellipse(-3, -2, 15, 8.5, 0, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+
+    // Cute round ears (independent subtle wiggle!)
+    const earWig = Math.sin(globalTime * 22) * mouse.earWiggle * 0.25;
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(6, side * 12.5);
+      ctx.rotate(side * (0.25 + earWig));
+      ctx.fillStyle = '#dec9ad';
+      ctx.beginPath(); ctx.ellipse(0, 0, 7.6, 9.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f59eb0';
+      ctx.beginPath(); ctx.ellipse(1.2, 0, 4.6, 6.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    // Expressive eyes
+    for (const side of [-1, 1]) {
+      if (mouse.hitFlash > 0.08) {
+        // Surprised cute > < squint when caught!
+        ctx.strokeStyle = '#2d2320';
+        ctx.lineWidth = 2.3;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(12, side * 5);
+        ctx.lineTo(16.5, side * 7.5);
+        ctx.lineTo(12, side * 10);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#251e1b';
+        ctx.beginPath();
+        ctx.arc(15.5, side * 6.8, 3.0, 0, Math.PI * 2);
+        ctx.fill();
+        // Sparkly eye glint
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(16.6, side * 6.1, 1.15, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Twitching whiskers
+    const wTwitch = Math.sin(mouse.whiskerPhase) * 1.8;
+    ctx.strokeStyle = 'rgba(255, 250, 240, 0.85)';
+    ctx.lineWidth = 1.4;
+    ctx.lineCap = 'round';
+    for (const side of [-1, 1]) {
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(23.5, side * (3 + i * 1.2));
+        ctx.lineTo(31, side * (12 + i * 4.5) + wTwitch * side * (i === 0 ? 1 : 0.6));
+        ctx.stroke();
+      }
+    }
+
+    // Cute pink button nose
+    const noseBump = Math.sin(mouse.whiskerPhase * 0.9) * 0.45;
+    ctx.fillStyle = '#f27c94';
+    ctx.beginPath();
+    ctx.ellipse(28 + noseBump, 0, 3.7, 3.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.beginPath();
+    ctx.arc(28.5 + noseBump, -1, 1.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.save();
+
+    // Gentle screen shake on catch
+    if (shakeTime > 0) {
+      const mag = (shakeTime / 0.18) * shakeIntensity;
+      ctx.translate((Math.random() - 0.5) * mag * 2, (Math.random() - 0.5) * mag * 2);
+    }
+
+    // Cached cozy rug background
+    ctx.drawImage(bgCanvas, 0, 0, width, height);
+
+    // Floating warm dust motes in sunlight
+    for (const m of dustMotes) {
+      ctx.fillStyle = `rgba(255, 238, 178, ${m.alpha + Math.sin(globalTime * 2 + m.phase) * 0.08})`;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Paw prints gently fading on the rug
+    for (const p of pawPrints) {
+      const alpha = Math.max(0, 1 - p.life / p.maxLife);
+      drawPawPrint(ctx, p.x, p.y, p.rot, p.color, alpha);
+    }
+
+    // Expanding tap ripples
+    for (const r of ripples) {
+      const t = r.life / r.maxLife;
+      const eased = 1 - Math.pow(1 - t, 3);
+      ctx.save();
+      ctx.globalAlpha = 1 - t;
+      ctx.strokeStyle = r.color;
+      ctx.lineWidth = Math.max(1, r.width * (1 - t));
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.r + (r.maxR - r.r) * eased, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Speed zoomie trail behind fast mouse
+    for (const tr of trail) {
+      const t = tr.life / tr.maxLife;
+      ctx.fillStyle = `rgba(255, 235, 165, ${(1 - t) * 0.22})`;
+      ctx.beginPath();
+      ctx.arc(tr.x, tr.y, tr.size * (1 - t * 0.7), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // The star of the show!
+    drawMouse();
+
+    // Burst particles & dust puffs
+    for (const p of particles) {
+      const t = p.life / p.maxLife;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - t);
+      ctx.fillStyle = p.color;
+      const sz = p.size * (1 - t * 0.45);
+      if (p.shape === 'star') drawStar(ctx, p.x, p.y, sz * 1.15, p.rot);
+      else if (p.shape === 'heart') drawHeart(ctx, p.x, p.y, sz * 1.1, p.rot * 0.4);
+      else {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, sz, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Floating celebratory word popups
+    for (const pop of popups) {
+      const t = pop.life / pop.maxLife;
+      const s = pop.scale * (t < 0.2 ? 0.5 + (t / 0.2) * 0.7 : 1.2 - (t - 0.2) * 0.25);
+      ctx.save();
+      ctx.translate(pop.x, pop.y);
+      ctx.scale(s, s);
+      ctx.globalAlpha = Math.max(0, 1 - Math.pow(t, 1.8));
+      ctx.font = '800 28px ui-rounded, system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = 'rgba(20, 46, 54, 0.85)';
+      ctx.strokeText(pop.text, 0, 0);
+      ctx.fillStyle = pop.color;
+      ctx.fillText(pop.text, 0, 0);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  // Boot
+  resize();
+  mouse.x = width * 0.5;
+  mouse.y = height * 0.55;
+  pickNewTarget();
+  mouse.angle = Math.atan2(mouse.targetY - mouse.y, mouse.targetX - mouse.x);
+  initTail();
+  updateHUD();
+
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

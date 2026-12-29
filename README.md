@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Gemini vs Claude: Which One Should You Use?](https://youtu.be/mdrjCKaRtXw) | [page](https://cloudexplainers.com/gemini-vs-claude-which-one-should-you-use/) | [gemini-vs-claude](gemini-vs-claude/) |
 | [MCP vs API vs CLI: Which One Should You Use?](https://youtu.be/1PAQkeT1Y8M) | [page](https://cloudexplainers.com/mcp-vs-api-vs-cli-which-one-should-you-use/) | [mcp-vs-api-vs-cli](mcp-vs-api-vs-cli/) |
 | [The 12 Self-Hosted Apps You Actually Need](https://youtu.be/pjgYk6DuCvo) | [page](https://cloudexplainers.com/the-12-self-hosted-apps-you-actually-need/) | [self-hosted-apps](self-hosted-apps/) |
 | [Home Assistant: Full Tutorial for Beginners](https://youtu.be/xnrod21mC9I) | [page](https://cloudexplainers.com/home-assistant-full-tutorial-for-beginners/) | [home-assistant-tutorial](home-assistant-tutorial/) |

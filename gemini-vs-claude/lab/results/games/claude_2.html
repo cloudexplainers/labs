@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Catch the Mouse</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#123a63;touch-action:none;
+    user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;
+    font-family:"Trebuchet MS",system-ui,sans-serif}
+  canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none}
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(8,28,52,.85);color:#fff;text-align:center;padding:20px}
+  h1{font-size:8vmin;margin:0;color:#ffe45c}
+  p{font-size:3.5vmin;max-width:32em}
+  button{font:bold 6vmin inherit;padding:.5em 1.5em;border:0;border-radius:99px;background:#ffe45c;color:#123a63}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="start">
+  <h1>🐭 Catch the Mouse</h1>
+  <p>Turn the volume up, press play, then hand the tablet to your cat. Hold the score for 2 seconds to reset it.</p>
+  <button id="play">Play</button>
+</div>
+<script>
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const bg = document.createElement('canvas');
+let W, H, R, audio, running = false, catches = 0, boost = 1, last = 0, holdTimer, holdId;
+const fx = [];
+const mouse = {x:0, y:0, a:0, tx:0, ty:0, pause:0, step:0, safe:0, squash:0};
+const rand = (a, b) => a + Math.random() * (b - a);
+
+function resize() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  R = Math.max(32, Math.min(W, H) * 0.075);
+  cv.width = bg.width = W * d; cv.height = bg.height = H * d;
+  g.setTransform(d, 0, 0, d, 0, 0);
+  paintFloor(d);
+  mouse.x = Math.min(mouse.x || W / 2, W - R);
+  mouse.y = Math.min(mouse.y || H / 2, H - R);
+  newTarget();
+}
+
+function paintFloor(d) {
+  const b = bg.getContext('2d');
+  b.setTransform(d, 0, 0, d, 0, 0);
+  const grad = b.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.hypot(W, H)/2);
+  grad.addColorStop(0, '#2577a8'); grad.addColorStop(1, '#10365e');
+  b.fillStyle = grad; b.fillRect(0, 0, W, H);
+  // leaves
+  for (let i = 0; i < W * H / 4500; i++) {
+    b.fillStyle = ['#2f8f83', '#3a9d78', '#1f6f86'][i % 3];
+    b.globalAlpha = 0.45;
+    b.beginPath();
+    b.ellipse(rand(0, W), rand(0, H), rand(8, 20), rand(3, 7), rand(0, 7), 0, 7);
+    b.fill();
+  }
+  // flowers
+  b.globalAlpha = 0.7;
+  for (let i = 0; i < W * H / 40000; i++) {
+    const x = rand(0, W), y = rand(0, H);
+    b.fillStyle = '#ffe98a';
+    for (let p = 0; p < 5; p++) {
+      b.beginPath(); b.arc(x + Math.cos(p * 1.256) * 6, y + Math.sin(p * 1.256) * 6, 4.5, 0, 7); b.fill();
+    }
+    b.fillStyle = '#f29b30'; b.beginPath(); b.arc(x, y, 4, 0, 7); b.fill();
+  }
+  b.globalAlpha = 1;
+}
+
+function newTarget() {
+  const m = R * 1.6;
+  let tries = 0;
+  do {
+    mouse.tx = rand(m, W - m); mouse.ty = rand(m, H - m);
+  } while (Math.hypot(mouse.tx - mouse.x, mouse.ty - mouse.y) < Math.min(W, H) * 0.35 && ++tries < 20);
+}
+
+function tone(f1, f2, when, len, vol) {
+  if (!audio) return;
+  const o = audio.createOscillator(), v = audio.createGain(), t = audio.currentTime + when;
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(f1, t);
+  o.frequency.exponentialRampToValueAtTime(f2, t + len);
+  v.gain.setValueAtTime(0.001, t);
+  v.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+  v.gain.exponentialRampToValueAtTime(0.001, t + len);
+  o.connect(v); v.connect(audio.destination);
+  o.start(t); o.stop(t + len);
+}
+function squeak() {
+  const p = rand(0.9, 1.15);
+  tone(2200*p, 3600*p, 0, 0.09, 0.35);
+  tone(3200*p, 2400*p, 0.11, 0.13, 0.3);
+}
+
+function caught(x, y) {
+  catches++;
+  boost = Math.min(boost + 0.3, 2.5);
+  mouse.safe = 0.5; mouse.squash = 0.25; mouse.pause = 0;
+  // flee away from the paw
+  const a = Math.atan2(mouse.y - y, mouse.x - x) + rand(-0.6, 0.6);
+  mouse.a = a;
+  const m = R * 1.6, far = Math.max(W, H) * 0.5;
+  mouse.tx = Math.max(m, Math.min(W - m, mouse.x + Math.cos(a) * far));
+  mouse.ty = Math.max(m, Math.min(H - m, mouse.y + Math.sin(a) * far));
+  if (Math.hypot(mouse.tx - mouse.x, mouse.ty - mouse.y) < R * 3) newTarget();
+  for (let i = 0; i < 22; i++) {
+    const d = rand(0, 7), s = rand(120, 420);
+    fx.push({x, y, vx:Math.cos(d)*s, vy:Math.sin(d)*s, life:1, size:rand(6, 15),
+             color:['#ffe45c', '#ffffff', '#6fd8ff'][i % 3]});
+  }
+  fx.push({x, y:y - R, vx:0, vy:-70, life:1, text:'SQUEAK!'});
+  squeak();
+}
+
+function update(dt) {
+  boost += (1 - boost) * dt * 0.06;   // slowly calms down so she can keep winning
+  mouse.safe -= dt; mouse.squash = Math.max(0, mouse.squash - dt);
+  if (mouse.pause > 0) {
+    mouse.pause -= dt;
+  } else {
+    const dx = mouse.tx - mouse.x, dy = mouse.ty - mouse.y, dist = Math.hypot(dx, dy);
+    const speed = Math.min(W, H) * 0.42 * boost;
+    if (dist < R) {
+      if (Math.random() < 0.45) mouse.pause = rand(0.4, 1.4) / boost;
+      newTarget();
+    } else {
+      let turn = Math.atan2(dy, dx) - mouse.a;
+      turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+      mouse.a += turn * Math.min(1, dt * 7 * boost);
+      const move = speed * dt * Math.max(0.3, Math.cos(turn));
+      mouse.x += Math.cos(mouse.a) * move;
+      mouse.y += Math.sin(mouse.a) * move;
+      mouse.x = Math.max(R, Math.min(W - R, mouse.x));
+      mouse.y = Math.max(R, Math.min(H - R, mouse.y));
+      mouse.step += move / R * 4;
+    }
+  }
+  for (let i = fx.length - 1; i >= 0; i--) {
+    const p = fx[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 1.3;
+    if (p.life <= 0) fx.splice(i, 1);
+  }
+}
+
+function oval(x, y, rx, ry, color) {
+  g.fillStyle = color; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill();
+}
+
+function drawMouse(time) {
+  g.save();
+  g.translate(mouse.x, mouse.y);
+  g.rotate(mouse.a);
+  const s = 1 + mouse.squash;
+  g.scale(R * s, R / s);
+  g.lineCap = 'round';
+  oval(-0.1, 0.18, 1.25, 0.8, 'rgba(0,0,0,.25)');
+  // tail
+  const w = Math.sin(time * 9) * 0.45;
+  g.strokeStyle = '#ff9db0'; g.lineWidth = 0.14;
+  g.beginPath(); g.moveTo(-1, 0); g.bezierCurveTo(-1.7, w, -2.1, -w, -2.7, w * 0.7); g.stroke();
+  // feet
+  const k = Math.sin(mouse.step) * 0.2;
+  oval(0.45 + k, -0.65, 0.22, 0.13, '#ff9db0'); oval(0.45 - k, 0.65, 0.22, 0.13, '#ff9db0');
+  oval(-0.6 - k, -0.67, 0.27, 0.15, '#ff9db0'); oval(-0.6 + k, 0.67, 0.27, 0.15, '#ff9db0');
+  // body and head
+  oval(-0.15, 0, 1.1, 0.72, '#d9dde6');
+  oval(-0.3, 0, 0.75, 0.45, '#e9ecf2');
+  oval(0.8, 0, 0.62, 0.48, '#d9dde6');
+  for (const side of [-1, 1]) {
+    oval(0.55, side * 0.55, 0.36, 0.38, '#c3c8d4');
+    oval(0.58, side * 0.55, 0.23, 0.25, '#ff9db0');
+    oval(1.05, side * 0.2, 0.11, 0.11, '#111');
+    oval(1.08, side * 0.2 - 0.04, 0.035, 0.035, '#fff');
+    g.strokeStyle = '#fff'; g.lineWidth = 0.025;
+    for (const j of [-0.15, 0.15]) {
+      g.beginPath(); g.moveTo(1.25, side * 0.08); g.lineTo(1.55 + j, side * 0.65); g.stroke();
+    }
+  }
+  oval(1.42, 0, 0.13, 0.12, '#ff6f8b');
+  g.restore();
+}
+
+function draw(time) {
+  g.drawImage(bg, 0, 0, W, H);
+  drawMouse(time);
+  for (const p of fx) {
+    g.globalAlpha = Math.max(0, p.life);
+    if (p.text) {
+      g.font = `bold ${R * 0.8}px "Trebuchet MS",sans-serif`;
+      g.textAlign = 'center'; g.lineWidth = 6; g.strokeStyle = '#123a63'; g.fillStyle = '#ffe45c';
+      g.strokeText(p.text, p.x, p.y); g.fillText(p.text, p.x, p.y);
+    } else {
+      g.save(); g.translate(p.x, p.y); g.rotate(p.life * 6);
+      g.fillStyle = p.color; g.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 ? p.size * 0.45 : p.size;
+        g.lineTo(Math.cos(i * 0.628) * r, Math.sin(i * 0.628) * r);
+      }
+      g.fill(); g.restore();
+    }
+  }
+  g.globalAlpha = 1;
+  g.font = 'bold 30px "Trebuchet MS",sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillStyle = 'rgba(8,28,52,.7)'; g.fillRect(14, 14, 190, 54);
+  g.fillStyle = '#ffe45c'; g.fillText('Catches: ' + catches, 28, 42);
+  g.textBaseline = 'alphabetic';
+}
+
+function loop(t) {
+  const dt = Math.min(0.05, (t - last) / 1000 || 0);
+  last = t;
+  if (running) update(dt);
+  draw(t / 1000);
+  requestAnimationFrame(loop);
+}
+
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if (!running) return;
+  if (audio && audio.state !== 'running') audio.resume();
+  const x = e.offsetX, y = e.offsetY;
+  if (x < 204 && y < 68) {
+    clearTimeout(holdTimer); holdId = e.pointerId;
+    holdTimer = setTimeout(() => { catches = 0; boost = 1; }, 2000);
+  }
+  if (mouse.safe <= 0 && Math.hypot(x - mouse.x, y - mouse.y) < R * 1.6) caught(x, y);
+});
+for (const type of ['pointerup', 'pointercancel'])
+  cv.addEventListener(type, e => { if (e.pointerId === holdId) clearTimeout(holdTimer); });
+for (const type of ['touchstart', 'touchmove', 'contextmenu', 'gesturestart', 'dblclick'])
+  document.addEventListener(type, e => { if (running) e.preventDefault(); }, {passive:false});
+
+function keepAwake() {
+  if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {});
+}
+document.getElementById('play').onclick = () => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (AC) { audio = new AC(); audio.resume(); }
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  keepAwake();
+  document.getElementById('start').style.display = 'none';
+  running = true;
+  squeak();
+};
+document.addEventListener('visibilitychange', () => { if (running && !document.hidden) keepAwake(); });
+addEventListener('resize', resize);
+resize();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

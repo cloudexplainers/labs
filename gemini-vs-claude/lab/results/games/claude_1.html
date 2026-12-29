@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Catch the Mouse</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1d3b6e;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Catch the mouse game"></canvas>
+<script>
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+let W, H, S, bg;
+let catches = 0, audio = null, last = performance.now(), t = 0;
+let particles = [], pops = [], prints = [];
+
+const m = {x:200, y:200, a:0, tx:300, ty:300, v:0, boost:0, pause:0, safe:0, step:0, printT:0, squash:0};
+
+function resize(){
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W*d; cv.height = H*d;
+  g.setTransform(d,0,0,d,0,0);
+  S = Math.max(0.7, Math.min(W,H)/600);
+  makeBackground(d);
+  m.x = Math.min(m.x,W-60); m.y = Math.min(m.y,H-60);
+  newTarget();
+}
+
+// Blues and yellows, which cats see well
+function makeBackground(d){
+  bg = document.createElement('canvas');
+  bg.width = W*d; bg.height = H*d;
+  const b = bg.getContext('2d');
+  b.scale(d,d);
+  const gr = b.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*0.75);
+  gr.addColorStop(0,'#3566a8'); gr.addColorStop(1,'#14264a');
+  b.fillStyle = gr; b.fillRect(0,0,W,H);
+  for(let i=0;i<W*H/1400;i++){
+    b.strokeStyle = Math.random()<0.5 ? 'rgba(150,200,255,.09)' : 'rgba(0,10,40,.12)';
+    const x=Math.random()*W, y=Math.random()*H;
+    b.beginPath(); b.moveTo(x,y); b.lineTo(x+Math.random()*6-3,y-Math.random()*7); b.stroke();
+  }
+  // cheese wedges in the corners
+  [[55,H-55,-.2],[W-55,H-60,.3],[W-60,110,-.4]].forEach(([x,y,r])=>{
+    b.save(); b.translate(x,y); b.rotate(r); b.globalAlpha=.85;
+    b.fillStyle='#ffd43b'; b.beginPath(); b.moveTo(-34,18); b.lineTo(34,18); b.lineTo(34,-20); b.closePath(); b.fill();
+    b.fillStyle='#d9a400';
+    [[16,4,6],[24,-7,3],[-4,11,4]].forEach(([a,c,e])=>{b.beginPath();b.arc(a,c,e,0,7);b.fill();});
+    b.restore();
+  });
+}
+
+function newTarget(){
+  const pad = 70*S;
+  for(let i=0;i<10;i++){
+    m.tx = pad + Math.random()*Math.max(1,W-pad*2);
+    m.ty = pad + Math.random()*Math.max(1,H-pad*2);
+    if(Math.hypot(m.tx-m.x,m.ty-m.y) > Math.min(W,H)*0.35) break;
+  }
+}
+
+function squeak(){
+  if(!audio) return;
+  const now = audio.currentTime;
+  [0,0.11].forEach((delay,i)=>{
+    const o = audio.createOscillator(), v = audio.createGain(), s = now+delay;
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(2200+i*400,s);
+    o.frequency.exponentialRampToValueAtTime(3800+i*300,s+0.04);
+    o.frequency.exponentialRampToValueAtTime(2000,s+0.09);
+    v.gain.setValueAtTime(0.0001,s);
+    v.gain.exponentialRampToValueAtTime(0.35,s+0.01);
+    v.gain.exponentialRampToValueAtTime(0.0001,s+0.1);
+    o.connect(v); v.connect(audio.destination);
+    o.start(s); o.stop(s+0.11);
+  });
+}
+
+function unlockAudio(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return;
+  if(!audio) audio = new AC();
+  if(audio.state !== 'running') audio.resume();
+}
+
+function hit(x,y){
+  // generous hitbox for paws
+  if(m.safe>0 || Math.hypot(x-m.x,y-m.y) > 80*S) return;
+  catches++;
+  m.safe = 0.5; m.boost = 1; m.pause = 0; m.squash = 1;
+  squeak();
+  for(let i=0;i<26;i++){
+    const a=Math.random()*6.28, s=100+Math.random()*350;
+    particles.push({x:m.x,y:m.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,star:i%2===0,c:['#ffe14d','#fff','#7fe7ff'][i%3]});
+  }
+  pops.push({x:m.x,y:m.y,life:1});
+  // flee away from the paw
+  const a = Math.atan2(m.y-y, m.x-x) + (Math.random()-.5);
+  m.a = a;
+  const pad=70*S;
+  m.tx = Math.max(pad,Math.min(W-pad,m.x+Math.cos(a)*400));
+  m.ty = Math.max(pad,Math.min(H-pad,m.y+Math.sin(a)*400));
+  if(Math.hypot(m.tx-m.x,m.ty-m.y)<150) newTarget();
+}
+
+cv.addEventListener('pointerdown',e=>{e.preventDefault(); unlockAudio(); hit(e.clientX,e.clientY);});
+// some tablets only allow sound to start on release
+cv.addEventListener('pointerup',unlockAudio);
+['touchstart','touchmove','contextmenu','gesturestart','dblclick'].forEach(n=>
+  document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+
+function update(dt){
+  m.safe -= dt; m.boost = Math.max(0,m.boost-dt*0.6); m.squash = Math.max(0,m.squash-dt*4);
+  // a little faster with each catch, capped so she can still win
+  const base = (190 + Math.min(catches,20)*9)*S;
+  let goal = base*(1+m.boost*1.8);
+  if(m.pause>0){ m.pause -= dt; goal = 0; }
+  m.v += (goal-m.v)*Math.min(1,dt*9);
+
+  const dist = Math.hypot(m.tx-m.x,m.ty-m.y);
+  if(dist < 35*S){
+    newTarget();
+    // cats love a mouse that freezes, then darts
+    if(Math.random()<0.45 && m.boost<0.1) m.pause = 0.5+Math.random()*1.1;
+  }
+  const want = Math.atan2(m.ty-m.y,m.tx-m.x);
+  const diff = Math.atan2(Math.sin(want-m.a),Math.cos(want-m.a));
+  m.a += diff*Math.min(1,dt*(dist<150?12:6));
+  const wig = Math.sin(t*9)*0.25;
+  m.x += Math.cos(m.a+wig)*m.v*dt;
+  m.y += Math.sin(m.a+wig)*m.v*dt;
+  m.x = Math.max(30,Math.min(W-30,m.x));
+  m.y = Math.max(30,Math.min(H-30,m.y));
+  m.step += m.v*dt/(14*S);
+
+  m.printT -= m.v*dt;
+  if(m.printT<=0){ prints.push({x:m.x,y:m.y,a:m.a,life:1}); m.printT=40*S; }
+  prints.forEach(p=>p.life-=dt*0.7);
+  particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=0.95;p.vy*=0.95;p.life-=dt*1.3;});
+  pops.forEach(p=>{p.y-=60*dt;p.life-=dt;});
+  prints = prints.filter(p=>p.life>0);
+  particles = particles.filter(p=>p.life>0);
+  pops = pops.filter(p=>p.life>0);
+}
+
+function oval(x,y,rx,ry,c,r=0){
+  g.fillStyle=c; g.beginPath(); g.ellipse(x,y,rx,ry,r,0,Math.PI*2); g.fill();
+}
+
+function drawMouse(){
+  g.save();
+  g.translate(m.x,m.y); g.rotate(m.a + Math.sin(t*9)*0.12*(m.v>20?1:0));
+  g.scale(S*(1+m.squash*0.25), S*(1-m.squash*0.25));
+  oval(-4,10,56,32,'rgba(0,0,20,.3)');
+  // tail
+  g.strokeStyle='#ff9db5'; g.lineWidth=7; g.lineCap='round';
+  const w = Math.sin(t*(m.v>20?16:5))*22;
+  g.beginPath(); g.moveTo(-44,0); g.bezierCurveTo(-75,w,-95,-w,-125,w*0.6); g.stroke();
+  // feet
+  const f = Math.sin(m.step*2)*8;
+  [[-25,-28,f],[-25,28,-f],[20,-24,-f],[20,24,f]].forEach(([x,y,o])=>oval(x+o,y,10,6,'#ffb3c6'));
+  // body and head
+  oval(-8,0,44,30,'#e4e7ee');
+  oval(-14,0,28,18,'#f4f6fa');
+  g.fillStyle='#e4e7ee'; g.beginPath();
+  g.moveTo(14,-23); g.quadraticCurveTo(48,-18,64,0); g.quadraticCurveTo(48,18,14,23); g.fill();
+  // ears
+  [-1,1].forEach(s=>{oval(18,s*25,15,15,'#c9ceda'); oval(19,s*25,9,9,'#ff9db5');});
+  // eyes
+  [-1,1].forEach(s=>{oval(40,s*10,5,5,'#111'); oval(42,s*10-2,1.7,1.7,'#fff');});
+  // whiskers and nose
+  g.strokeStyle='rgba(255,255,255,.9)'; g.lineWidth=1.5;
+  [-1,1].forEach(s=>[12,22,32].forEach(y=>{g.beginPath();g.moveTo(56,s*4);g.lineTo(70-y*0.3,s*y+Math.sin(t*20)*2);g.stroke();}));
+  oval(64,0,6,6,'#ff6f91');
+  g.restore();
+}
+
+function star(x,y,r){
+  g.beginPath();
+  for(let i=0;i<10;i++){
+    const a=i*Math.PI/5, q=i%2?r*0.45:r;
+    g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);
+  }
+  g.fill();
+}
+
+function draw(){
+  g.drawImage(bg,0,0,W,H);
+  prints.forEach(p=>{
+    g.save(); g.translate(p.x,p.y); g.rotate(p.a); g.globalAlpha=p.life*0.35;
+    oval(0,-12*S,4*S,3*S,'#bfe0ff'); oval(10*S,12*S,4*S,3*S,'#bfe0ff');
+    g.restore();
+  });
+  drawMouse();
+  particles.forEach(p=>{
+    g.globalAlpha=Math.max(0,p.life); g.fillStyle=p.c;
+    if(p.star) star(p.x,p.y,12*S*p.life+3);
+    else oval(p.x,p.y,5*S,5*S,p.c);
+  });
+  g.textAlign='center'; g.textBaseline='middle';
+  pops.forEach(p=>{
+    g.globalAlpha=Math.max(0,p.life);
+    g.font=`bold ${38*S}px system-ui,sans-serif`;
+    g.fillStyle='#ffe14d'; g.fillText('SQUEAK!',p.x,p.y-60*S);
+  });
+  g.globalAlpha=1;
+  g.fillStyle='rgba(0,10,35,.55)';
+  g.beginPath();
+  if(g.roundRect) g.roundRect(W/2-110,14,220,62,31); else g.rect(W/2-110,14,220,62);
+  g.fill();
+  g.fillStyle='#ffe14d';
+  g.font='bold 30px system-ui,sans-serif';
+  g.fillText('🐾 Catches: '+catches,W/2,46,200);
+}
+
+function loop(now){
+  const dt = Math.min(0.033,(now-last)/1000); last = now; t += dt;
+  update(dt); draw();
+  requestAnimationFrame(loop);
+}
+
+addEventListener('resize',resize);
+resize();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

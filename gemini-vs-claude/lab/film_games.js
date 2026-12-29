@@ -1,0 +1,10 @@
+// Films one of the cat games being played, frame by frame on a stepped clock, so every frame is sharp. The game's code is untouched
+// except for one hook that lets the script know where the mouse is, so a "paw" can tap it. The tap goes through the page like a finger's.
+//   node film_games.js <results/games/x.html> <out.mp4> <seconds> <tap times, comma separated>   (also writes <out>.json: where the taps landed)
+const { chromium } = require("playwright"), fs = require("fs"), { execFileSync } = require("child_process");
+const [file, out, secs, tapsArg] = process.argv.slice(2), taps = tapsArg.split(",").map(Number), W = 1200, H = 750;
+(async () => { const b = await chromium.launch(), d = fs.mkdtempSync("/tmp/game-"), c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1.6, hasTouch: true }), p = await c.newPage();
+  await p.clock.install({ time: 0 }); await p.setContent(fs.readFileSync(file, "utf8").replace(/const (mouse|m) = \{(\s*)x\b/, "const $1 = window.__m = {$2x")); await p.clock.runFor(500);
+  await p.evaluate(() => { const q = [...document.querySelectorAll("button")].find((e) => /play/i.test(e.textContent) && e.offsetParent); q && q.click(); }); await p.clock.runFor(900);
+  const track = []; let n = 0; for (let i = 0; i < secs * 30; i++) { const t = i / 30; if (n < taps.length && t >= taps[n]) { const [x, y] = await p.evaluate(() => [__m.x, __m.y]); if (x > 60 && x < W - 60 && y > 60 && y < H - 40) { await p.touchscreen.tap(x, y); track.push({ t: +t.toFixed(2), x: +(x / W).toFixed(4), y: +(y / H).toFixed(4) }); n++; } } await p.clock.runFor(i % 3 ? 33 : 34); await p.screenshot({ path: `${d}/${String(i).padStart(4, "0")}.jpg`, type: "jpeg", quality: 93 }); }
+  await b.close(); execFileSync("ffmpeg", ["-y", "-v", "error", "-framerate", "30", "-i", d + "/%04d.jpg", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-g", "15", "-an", out]); fs.writeFileSync(out.replace(".mp4", ".json"), JSON.stringify(track)); fs.rmSync(d, { recursive: true }); console.log(out, JSON.stringify(track)); })();

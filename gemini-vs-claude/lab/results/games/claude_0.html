@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Catch the Mouse</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1d3b2a;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+  canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H, S, bg;
+
+function resize(){
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W*d; cv.height = H*d;
+  ctx.setTransform(d,0,0,d,0,0);
+  S = Math.max(0.7, Math.min(W,H)/600);
+  makeBackground(d);
+  mouse.x = Math.min(mouse.x, W); mouse.y = Math.min(mouse.y, H);
+}
+
+function makeBackground(d){
+  bg = document.createElement('canvas');
+  bg.width = W*d; bg.height = H*d;
+  const g = bg.getContext('2d');
+  g.scale(d,d);
+  const grd = g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.75);
+  grd.addColorStop(0,'#2f6b45'); grd.addColorStop(1,'#142c20');
+  g.fillStyle = grd; g.fillRect(0,0,W,H);
+  for(let i=0;i<W*H/900;i++){
+    const x=Math.random()*W, y=Math.random()*H;
+    g.strokeStyle = `hsla(${90+Math.random()*50},50%,${25+Math.random()*25}%,.5)`;
+    g.lineWidth = 2;
+    g.beginPath(); g.moveTo(x,y);
+    g.quadraticCurveTo(x+2,y-7,x+Math.random()*10-5,y-12); g.stroke();
+  }
+  for(let i=0;i<W*H/25000;i++){
+    const x=Math.random()*W, y=Math.random()*H;
+    g.fillStyle = Math.random()<.5 ? '#ffe45c' : '#7fc8ff';
+    for(let p=0;p<5;p++){
+      const a=p*Math.PI*2/5;
+      g.beginPath(); g.arc(x+Math.cos(a)*5,y+Math.sin(a)*5,4,0,7); g.fill();
+    }
+    g.fillStyle='#fff'; g.beginPath(); g.arc(x,y,3,0,7); g.fill();
+  }
+}
+
+const mouse = {x:200,y:200,a:0,speed:220,tx:400,ty:300,timer:0,pause:0,boost:0,invuln:0,phase:0};
+let catches = 0, pop = 0, parts = [], texts = [], tail = [];
+
+let audio;
+function unlock(){
+  const A = window.AudioContext || window.webkitAudioContext;
+  if(!A) return;
+  if(!audio) audio = new A();
+  if(audio.state !== 'running') audio.resume();
+}
+function chirp(f1,f2,start,dur,vol){
+  const t = audio.currentTime + start;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(f1,t);
+  o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(.001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+.01);
+  g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g); g.connect(audio.destination);
+  o.start(t); o.stop(t+dur+.02);
+}
+function squeak(){
+  if(!audio) return;
+  chirp(2200,3800,0,.09,.35);
+  chirp(3400,2400,.11,.13,.3);
+}
+
+function newTarget(){
+  const m = 70*S;
+  mouse.tx = m + Math.random()*Math.max(1,W-2*m);
+  mouse.ty = m + Math.random()*Math.max(1,H-2*m);
+  mouse.timer = .5 + Math.random()*1.3;
+}
+
+function tap(x,y){
+  if(mouse.invuln>0 || Math.hypot(x-mouse.x,y-mouse.y) > 80*S) return;
+  catches++; pop = 1; squeak();
+  // Speed rises with each catch but is capped so she can still win
+  mouse.speed = Math.min(520, 220 + catches*22);
+  mouse.boost = 1; mouse.invuln = .5; mouse.pause = 0;
+  // Flee to the far side of the screen
+  const m = 70*S;
+  mouse.tx = x < W/2 ? W-m-Math.random()*W*.2 : m+Math.random()*W*.2;
+  mouse.ty = y < H/2 ? H-m-Math.random()*H*.2 : m+Math.random()*H*.2;
+  mouse.a = Math.atan2(mouse.ty-mouse.y, mouse.tx-mouse.x);
+  mouse.timer = 1.5;
+  for(let i=0;i<30;i++){
+    const a=Math.random()*7, v=80+Math.random()*300;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:`hsl(${Math.random()*360},95%,65%)`});
+  }
+  texts.push({x,y,life:1});
+}
+
+cv.addEventListener('pointerdown', e=>{ e.preventDefault(); unlock(); tap(e.clientX,e.clientY); });
+addEventListener('touchend', unlock);
+document.addEventListener('touchmove', e=>e.preventDefault(), {passive:false});
+document.addEventListener('contextmenu', e=>e.preventDefault());
+
+function update(dt){
+  mouse.invuln -= dt;
+  mouse.boost = Math.max(0, mouse.boost - dt*.8);
+  pop = Math.max(0, pop - dt*3);
+  mouse.timer -= dt;
+  const dist = Math.hypot(mouse.tx-mouse.x, mouse.ty-mouse.y);
+  if(mouse.pause>0){
+    mouse.pause -= dt;
+    if(mouse.pause<=0) newTarget();
+  } else if(dist < 25*S || mouse.timer<=0){
+    // Little freezes invite a pounce
+    if(Math.random()<.35) mouse.pause = .4 + Math.random()*.8;
+    else newTarget();
+  } else {
+    let da = Math.atan2(mouse.ty-mouse.y, mouse.tx-mouse.x) - mouse.a;
+    da = Math.atan2(Math.sin(da), Math.cos(da));
+    mouse.a += da*Math.min(1,dt*9);
+    const v = mouse.speed*S*(1+mouse.boost*.9)*(Math.abs(da)>1.5?.35:1);
+    mouse.x += Math.cos(mouse.a)*v*dt;
+    mouse.y += Math.sin(mouse.a)*v*dt;
+    mouse.phase += v*dt*.09/S;
+  }
+  mouse.x = Math.max(30*S, Math.min(W-30*S, mouse.x));
+  mouse.y = Math.max(30*S, Math.min(H-30*S, mouse.y));
+
+  tail.unshift({x:mouse.x-Math.cos(mouse.a)*45*S, y:mouse.y-Math.sin(mouse.a)*45*S});
+  if(tail.length>18) tail.pop();
+
+  for(const p of parts){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=.95; p.vy*=.95; p.life-=dt*1.3; }
+  parts = parts.filter(p=>p.life>0);
+  for(const t of texts){ t.y-=70*dt; t.life-=dt; }
+  texts = texts.filter(t=>t.life>0);
+}
+
+function ellipse(x,y,rx,ry,c){
+  ctx.fillStyle=c; ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,7); ctx.fill();
+}
+
+function drawMouse(t){
+  // tail
+  ctx.strokeStyle='#ff9db0'; ctx.lineCap='round';
+  let px=tail[0].x, py=tail[0].y;
+  for(let i=1;i<24;i++){
+    const k=Math.min(tail.length-1, Math.floor(i*.75));
+    const back=i*3*S, w=Math.sin(t*9-i*.45)*i*.8*S;
+    const x=(tail[k].x + tail[0].x-Math.cos(mouse.a)*back)/2 - Math.sin(mouse.a)*w;
+    const y=(tail[k].y + tail[0].y-Math.sin(mouse.a)*back)/2 + Math.cos(mouse.a)*w;
+    ctx.lineWidth=Math.max(2,9-i*.3)*S;
+    ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(x,y); ctx.stroke();
+    px=x; py=y;
+  }
+  ctx.save();
+  ctx.translate(mouse.x,mouse.y); ctx.rotate(mouse.a); ctx.scale(S*1.15,S*1.15);
+  ellipse(-4,8,52,30,'rgba(0,0,0,.25)');
+  const s=Math.sin(mouse.phase)*9;
+  [[18,-27,s],[18,27,-s],[-24,-29,-s],[-24,29,s]].forEach(f=>ellipse(f[0]+f[2],f[1],9,6,'#ffb3c1'));
+  // body and head
+  ellipse(-8,0,45,30,'#b9bfd0');
+  ellipse(-12,0,30,18,'#cdd3e2');
+  ctx.fillStyle='#b9bfd0'; ctx.beginPath();
+  ctx.moveTo(18,-23); ctx.quadraticCurveTo(48,-18,62,0);
+  ctx.quadraticCurveTo(48,18,18,23); ctx.fill();
+  for(const k of [-1,1]){
+    ellipse(17,24*k,17,17,'#a4abbe');
+    ellipse(18,24*k,11,11,'#ff9db0');
+    ellipse(39,10*k,6,6,'#111');
+    ellipse(41,10*k-2,2,2,'#fff');
+    ctx.strokeStyle='#fff'; ctx.lineWidth=1.5;
+    for(let i=0;i<3;i++){
+      ctx.beginPath(); ctx.moveTo(54,4*k); ctx.lineTo(62+i*7,(29-i*5)*k+Math.sin(t*20+i)); ctx.stroke();
+    }
+  }
+  ellipse(62,0,6,6,'#ff6f91');
+  ctx.restore();
+}
+
+function draw(t){
+  ctx.drawImage(bg,0,0,W,H);
+  // fluttering butterflies for ambience
+  for(let i=0;i<3;i++){
+    const x=W*(.5+.4*Math.sin(t*.13+i*2.1)), y=H*(.5+.4*Math.sin(t*.19+i*4));
+    const f=Math.abs(Math.sin(t*10+i))*.8+.2;
+    for(const k of [-1,1]) ellipse(x+k*9*f*S,y,9*f*S,12*S,['#ffd23f','#5ec8ff','#ff8ad8'][i]);
+    ellipse(x,y,2*S,11*S,'#222');
+  }
+  drawMouse(t);
+  for(const p of parts){
+    ctx.globalAlpha=Math.max(0,p.life);
+    ellipse(p.x,p.y,7*S*p.life,7*S*p.life,p.c);
+  }
+  ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
+  for(const x of texts){
+    ctx.globalAlpha=Math.max(0,x.life);
+    label('SQUEAK!', Math.max(80,Math.min(W-80,x.x)), x.y-50, 36*S, '#ffe45c');
+  }
+  ctx.globalAlpha=1;
+  label('🐾 ' + catches, W/2, 45*S+10, 46*S*(1+pop*.35), '#fff');
+}
+
+function label(s,x,y,size,c){
+  ctx.font=`900 ${size}px system-ui,sans-serif`;
+  ctx.strokeStyle='#10241a'; ctx.lineWidth=7;
+  ctx.strokeText(s,x,y); ctx.fillStyle=c; ctx.fillText(s,x,y);
+}
+
+let last=0;
+function loop(ms){
+  const t=ms/1000, dt=Math.min(.05, t-last); last=t;
+  update(dt); draw(t);
+  requestAnimationFrame(loop);
+}
+addEventListener('resize', resize);
+resize();
+mouse.x=W/2; mouse.y=H/2; newTarget();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

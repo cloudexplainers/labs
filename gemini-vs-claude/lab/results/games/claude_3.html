@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Catch the Mouse</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#123;
+    touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+let W, H, S, bg, audio;
+let catches = 0, last = performance.now();
+const fx = [], crumbs = [];
+const m = {x:0, y:0, a:0, v:0, tx:0, ty:0, pause:0, boost:0, safe:0, step:0, turn:0, tail:0};
+const rand = (a,b) => a + Math.random()*(b-a);
+
+function resize(){
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  S = Math.max(.7, Math.min(W,H)/600);
+  cv.width = W*d; cv.height = H*d;
+  g.setTransform(d,0,0,d,0,0);
+  makeBackground(d);
+  m.x = Math.min(Math.max(m.x || W/2, 60), W-60);
+  m.y = Math.min(Math.max(m.y || H/2, 60), H-60);
+  newTarget();
+}
+
+// Cats see blues and yellows best, so the scene is a deep blue rug.
+function makeBackground(d){
+  bg = document.createElement('canvas');
+  bg.width = W*d; bg.height = H*d;
+  const b = bg.getContext('2d');
+  b.scale(d,d);
+  const gr = b.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.7);
+  gr.addColorStop(0,'#24639a'); gr.addColorStop(1,'#0b2545');
+  b.fillStyle = gr; b.fillRect(0,0,W,H);
+  for(let i=0;i<W*H/90;i++){
+    b.fillStyle = Math.random()<.5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.08)';
+    b.fillRect(Math.random()*W, Math.random()*H, 2, 2);
+  }
+  b.strokeStyle = 'rgba(255,215,90,.35)'; b.lineWidth = 6;
+  b.strokeRect(14,14,W-28,H-28);
+  b.setLineDash([4,12]); b.strokeRect(28,28,W-56,H-56); b.setLineDash([]);
+  // cheese wedges in the corners
+  [[62,62],[W-62,H-62],[W-62,62],[62,H-62]].forEach(([x,y],i)=>{
+    b.save(); b.translate(x,y); b.rotate(i*1.7); b.globalAlpha=.65;
+    b.fillStyle='#ffd43b'; b.beginPath(); b.moveTo(-24,16); b.lineTo(26,16); b.lineTo(26,-8); b.closePath(); b.fill();
+    b.fillStyle='#d99a0b';
+    [[14,6,5],[0,11,3],[20,-1,2.5]].forEach(([p,q,r])=>{b.beginPath();b.arc(p,q,r,0,7);b.fill();});
+    b.restore();
+  });
+}
+
+function initAudio(){
+  if(!audio){
+    const A = window.AudioContext || window.webkitAudioContext;
+    if(A) audio = new A();
+  }
+  if(audio && audio.state !== 'running') audio.resume();
+}
+
+function tone(f1,f2,start,dur,vol){
+  const t = audio.currentTime + start, o = audio.createOscillator(), v = audio.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(f1,t);
+  o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  v.gain.setValueAtTime(.0001,t);
+  v.gain.exponentialRampToValueAtTime(vol,t+.01);
+  v.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(v); v.connect(audio.destination);
+  o.start(t); o.stop(t+dur+.02);
+}
+
+function squeak(){
+  if(!audio) return;
+  tone(2200,3800,0,.09,.3);
+  tone(3400,2500,.11,.13,.25);
+}
+
+function newTarget(){
+  const pad = 70*S;
+  let tries = 0;
+  do {
+    m.tx = rand(pad, Math.max(pad,W-pad));
+    m.ty = rand(pad, Math.max(pad,H-pad));
+  } while(Math.hypot(m.tx-m.x, m.ty-m.y) < Math.min(W,H)*.35 && ++tries < 20);
+}
+
+function hit(x,y){
+  if(m.safe > 0 || Math.hypot(x-m.x, y-m.y) > 75*S) return;
+  catches++;
+  squeak();
+  m.safe = .5;
+  m.boost = 1.6;
+  m.pause = 0;
+  // flee away from the paw
+  const away = Math.atan2(m.y-y, m.x-x) + rand(-.6,.6);
+  m.a = away;
+  m.tx = Math.min(Math.max(m.x + Math.cos(away)*W*.5, 60), W-60);
+  m.ty = Math.min(Math.max(m.y + Math.sin(away)*H*.5, 60), H-60);
+  if(Math.hypot(m.tx-m.x, m.ty-m.y) < 150) newTarget();
+  fx.push({x:m.x, y:m.y, t:0, text:'SQUEAK!'});
+  for(let i=0;i<22;i++){
+    const a = rand(0,7), v = rand(100,380);
+    crumbs.push({x:m.x, y:m.y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, t:0, r:rand(4,10),
+      c: ['#ffd43b','#fff3a0','#6fe3ff','#fff'][i%4]});
+  }
+}
+
+cv.addEventListener('pointerdown', e => { e.preventDefault(); initAudio(); hit(e.clientX, e.clientY); });
+// iOS only unlocks sound on some gesture events
+addEventListener('touchend', initAudio);
+addEventListener('click', initAudio);
+['touchstart','touchmove'].forEach(n => document.addEventListener(n, e => e.preventDefault(), {passive:false}));
+['contextmenu','gesturestart','dblclick'].forEach(n => document.addEventListener(n, e => e.preventDefault()));
+
+function update(dt){
+  m.safe -= dt;
+  m.boost = Math.max(0, m.boost - dt);
+  // each catch makes it a bit faster, capped so it stays catchable
+  const base = (210 + Math.min(catches,25)*12) * S;
+  let goal = base * (m.boost > 0 ? 2 : 1);
+  if(m.pause > 0){ m.pause -= dt; goal = 0; }
+  m.v += (goal - m.v) * Math.min(1, dt*9);
+
+  const dx = m.tx-m.x, dy = m.ty-m.y;
+  if(Math.hypot(dx,dy) < 40*S){
+    newTarget();
+    if(Math.random() < .55 && m.boost <= 0) m.pause = rand(.5,1.4);  // chance to pounce
+  }
+  let diff = Math.atan2(m.ty-m.y, m.tx-m.x) - m.a;
+  diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+  m.turn = diff;
+  m.a += diff * Math.min(1, dt*7);
+  const wiggle = m.a + Math.sin(m.step*.25)*.25;
+  m.x += Math.cos(wiggle)*m.v*dt;
+  m.y += Math.sin(wiggle)*m.v*dt;
+  m.x = Math.min(Math.max(m.x, 35*S), W-35*S);
+  m.y = Math.min(Math.max(m.y, 35*S), H-35*S);
+  m.step += m.v*dt/(8*S);
+  m.tail += dt*(m.pause > 0 ? 9 : 14);
+
+  for(let i=crumbs.length-1;i>=0;i--){
+    const c = crumbs[i];
+    c.t += dt; c.x += c.vx*dt; c.y += c.vy*dt; c.vx *= .94; c.vy *= .94;
+    if(c.t > .8) crumbs.splice(i,1);
+  }
+  for(let i=fx.length-1;i>=0;i--){
+    fx[i].t += dt;
+    if(fx[i].t > .9) fx.splice(i,1);
+  }
+}
+
+function oval(x,y,rx,ry,color,rot=0){
+  g.fillStyle = color; g.beginPath(); g.ellipse(x,y,rx,ry,rot,0,Math.PI*2); g.fill();
+}
+
+function drawMouse(){
+  g.save();
+  g.translate(m.x,m.y);
+  oval(6*S,12*S,58*S,32*S,'rgba(0,0,0,.25)');
+  g.rotate(m.a); g.scale(S*1.15,S*1.15);
+
+  // tail
+  g.strokeStyle = '#ffa8b8'; g.lineCap = 'round'; g.lineWidth = 6;
+  g.beginPath(); g.moveTo(-36,0);
+  const s = Math.sin(m.tail);
+  g.bezierCurveTo(-60,s*24, -80,-s*30, -108,s*16);
+  g.stroke();
+
+  // feet
+  const f = Math.sin(m.step)*8;
+  oval(18+f,-25,9,5,'#ffa8b8'); oval(18-f,25,9,5,'#ffa8b8');
+  oval(-22-f,-25,11,6,'#ffa8b8'); oval(-22+f,25,11,6,'#ffa8b8');
+
+  // body and head
+  oval(-6,0,40,27,'#c9ced8');
+  oval(-10,0,26,15,'#dde1e9');
+  g.fillStyle = '#c9ced8';
+  g.beginPath(); g.moveTo(16,-23); g.quadraticCurveTo(48,-18,62,0); g.quadraticCurveTo(48,18,16,23); g.fill();
+
+  // ears
+  [-1,1].forEach(k=>{ oval(17,k*23,15,15,'#aeb4c2'); oval(18,k*23,9,9,'#ff9fb4'); });
+
+  // eyes
+  [-1,1].forEach(k=>{ oval(40,k*10,5.5,5.5,'#111'); oval(42,k*10-2,2,2,'#fff'); });
+
+  // nose and whiskers
+  g.strokeStyle = '#fff'; g.lineWidth = 1.5;
+  [-1,1].forEach(k=>{
+    for(let i=0;i<3;i++){
+      g.beginPath(); g.moveTo(54,k*4); g.lineTo(58+i*7, k*(28-i*5)); g.stroke();
+    }
+  });
+  oval(62,0,6,6,'#ff6f91');
+  g.restore();
+}
+
+function draw(){
+  g.drawImage(bg,0,0,W,H);
+  drawMouse();
+  crumbs.forEach(c=>{
+    g.globalAlpha = Math.max(0, 1-c.t/.8);
+    oval(c.x,c.y,c.r*S,c.r*S,c.c);
+  });
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  fx.forEach(e=>{
+    g.globalAlpha = Math.max(0, 1-e.t/.9);
+    g.strokeStyle = '#fff'; g.lineWidth = 5;
+    g.beginPath(); g.arc(e.x,e.y,(30+e.t*180)*S,0,7); g.stroke();
+    g.font = `900 ${38*S}px system-ui,sans-serif`;
+    const tx = Math.min(Math.max(e.x,100*S), W-100*S), ty = Math.max(e.y-(60+e.t*60)*S, 90);
+    g.strokeStyle = '#0b2545'; g.strokeText(e.text,tx,ty);
+    g.fillStyle = '#ffe66d'; g.fillText(e.text,tx,ty);
+  });
+  g.globalAlpha = 1;
+  const label = '🐾 Catches: ' + catches;
+  g.font = `900 ${Math.round(30*S)}px system-ui,sans-serif`;
+  const bw = g.measureText(label).width + 40;
+  g.fillStyle = 'rgba(0,0,0,.45)';
+  g.beginPath();
+  if(g.roundRect) g.roundRect(W/2-bw/2, 12, bw, 50*S, 25*S); else g.rect(W/2-bw/2, 12, bw, 50*S);
+  g.fill();
+  g.fillStyle = '#ffe66d';
+  g.fillText(label, W/2, 12+26*S);
+}
+
+function loop(now){
+  const dt = Math.min((now-last)/1000, .05);
+  last = now;
+  update(dt); draw();
+  requestAnimationFrame(loop);
+}
+
+addEventListener('resize', resize);
+resize();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
