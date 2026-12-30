@@ -1,0 +1,3207 @@
+{
+ "setup.apt": {
+  "cmd": "export DEBIAN_FRONTEND=noninteractive; apt-get update -qq; apt-get install -y -qq zstd pciutils lshw jq curl procps >/dev/null 2>&1; id you >/dev/null 2>&1 || useradd -m -s /bin/bash you; mkdir -p /content/models; echo ok",
+  "out": "ok\nW: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)",
+  "camera": false,
+  "at": "2026-12-30T13:32:54Z",
+  "code": 0
+ },
+ "setup.install": {
+  "cmd": "curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tr '\\r' '\\n' | grep -v '^#\\|^$\\|%' | tail -20; ollama --version",
+  "out": ">>> Installing ollama to /usr/local\n>>> Downloading ollama-linux-amd64.tar.zst\n>>> Creating ollama user...\n>>> Adding ollama user to video group...\n>>> Adding current user to ollama group...\n>>> Creating ollama systemd service...\n\u001b[1m\u001b[31mWARNING:\u001b[m systemd is not running\n>>> NVIDIA GPU installed.\n>>> The Ollama API is now available at 127.0.0.1:11434.\n>>> Install complete. Run \"ollama\" from the command line.\nWarning: could not connect to a running Ollama instance\nWarning: client version is 0.40.26",
+  "camera": false,
+  "at": "2026-12-30T13:33:10Z",
+  "code": 0
+ },
+ "setup.machine": {
+  "cmd": "nvidia-smi; lscpu | grep -E 'Model name|^CPU\\(s\\)'; free -g | head -2; cat /etc/os-release | head -2; ldconfig -p | grep -i 'libvulkan\\|libcuda.so'; ls /usr/lib/ollama /usr/local/lib/ollama 2>/dev/null",
+  "out": "Wed Dec 30 13:33:10 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   48C    P8             13W /   70W |       0MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\nCPU(s):                                  2\nModel name:                              Intel(R) Xeon(R) CPU @ 2.00GHz\n               total        used        free      shared  buff/cache   available\nMem:              12           1           2           0           9          11\nPRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\n\tlibvulkan.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvulkan.so.1\n/usr/local/lib/ollama:\nCPP_HTTPLIB_LICENSE\ncuda_v12\ncuda_v13\nDLPACK_LICENSE\nFMT_LICENSE\nGO_LICENSE\nlibggml-base.so\nlibggml-base.so.1\nlibggml-base.so.1.3.0\nlibggml-cpu-alderlake.so\nlibggml-cpu-cannonlake.so\nlibggml-cpu-cascadelake.so\nlibggml-cpu-cooperlake.so\nlibggml-cpu-haswell.so\nlibggml-cpu-icelake.so\nlibggml-cpu-ivybridge.so\nlibggml-cpu-piledriver.so\nlibggml-cpu-sandybridge.so\nlibggml-cpu-sapphirerapids.so\nlibggml-cpu-skylakex.so\nlibggml-cpu-sse42.so\nlibggml-cpu-x64.so\nlibggml-cpu-zen4.so\nlibggml.so\nlibggml.so.1\nlibggml.so.1.3.0\nlibgomp.so.1\nlibgomp.so.1.0.0\nlibllama-common.so\nlibllama-common.so.1\nlibllama-common.so.1.2.0\nlibllama-quantize-impl.so\nlibllama-server-impl.so\nlibllama.so\nlibllama.so.1\nlibllama.so.1.2.0\nlibmtmd.so\nlibmtmd.so.1\nlibmtmd.so.1.2.0\nLLAMA_CPP_LICENSE\nLLAMA_CPP_VENDORS_LICENSE\nllama-quantize\nllama-server\nMLX_C_LICENSE\nMLX_LICENSE\nPICOJSON_LICENSE\nvulkan\nXGRAMMAR_LICENSE\nXGRAMMAR_NOTICE",
+  "camera": false,
+  "at": "2026-12-30T13:33:10Z",
+  "code": 2
+ },
+ "serve.normal": {
+  "cmd": "ollama serve   # no settings",
+  "out": "time=2026-12-30T14:50:18.739Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:50:22.502Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=CUDA compute=7.5 name=CUDA0 description=\"Tesla T4\" libdirs=ollama,cuda_v13 driver=13.0 pci_id=0000:00:04.0 type=discrete total=\"14.6 GiB\" available=\"14.5 GiB\"\ntime=2026-12-30T14:50:22.503Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"14.6 GiB\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:50:23Z"
+ },
+ "setup.pull.llama3.1:8b": {
+  "cmd": "ollama pull llama3.1:8b 2>&1 | tail -1 | cut -c1-200; ollama list",
+  "out": "success \u001b[K\u001b[?25h\u001b[?2026l\nNAME           ID              SIZE      MODIFIED               \nllama3.1:8b    46e0c10c039e    4.9 GB    Less than a second ago    ",
+  "camera": false,
+  "at": "2026-12-30T13:34:08Z",
+  "code": 0
+ },
+ "setup.pull.gemma4:12b": {
+  "cmd": "ollama pull gemma4:12b 2>&1 | tail -1 | cut -c1-200; ollama list",
+  "out": "success \u001b[K\u001b[?25h\u001b[?2026l\nNAME           ID              SIZE      MODIFIED               \ngemma4:12b     6114515d63c1    8.0 GB    Less than a second ago    \nllama3.1:8b    46e0c10c039e    4.9 GB    About a minute ago        ",
+  "camera": false,
+  "at": "2026-12-30T13:35:35Z",
+  "code": 0
+ },
+ "setup.pull.gpt-oss:20b": {
+  "cmd": "ollama pull gpt-oss:20b 2>&1 | tail -1 | cut -c1-200; ollama list",
+  "out": "success \u001b[K\u001b[?25h\u001b[?2026l\nNAME           ID              SIZE      MODIFIED               \ngpt-oss:20b    f38aa0c53da5    13 GB     Less than a second ago    \ngemma4:12b     6114515d63c1    8.0 GB    2 minutes ago             \nllama3.1:8b    46e0c10c039e    4.9 GB    3 minutes ago             ",
+  "camera": false,
+  "at": "2026-12-30T13:38:05Z",
+  "code": 0
+ },
+ "setup.pull.gemma4:26b": {
+  "cmd": "ollama pull gemma4:26b 2>&1 | tail -1 | cut -c1-200; ollama list",
+  "out": "success \u001b[K\u001b[?25h\u001b[?2026l\nNAME           ID              SIZE      MODIFIED               \ngemma4:26b     001e5dafc3c7    18 GB     Less than a second ago    \ngpt-oss:20b    f38aa0c53da5    13 GB     3 minutes ago             \ngemma4:12b     6114515d63c1    8.0 GB    6 minutes ago             \nllama3.1:8b    46e0c10c039e    4.9 GB    7 minutes ago             ",
+  "camera": false,
+  "at": "2026-12-30T13:41:43Z",
+  "code": 0
+ },
+ "ok.smi": {
+  "cmd": "you@pc:~$ nvidia-smi",
+  "out": "Wed Dec 30 13:41:51 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   46C    P0             29W /   70W |       0MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
+  "camera": true,
+  "at": "2026-12-30T13:41:51Z",
+  "secs": 0.11
+ },
+ "ok.smi_short": {
+  "cmd": "you@pc:~$ nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv",
+  "out": "name, driver_version, memory.total [MiB]\nTesla T4, 580.82.07, 15360 MiB",
+  "camera": true,
+  "at": "2026-12-30T13:41:51Z",
+  "secs": 0.03
+ },
+ "ok.ps_empty": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL ",
+  "camera": true,
+  "at": "2026-12-30T13:41:51Z",
+  "secs": 0.04
+ },
+ "ok.run": {
+  "cmd": "you@pc:~$ ollama run llama3.1:8b --verbose \"Why is the sky blue? Answer in one short paragraph.\"",
+  "out": "⠙ ⠹ ⠸ ⠼ ⠴ ⠴ ⠧ ⠇ ⠏ ⠏ ⠙ ⠹ ⠹ ⠼ ⠼ ⠴ ⠦ ⠧ ⠇ ⠋ ⠙ ⠙ ⠹ ⠸ ⠴ ⠦ ⠧ ⠧ ⠇ ⠋ ⠙ ⠹ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠋ ⠙ ⠙ ⠹ ⠼ ⠴ ⠴ ⠧ ⠇ ⠇ ⠋ ⠋ ⠹ ⠸ ⠸ ⠼ ⠴ ⠦ ⠧ ⠏ ⠋ ⠋ ⠙ ⠸ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠧ ⠇ ⠏ ⠏ ⠙ ⠙ ⠹ ⠼ ⠼ ⠦ ⠦ ⠧ ⠏ ⠏ ⠙ ⠙ ⠹ ⠼ ⠼ ⠦ ⠦ ⠧ ⠇ ⠋ ⠋ ⠹ ⠸ ⠼ ⠴ ⠴ ⠦ ⠧ ⠏ ⠏ ⠙ ⠹ ⠸ ⠼ ⠼ ⠦ ⠦ ⠇ ⠏ ⠏ ⠋ ⠙ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠏ ⠋ ⠹ ⠸ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠹ ⠸ ⠸ ⠼ ⠴ ⠧ ⠇ ⠇ ⠏ ⠋ ⠙ ⠸ ⠼ ⠴ ⠴ ⠦ ⠧ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠹ ⠹ ⠼ ⠼ ⠴ ⠧ ⠇ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠦ ⠧ ⠧ ⠏ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠋ ⠙ ⠹ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠙ ⠹ ⠸ ⠼ ⠼ ⠴ ⠧ ⠧ ⠏ ⠋ ⠋ ⠙ ⠹ ⠼ ⠴ ⠦ ⠧ ⠧ ⠏ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠦ ⠦ ⠧ ⠏ ⠋ ⠋ ⠹ ⠸ ⠸ ⠼ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠋ ⠙ ⠙ ⠹ ⠼ ⠴ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠙ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠏ ⠙ ⠙ ⠸ ⠼ ⠴ ⠴ ⠧ ⠧ ⠇ ⠋ ⠙ ⠹ ⠹ ⠼ ⠼ ⠴ ⠧ ⠇ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠧ ⠇ ⠏ ⠋ ⠋ ⠹ ⠸ ⠸ ⠼ ⠦ ⠧ ⠇ ⠇ ⠋ ⠙ ⠹ ⠸ ⠸ ⠴ ⠴ ⠦ ⠧ ⠇ ⠋ ⠙ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠏ ⠋ ⠹ ⠸ ⠸ ⠴ ⠴ ⠧ ⠇ ⠏ ⠋ ⠋ ⠙ ⠹ ⠸ ⠼ ⠦ ⠧ ⠧ ⠏ ⠏ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠧ ⠇ ⠋ ⠋ ⠙ ⠸ ⠼ ⠼ ⠴ ⠦ ⠇ ⠇ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠸ ⠴ ⠦ ⠦ ⠧ ⠏ ⠋ ⠙ ⠹ ⠹ ⠼ ⠼ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠼ ⠼ ⠦ ⠦ ⠇ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠦ ⠦ ⠧ ⠇ ⠋ ⠋ ⠙ ⠹ ⠼ ⠴ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠼ ⠦ ⠧ ⠇ ⠇ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠧ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠼ ⠦ ⠧ ⠇ ⠏ ⠋ ⠋ ⠙ ⠹ ⠼ ⠼ ⠦ ⠦ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠦ ⠇ ⠇ ⠋ ⠋ ⠙ ⠹ ⠼ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠇ ⠏ ⠙ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠙ ⠸ ⠸ ⠴ ⠴ ⠦ ⠧ ⠏ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠙ ⠸ ⠸ ⠼ ⠦ ⠦ ⠧ ⠇ ⠋ ⠋ ⠹ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠇ ⠋ ⠋ ⠹ ⠹ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠏ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠇ ⠏ ⠏ ⠋ ⠙ ⠸ ⠸ ⠴ ⠦ ⠧ ⠧ ⠇ ⠋ ⠋ ⠙ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠙ ⠸ ⠸ ⠼ ⠦ ⠧ ⠧ ⠇ ⠏ ⠋ ⠙ ⠸ ⠸ ⠼ ⠴ ⠦ ⠧ ⠏ ⠋ ⠋ ⠙ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠋ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠦ ⠇ ⠇ ⠏ ⠋ ⠹ ⠹ ⠼ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠋ ⠹ ⠸ ⠼ ⠴ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠙ ⠸ ⠸ ⠼ ⠴ ⠦ ⠇ ⠇ ⠏ ⠙ ⠹ ⠹ ⠼ ⠴ ⠴ ⠦ ⠧ ⠏ ⠏ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠦ ⠧ ⠧ ⠏ ⠋ ⠋ ⠹ ⠹ ⠸ ⠼ ⠦ ⠧ ⠧ ⠏ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠙ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠸ ⠸ ⠼ ⠴ ⠧ ⠧ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠴ ⠦ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠦ ⠧ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠼ ⠼ ⠴ ⠦ ⠇ ⠏ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠦ ⠦ ⠧ ⠇ ⠋ ⠋ ⠙ ⠸ ⠸ ⠴ ⠦ ⠦ ⠧ ⠏ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠴ ⠦ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠦ ⠧ ⠏ ⠋ ⠙ ⠙ ⠸ ⠼ ⠴ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠧ ⠇ ⠏ ⠙ ⠹ ⠸ ⠼ ⠴ ⠴ ⠦ ⠧ ⠇ ⠋ ⠋ ⠙ ⠹ ⠼ ⠼ ⠴ ⠧ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠸ ⠼ ⠦ ⠦ ⠧ ⠏ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠹ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠹ ⠹ ⠼ ⠼ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠹ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠙ ⠸ ⠸ ⠼ ⠦ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠙ ⠸ ⠸ ⠼ ⠴ ⠧ ⠧ ⠏ ⠏ ⠋ ⠙ ⠸ ⠸ ⠴ ⠴ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠧ ⠧ ⠏ ⠋ ⠋ ⠙ ⠸ ⠼ ⠼ ⠴ ⠦ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠴ ⠦ ⠇ ⠇ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠴ ⠦ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠙ ⠙ ⠹ ⠸ ⠼ ⠦ ⠦ ⠇ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠦ ⠧ ⠧ ⠏ ⠏ ⠋ ⠙ ⠹ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠦ ⠧ ⠇ ⠏ ⠏ ⠋ ⠙ ⠸ ⠼ ⠼ ⠴ ⠦ ⠧ ⠇ ⠋ ⠋ ⠙ ⠸ ⠼ ⠼ ⠴ ⠦ ⠇ ⠇ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠋ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ ⠧ ⠇ ⠇ ⠋ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠸ ⠸ ⠼ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠏ ⠙ ⠹ ⠸ ⠸ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠋ ⠹ ⠸ ⠸ ⠴ ⠴ ⠧ ⠇ ⠏ ⠋ ⠙ ⠙ ⠸ ⠼ ⠼ ⠦ ⠧ ⠧ ⠏ ⠋ ⠙ ⠹ ⠹ ⠼ ⠼ ⠴ ⠧ ⠧ ⠇ ⠏ ⠙ ⠙ ⠹ ⠸ ⠴ ⠴ ⠦ ⠇ ⠏ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠦ ⠧ ⠇ ⠋ ⠙ ⠹ ⠹ ⠸ ⠼ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠧ ⠏ ⠋ ⠋ ⠙ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠴ ⠧ ⠇ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠏ ⠋ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠴ ⠦ ⠧ ⠏ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠇ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠴ ⠴ ⠧ ⠧ ⠇ ⠋ ⠋ ⠙ ⠹ ⠼ ⠴ ⠦ ⠧ ⠧ ⠏ ⠋ ⠙ ⠹ ⠸ ⠸ ⠴ ⠦ ⠦ ⠧ ⠇ ⠏ ⠋ ⠹ ⠹ ⠼ ⠴ ⠦ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠼ ⠴ ⠦ ⠧ ⠇ ⠇ ⠏ ⠋ ⠙ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠏ ⠋ ⠋ ⠹ ⠹ ⠸ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠙ ⠙ ⠹ ⠸ ⠴ ⠦ ⠦ ⠇ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠇ ⠏ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠸ ⠴ ⠦ ⠦ ⠧ ⠇ ⠏ ⠙ ⠹ ⠹ ⠼ ⠼ ⠦ ⠧ ⠧ ⠏ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠇ ⠇ ⠏ ⠋ ⠙ ⠸ ⠼ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠋ ⠙ ⠸ ⠼ ⠴ ⠦ ⠧ ⠧ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠦ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠴ ⠴ ⠦ ⠧ ⠇ ⠋ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠙ ⠹ ⠸ ⠼ ⠦ ⠦ ⠧ ⠇ ⠋ ⠙ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠸ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠋ ⠋ ⠹ ⠹ ⠸ ⠼ ⠦ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠴ ⠧ ⠇ ⠏ ⠏ ⠙ ⠙ ⠹ ⠸ ⠴ ⠦ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ The sky appears blue because of a phenomenon called Rayleigh scattering, where shorter (blue) wavelengths\nwavelengths of light are scattered more than longer (red) wavelengths by the tiny molecules of gases in t\nthe atmosphere, giving the sky its blue color.\n\ntotal duration:       3m7.993465922s\nload duration:        1m56.682394147s\nprompt eval count:    22 token(s)\nprompt eval duration: 1m9.929885s\nprompt eval rate:     0.31 tokens/s\neval count:           48 token(s)\neval duration:        1.368222s\neval rate:            35.08 tokens/s",
+  "camera": true,
+  "at": "2026-12-30T13:44:59Z",
+  "secs": 188.14
+ },
+ "ok.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    4 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T13:44:59Z",
+  "secs": 0.06
+ },
+ "ok.vram": {
+  "cmd": "you@pc:~$ nvidia-smi --query-gpu=memory.used,memory.total --format=csv",
+  "out": "memory.used [MiB], memory.total [MiB]\n5149 MiB, 15360 MiB",
+  "camera": true,
+  "at": "2026-12-30T13:44:59Z",
+  "secs": 0.03
+ },
+ "ok.show": {
+  "cmd": "you@pc:~$ ollama show llama3.1:8b",
+  "out": "  Model\n    architecture        llama          \n    parameters          8.0B           \n    context length      131072         \n    embedding length    4096           \n    quantization        Q4_K_M         \n    template source     go_template    \n\n  Capabilities\n    completion    \n    tools         \n\n  Parameters\n    stop    \"<|start_header_id|>\"    \n    stop    \"<|end_header_id|>\"      \n    stop    \"<|eot_id|>\"             \n\n  License\n    LLAMA 3.1 COMMUNITY LICENSE AGREEMENT            \n    Llama 3.1 Version Release Date: July 23, 2024    \n    ...                                              ",
+  "camera": true,
+  "at": "2026-12-30T13:44:59Z",
+  "secs": 0.06
+ },
+ "speed.gpu": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5271715839,\n   \"size_vram\": 5271715839,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5149 MiB, 15360 MiB, 59 %\",\n \"runs\": [\n  {\n   \"write_tps\": 35.07,\n   \"read_tps\": 1075.8,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.68\n  },\n  {\n   \"write_tps\": 33.66,\n   \"read_tps\": 974.7,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.84\n  },\n  {\n   \"write_tps\": 33.03,\n   \"read_tps\": 912.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.91\n  }\n ],\n \"write_tps\": 33.92\n}",
+  "camera": false,
+  "at": "2026-12-30T13:45:23Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5271715839,
+     "size_vram": 5271715839,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5149 MiB, 15360 MiB, 59 %",
+   "runs": [
+    {
+     "write_tps": 35.07,
+     "read_tps": 1075.8,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.68
+    },
+    {
+     "write_tps": 33.66,
+     "read_tps": 974.7,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.84
+    },
+    {
+     "write_tps": 33.03,
+     "read_tps": 912.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.91
+    }
+   ],
+   "write_tps": 33.92
+  }
+ },
+ "speed.cpu": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 0}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 0\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5584516545,\n   \"size_vram\": 0,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"0 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 1.4,\n   \"read_tps\": 35.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 92.34\n  },\n  {\n   \"write_tps\": 1.4,\n   \"read_tps\": 29.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 92.25\n  }\n ],\n \"write_tps\": 1.4\n}",
+  "camera": false,
+  "at": "2026-12-30T13:48:53Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 0
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5584516545,
+     "size_vram": 0,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "0 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 1.4,
+     "read_tps": 35.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 92.34
+    },
+    {
+     "write_tps": 1.4,
+     "read_tps": 29.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 92.25
+    }
+   ],
+   "write_tps": 1.4
+  }
+ },
+ "sweep.00": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 0}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 0\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5584516545,\n   \"size_vram\": 0,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"0 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 1.39,\n   \"read_tps\": 28.3,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 92.66\n  },\n  {\n   \"write_tps\": 1.4,\n   \"read_tps\": 35.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 92.28\n  }\n ],\n \"write_tps\": 1.4\n}",
+  "camera": false,
+  "at": "2026-12-30T13:52:28Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 0
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5584516545,
+     "size_vram": 0,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "0 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 1.39,
+     "read_tps": 28.3,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 92.66
+    },
+    {
+     "write_tps": 1.4,
+     "read_tps": 35.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 92.28
+    }
+   ],
+   "write_tps": 1.4
+  }
+ },
+ "sweep.04": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 4}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 4\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5626983873,\n   \"size_vram\": 1028642570,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    82%/18% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"1101 MiB, 15360 MiB, 3 %\",\n \"runs\": [\n  {\n   \"write_tps\": 1.6,\n   \"read_tps\": 40.9,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 80.64\n  },\n  {\n   \"write_tps\": 1.62,\n   \"read_tps\": 41.1,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 79.69\n  }\n ],\n \"write_tps\": 1.61\n}",
+  "camera": false,
+  "at": "2026-12-30T13:55:32Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 4
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5626983873,
+     "size_vram": 1028642570,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    82%/18% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "1101 MiB, 15360 MiB, 3 %",
+   "runs": [
+    {
+     "write_tps": 1.6,
+     "read_tps": 40.9,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 80.64
+    },
+    {
+     "write_tps": 1.62,
+     "read_tps": 41.1,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 79.69
+    }
+   ],
+   "write_tps": 1.61
+  }
+ },
+ "sweep.08": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 8}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 8\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5626983873,\n   \"size_vram\": 1619053772,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    71%/29% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"1663 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 1.84,\n   \"read_tps\": 47.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 69.97\n  },\n  {\n   \"write_tps\": 1.84,\n   \"read_tps\": 47.6,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 70.03\n  }\n ],\n \"write_tps\": 1.84\n}",
+  "camera": false,
+  "at": "2026-12-30T13:58:13Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 8
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5626983873,
+     "size_vram": 1619053772,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    71%/29% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "1663 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 1.84,
+     "read_tps": 47.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 69.97
+    },
+    {
+     "write_tps": 1.84,
+     "read_tps": 47.6,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 70.03
+    }
+   ],
+   "write_tps": 1.84
+  }
+ },
+ "sweep.12": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 12}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 12\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5626994359,\n   \"size_vram\": 2209475461,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    61%/39% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"2227 MiB, 15360 MiB, 7 %\",\n \"runs\": [\n  {\n   \"write_tps\": 2.18,\n   \"read_tps\": 55.7,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 59.04\n  },\n  {\n   \"write_tps\": 2.2,\n   \"read_tps\": 55.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 58.62\n  }\n ],\n \"write_tps\": 2.19\n}",
+  "camera": false,
+  "at": "2026-12-30T14:00:30Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 12
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5626994359,
+     "size_vram": 2209475461,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    61%/39% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "2227 MiB, 15360 MiB, 7 %",
+   "runs": [
+    {
+     "write_tps": 2.18,
+     "read_tps": 55.7,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 59.04
+    },
+    {
+     "write_tps": 2.2,
+     "read_tps": 55.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 58.62
+    }
+   ],
+   "write_tps": 2.19
+  }
+ },
+ "sweep.16": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 16}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 16\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 3238264830,\n   \"size_vram\": 2783665192,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    3.2 GB    14%/86% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"2775 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 2.64,\n   \"read_tps\": 67.1,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 48.78\n  },\n  {\n   \"write_tps\": 2.68,\n   \"read_tps\": 66.7,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 48.21\n  }\n ],\n \"write_tps\": 2.66\n}",
+  "camera": false,
+  "at": "2026-12-30T14:02:23Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 16
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 3238264830,
+     "size_vram": 2783665192,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    3.2 GB    14%/86% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "2775 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 2.64,
+     "read_tps": 67.1,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 48.78
+    },
+    {
+     "write_tps": 2.68,
+     "read_tps": 66.7,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 48.21
+    }
+   ],
+   "write_tps": 2.66
+  }
+ },
+ "sweep.20": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 20}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 20\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 3761567169,\n   \"size_vram\": 3374076395,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    3.8 GB    10%/90% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"3339 MiB, 15360 MiB, 8 %\",\n \"runs\": [\n  {\n   \"write_tps\": 3.36,\n   \"read_tps\": 87.4,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 38.37\n  },\n  {\n   \"write_tps\": 3.42,\n   \"read_tps\": 86.8,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 37.76\n  }\n ],\n \"write_tps\": 3.39\n}",
+  "camera": false,
+  "at": "2026-12-30T14:03:53Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 20
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 3761567169,
+     "size_vram": 3374076395,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    3.8 GB    10%/90% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "3339 MiB, 15360 MiB, 8 %",
+   "runs": [
+    {
+     "write_tps": 3.36,
+     "read_tps": 87.4,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 38.37
+    },
+    {
+     "write_tps": 3.42,
+     "read_tps": 86.8,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 37.76
+    }
+   ],
+   "write_tps": 3.39
+  }
+ },
+ "sweep.24": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 24}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 24\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5626994359,\n   \"size_vram\": 3948276613,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    30%/70% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"3887 MiB, 15360 MiB, 12 %\",\n \"runs\": [\n  {\n   \"write_tps\": 4.61,\n   \"read_tps\": 118.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 27.98\n  },\n  {\n   \"write_tps\": 4.58,\n   \"read_tps\": 117.6,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 28.14\n  }\n ],\n \"write_tps\": 4.6\n}",
+  "camera": false,
+  "at": "2026-12-30T14:05:00Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 24
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5626994359,
+     "size_vram": 3948276613,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    30%/70% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "3887 MiB, 15360 MiB, 12 %",
+   "runs": [
+    {
+     "write_tps": 4.61,
+     "read_tps": 118.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 27.98
+    },
+    {
+     "write_tps": 4.58,
+     "read_tps": 117.6,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 28.14
+    }
+   ],
+   "write_tps": 4.6
+  }
+ },
+ "sweep.26": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 26}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 26\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5626994358,\n   \"size_vram\": 4227260743,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    25%/75% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"4153 MiB, 15360 MiB, 13 %\",\n \"runs\": [\n  {\n   \"write_tps\": 5.62,\n   \"read_tps\": 143.4,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 22.94\n  },\n  {\n   \"write_tps\": 5.73,\n   \"read_tps\": 125.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 22.53\n  }\n ],\n \"write_tps\": 5.68\n}",
+  "camera": false,
+  "at": "2026-12-30T14:05:56Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 26
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5626994358,
+     "size_vram": 4227260743,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    25%/75% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "4153 MiB, 15360 MiB, 13 %",
+   "runs": [
+    {
+     "write_tps": 5.62,
+     "read_tps": 143.4,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 22.94
+    },
+    {
+     "write_tps": 5.73,
+     "read_tps": 125.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 22.53
+    }
+   ],
+   "write_tps": 5.68
+  }
+ },
+ "sweep.28": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 28}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 28\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5626983872,\n   \"size_vram\": 4522466344,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    20%/80% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"4435 MiB, 15360 MiB, 14 %\",\n \"runs\": [\n  {\n   \"write_tps\": 7.44,\n   \"read_tps\": 188.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 17.35\n  },\n  {\n   \"write_tps\": 7.41,\n   \"read_tps\": 179.6,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 17.41\n  }\n ],\n \"write_tps\": 7.43\n}",
+  "camera": false,
+  "at": "2026-12-30T14:06:41Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 28
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5626983872,
+     "size_vram": 4522466344,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    20%/80% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "4435 MiB, 15360 MiB, 14 %",
+   "runs": [
+    {
+     "write_tps": 7.44,
+     "read_tps": 188.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 17.35
+    },
+    {
+     "write_tps": 7.41,
+     "read_tps": 179.6,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 17.41
+    }
+   ],
+   "write_tps": 7.43
+  }
+ },
+ "sweep.29": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 29}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 29\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5626983873,\n   \"size_vram\": 4661958410,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    17%/83% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"4567 MiB, 15360 MiB, 28 %\",\n \"runs\": [\n  {\n   \"write_tps\": 8.64,\n   \"read_tps\": 212.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 14.93\n  },\n  {\n   \"write_tps\": 8.6,\n   \"read_tps\": 215.9,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 15.0\n  }\n ],\n \"write_tps\": 8.62\n}",
+  "camera": false,
+  "at": "2026-12-30T14:07:20Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 29
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5626983873,
+     "size_vram": 4661958410,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    17%/83% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "4567 MiB, 15360 MiB, 28 %",
+   "runs": [
+    {
+     "write_tps": 8.64,
+     "read_tps": 212.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 14.93
+    },
+    {
+     "write_tps": 8.6,
+     "read_tps": 215.9,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 15.0
+    }
+   ],
+   "write_tps": 8.62
+  }
+ },
+ "sweep.30": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 30}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 30\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5626983873,\n   \"size_vram\": 4817671946,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    14%/86% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"4715 MiB, 15360 MiB, 28 %\",\n \"runs\": [\n  {\n   \"write_tps\": 10.67,\n   \"read_tps\": 216.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 12.11\n  },\n  {\n   \"write_tps\": 10.78,\n   \"read_tps\": 196.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 12.01\n  }\n ],\n \"write_tps\": 10.72\n}",
+  "camera": false,
+  "at": "2026-12-30T14:07:52Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 30
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5626983873,
+     "size_vram": 4817671946,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    14%/86% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "4715 MiB, 15360 MiB, 28 %",
+   "runs": [
+    {
+     "write_tps": 10.67,
+     "read_tps": 216.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 12.11
+    },
+    {
+     "write_tps": 10.78,
+     "read_tps": 196.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 12.01
+    }
+   ],
+   "write_tps": 10.72
+  }
+ },
+ "sweep.31": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 31}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 31\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5626983873,\n   \"size_vram\": 4973385482,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    12%/88% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"4865 MiB, 15360 MiB, 38 %\",\n \"runs\": [\n  {\n   \"write_tps\": 14.01,\n   \"read_tps\": 351.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 9.21\n  },\n  {\n   \"write_tps\": 14.62,\n   \"read_tps\": 314.8,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 8.85\n  }\n ],\n \"write_tps\": 14.31\n}",
+  "camera": false,
+  "at": "2026-12-30T14:08:18Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 31
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5626983873,
+     "size_vram": 4973385482,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    12%/88% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "4865 MiB, 15360 MiB, 38 %",
+   "runs": [
+    {
+     "write_tps": 14.01,
+     "read_tps": 351.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 9.21
+    },
+    {
+     "write_tps": 14.62,
+     "read_tps": 314.8,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 8.85
+    }
+   ],
+   "write_tps": 14.31
+  }
+ },
+ "sweep.32": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 32}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 32\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5626983873,\n   \"size_vram\": 5129099018,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR         CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    9%/91% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5013 MiB, 15360 MiB, 60 %\",\n \"runs\": [\n  {\n   \"write_tps\": 24.03,\n   \"read_tps\": 538.9,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.37\n  },\n  {\n   \"write_tps\": 22.95,\n   \"read_tps\": 581.6,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.63\n  }\n ],\n \"write_tps\": 23.49\n}",
+  "camera": false,
+  "at": "2026-12-30T14:08:36Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 32
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5626983873,
+     "size_vram": 5129099018,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR         CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    9%/91% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5013 MiB, 15360 MiB, 60 %",
+   "runs": [
+    {
+     "write_tps": 24.03,
+     "read_tps": 538.9,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.37
+    },
+    {
+     "write_tps": 22.95,
+     "read_tps": 581.6,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.63
+    }
+   ],
+   "write_tps": 23.49
+  }
+ },
+ "sweep.33": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 33}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 33\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5271715839,\n   \"size_vram\": 5271715839,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5149 MiB, 15360 MiB, 97 %\",\n \"runs\": [\n  {\n   \"write_tps\": 27.17,\n   \"read_tps\": 1093.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.74\n  },\n  {\n   \"write_tps\": 27.73,\n   \"read_tps\": 846.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.66\n  }\n ],\n \"write_tps\": 27.45\n}",
+  "camera": false,
+  "at": "2026-12-30T14:08:51Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 33
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5271715839,
+     "size_vram": 5271715839,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5149 MiB, 15360 MiB, 97 %",
+   "runs": [
+    {
+     "write_tps": 27.17,
+     "read_tps": 1093.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.74
+    },
+    {
+     "write_tps": 27.73,
+     "read_tps": 846.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.66
+    }
+   ],
+   "write_tps": 27.45
+  }
+ },
+ "big.gpt-oss:20b": {
+  "cmd": "measure gpt-oss:20b {}",
+  "out": "{\n \"model\": \"gpt-oss:20b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"gpt-oss:20b\",\n   \"size\": 12733718199,\n   \"size_vram\": 12733718199,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngpt-oss:20b    f38aa0c53da5    12 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"12421 MiB, 15360 MiB, 93 %\",\n \"runs\": [\n  {\n   \"write_tps\": 37.66,\n   \"read_tps\": 1275.8,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.47\n  },\n  {\n   \"write_tps\": 37.0,\n   \"read_tps\": 1087.9,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.54\n  }\n ],\n \"write_tps\": 37.33\n}",
+  "camera": false,
+  "at": "2026-12-30T14:12:30Z",
+  "data": {
+   "model": "gpt-oss:20b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "gpt-oss:20b",
+     "size": 12733718199,
+     "size_vram": 12733718199,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngpt-oss:20b    f38aa0c53da5    12 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "12421 MiB, 15360 MiB, 93 %",
+   "runs": [
+    {
+     "write_tps": 37.66,
+     "read_tps": 1275.8,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.47
+    },
+    {
+     "write_tps": 37.0,
+     "read_tps": 1087.9,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.54
+    }
+   ],
+   "write_tps": 37.33
+  }
+ },
+ "big.gpt-oss:20b.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngpt-oss:20b    f38aa0c53da5    12 GB    100% GPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:12:30Z",
+  "secs": 0.07
+ },
+ "big.gpt-oss:20b.log": {
+  "cmd": "grep -iE 'offload|layers|fit|KV|buffer size' /content/p264/serverlogs/normal.log | tail -30 | cut -c1-260",
+  "out": "llama_model_loader: - kv  25:               tokenizer.ggml.eos_token_ids arr[i32,3]       = [199999, 200002, 200012]\nllama_model_loader: - kv  26:                      tokenizer.ggml.merges arr[str,446189]  = [\"Ġ Ġ\", \"Ġ ĠĠĠ\", \"ĠĠ ĠĠ\", \"...\nllama_model_loader: - kv  27:                       tokenizer.ggml.model str              = gpt2\nllama_model_loader: - kv  28:            tokenizer.ggml.padding_token_id u32              = 199999\nllama_model_loader: - kv  29:                         tokenizer.ggml.pre str              = gpt-4o\nllama_model_loader: - kv  30:                      tokenizer.ggml.scores arr[f32,201088]  = [0.000000, 1.000000, 2.000000, 3.0000...\nllama_model_loader: - kv  31:                  tokenizer.ggml.token_type arr[i32,201088]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...\nllama_model_loader: - kv  32:                      tokenizer.ggml.tokens arr[str,201088]  = [\"!\", \"\\\"\", \"#\", \"$\", \"%\", \"&\", \"'\", ...\nprint_info: n_head_kv             = 8\nload_tensors: offloading output layer to GPU\nload_tensors: offloading 23 repeating layers to GPU\nload_tensors: offloaded 25/25 layers to GPU\nload_tensors:   CPU_Mapped model buffer size =  1104.61 MiB\nload_tensors:        CUDA0 model buffer size = 12036.68 MiB\nllama_context: kv_unified            = false\nllama_context:  CUDA_Host  output buffer size =     0.77 MiB\nllama_kv_cache_iswa: creating non-SWA KV cache, size = 4096 cells\nllama_kv_cache:      CUDA0 KV buffer size =    96.00 MiB\nllama_kv_cache: size =   96.00 MiB (  4096 cells,  12 layers,  1/1 seqs), K (f16):   48.00 MiB, V (f16):   48.00 MiB\nllama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 64\nllama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 64\nllama_kv_cache_iswa: creating     SWA KV cache, size = 768 cells\nllama_kv_cache:      CUDA0 KV buffer size =    18.00 MiB\nllama_kv_cache: size =   18.00 MiB (   768 cells,  12 layers,  1/1 seqs), K (f16):    9.00 MiB, V (f16):    9.00 MiB\nllama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 64\nllama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 64\nsched_reserve:      CUDA0 compute buffer size =    89.14 MiB\nsched_reserve:  CUDA_Host compute buffer size =    32.90 MiB\ncmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting\nsrv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'",
+  "camera": false,
+  "at": "2026-12-30T14:12:30Z",
+  "code": 0
+ },
+ "big.gemma4:26b": {
+  "cmd": "measure gemma4:26b {}",
+  "out": "{\n \"model\": \"gemma4:26b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"gemma4:26b\",\n   \"size\": 1617208276,\n   \"size_vram\": 1288301443,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\ngemma4:26b    001e5dafc3c7    1.6 GB    20%/80% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"14065 MiB, 15360 MiB, 1 %\",\n \"runs\": [\n  {\n   \"write_tps\": 7.32,\n   \"read_tps\": 91.1,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 17.82\n  },\n  {\n   \"write_tps\": 9.42,\n   \"read_tps\": 83.1,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 13.99\n  }\n ],\n \"write_tps\": 8.37\n}",
+  "camera": false,
+  "at": "2026-12-30T14:16:42Z",
+  "data": {
+   "model": "gemma4:26b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "gemma4:26b",
+     "size": 1617208276,
+     "size_vram": 1288301443,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \ngemma4:26b    001e5dafc3c7    1.6 GB    20%/80% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "14065 MiB, 15360 MiB, 1 %",
+   "runs": [
+    {
+     "write_tps": 7.32,
+     "read_tps": 91.1,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 17.82
+    },
+    {
+     "write_tps": 9.42,
+     "read_tps": 83.1,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 13.99
+    }
+   ],
+   "write_tps": 8.37
+  }
+ },
+ "big.gemma4:26b.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME          ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \ngemma4:26b    001e5dafc3c7    1.6 GB    20%/80% CPU/GPU    4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:16:42Z",
+  "secs": 0.04
+ },
+ "big.gemma4:26b.log": {
+  "cmd": "grep -iE 'offload|layers|fit|KV|buffer size' /content/p264/serverlogs/normal.log | tail -30 | cut -c1-260",
+  "out": "load_tensors: offloading 3 repeating layers to GPU\nload_tensors: offloaded 5/5 layers to GPU\nload_tensors:   CPU_Mapped model buffer size =   272.00 MiB\nload_tensors:        CUDA0 model buffer size =   425.34 MiB\nllama_context: kv_unified            = false\nllama_context:  CUDA_Host  output buffer size =     1.00 MiB\nllama_kv_cache_iswa: creating non-SWA KV cache, size = 4096 cells\nllama_kv_cache: layer   3: sharing with layer 29. k = 0x7d8dd6000000, v = 0x7d8dd6800000\nllama_kv_cache: size =   16.00 MiB (  4096 cells,   1 layers,  1/1 seqs), K (f16):    8.00 MiB, V (f16):    8.00 MiB\nllama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 512\nllama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 512\nllama_kv_cache_iswa: creating     SWA KV cache, size = 1536 cells\nllama_kv_cache: layer   0: sharing with layer 28. k = 0x7d8dd0000000, v = 0x7d8dd0600000\nllama_kv_cache: layer   1: sharing with layer 28. k = 0x7d8dd0000000, v = 0x7d8dd0600000\nllama_kv_cache: layer   2: sharing with layer 28. k = 0x7d8dd0000000, v = 0x7d8dd0600000\nllama_kv_cache: size =   36.00 MiB (  1536 cells,   3 layers,  1/1 seqs), K (f16):   18.00 MiB, V (f16):   18.00 MiB\nllama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 256\nllama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 256\nsched_reserve:      CUDA0 compute buffer size =   316.52 MiB\nsched_reserve:  CUDA_Host compute buffer size =    33.03 MiB\nmtmd_model_loader: n_kv:         28\nmtmd_context:      CUDA0 compute buffer size =   175.76 MiB\nmtmd_context:        CPU compute buffer size =     7.64 MiB\nreserve_output:      CUDA0 output buffer size =    11.00 MiB\nsrv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\nspec common_specu: - gpu_layers=-1, cache_k=f16, cache_v=f16, ctx_tgt=yes, ctx_dft=yes, devices=[default]\nsched_reserve:      CUDA0 compute buffer size =   316.52 MiB\nsched_reserve:  CUDA_Host compute buffer size =    33.03 MiB\nsched_reserve:      CUDA0 compute buffer size =   316.52 MiB\nsched_reserve:  CUDA_Host compute buffer size =    33.03 MiB",
+  "camera": false,
+  "at": "2026-12-30T14:16:42Z",
+  "code": 0
+ },
+ "next.gemma4:12b": {
+  "cmd": "measure gemma4:12b {}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1183936674,\n   \"size_vram\": 1183936674,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.2 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"8625 MiB, 15360 MiB, 85 %\",\n \"runs\": [\n  {\n   \"write_tps\": 23.55,\n   \"read_tps\": 235.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.57\n  },\n  {\n   \"write_tps\": 22.25,\n   \"read_tps\": 223.1,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.94\n  }\n ],\n \"write_tps\": 22.9\n}",
+  "camera": false,
+  "at": "2026-12-30T14:17:43Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1183936674,
+     "size_vram": 1183936674,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.2 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "8625 MiB, 15360 MiB, 85 %",
+   "runs": [
+    {
+     "write_tps": 23.55,
+     "read_tps": 235.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.57
+    },
+    {
+     "write_tps": 22.25,
+     "read_tps": 223.1,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.94
+    }
+   ],
+   "write_tps": 22.9
+  }
+ },
+ "next.gemma4:12b.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.2 GB    100% GPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:17:43Z",
+  "secs": 0.07
+ },
+ "ctx.llama3.1:8b.4096": {
+  "cmd": "measure llama3.1:8b {\"num_ctx\": 4096}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_ctx\": 4096\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5271715839,\n   \"size_vram\": 5271715839,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5149 MiB, 15360 MiB, 86 %\",\n \"runs\": [\n  {\n   \"write_tps\": 28.74,\n   \"read_tps\": 1079.8,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.48\n  },\n  {\n   \"write_tps\": 27.23,\n   \"read_tps\": 916.8,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.74\n  }\n ],\n \"write_tps\": 27.98\n}",
+  "camera": false,
+  "at": "2026-12-30T14:18:30Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_ctx": 4096
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5271715839,
+     "size_vram": 5271715839,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5149 MiB, 15360 MiB, 86 %",
+   "runs": [
+    {
+     "write_tps": 28.74,
+     "read_tps": 1079.8,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.48
+    },
+    {
+     "write_tps": 27.23,
+     "read_tps": 916.8,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.74
+    }
+   ],
+   "write_tps": 27.98
+  }
+ },
+ "ctx.llama3.1:8b.8192": {
+  "cmd": "measure llama3.1:8b {\"num_ctx\": 8192}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_ctx\": 8192\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5934426357,\n   \"size_vram\": 5934426357,\n   \"context_length\": 8192\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.9 GB    100% GPU     8192       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5781 MiB, 15360 MiB, 95 %\",\n \"runs\": [\n  {\n   \"write_tps\": 25.86,\n   \"read_tps\": 1097.1,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.97\n  },\n  {\n   \"write_tps\": 24.83,\n   \"read_tps\": 889.7,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.2\n  }\n ],\n \"write_tps\": 25.34\n}",
+  "camera": false,
+  "at": "2026-12-30T14:18:46Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_ctx": 8192
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5934426357,
+     "size_vram": 5934426357,
+     "context_length": 8192
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.9 GB    100% GPU     8192       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5781 MiB, 15360 MiB, 95 %",
+   "runs": [
+    {
+     "write_tps": 25.86,
+     "read_tps": 1097.1,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.97
+    },
+    {
+     "write_tps": 24.83,
+     "read_tps": 889.7,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.2
+    }
+   ],
+   "write_tps": 25.34
+  }
+ },
+ "ctx.llama3.1:8b.16384": {
+  "cmd": "measure llama3.1:8b {\"num_ctx\": 16384}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_ctx\": 16384\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 7024945397,\n   \"size_vram\": 7024945397,\n   \"context_length\": 16384\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    7.0 GB    100% GPU     16384      llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"6821 MiB, 15360 MiB, 86 %\",\n \"runs\": [\n  {\n   \"write_tps\": 25.01,\n   \"read_tps\": 1041.9,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.14\n  },\n  {\n   \"write_tps\": 25.64,\n   \"read_tps\": 828.4,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.04\n  }\n ],\n \"write_tps\": 25.33\n}",
+  "camera": false,
+  "at": "2026-12-30T14:19:03Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_ctx": 16384
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 7024945397,
+     "size_vram": 7024945397,
+     "context_length": 16384
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    7.0 GB    100% GPU     16384      llamacpp    9 minutes from now    \n",
+   "vram_loaded": "6821 MiB, 15360 MiB, 86 %",
+   "runs": [
+    {
+     "write_tps": 25.01,
+     "read_tps": 1041.9,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.14
+    },
+    {
+     "write_tps": 25.64,
+     "read_tps": 828.4,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.04
+    }
+   ],
+   "write_tps": 25.33
+  }
+ },
+ "ctx.llama3.1:8b.32768": {
+  "cmd": "measure llama3.1:8b {\"num_ctx\": 32768}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_ctx\": 32768\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 9205983477,\n   \"size_vram\": 9205983477,\n   \"context_length\": 32768\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    9.2 GB    100% GPU     32768      llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"8901 MiB, 15360 MiB, 95 %\",\n \"runs\": [\n  {\n   \"write_tps\": 28.49,\n   \"read_tps\": 1107.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.52\n  },\n  {\n   \"write_tps\": 28.41,\n   \"read_tps\": 895.4,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.54\n  }\n ],\n \"write_tps\": 28.45\n}",
+  "camera": false,
+  "at": "2026-12-30T14:19:19Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_ctx": 32768
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 9205983477,
+     "size_vram": 9205983477,
+     "context_length": 32768
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    9.2 GB    100% GPU     32768      llamacpp    9 minutes from now    \n",
+   "vram_loaded": "8901 MiB, 15360 MiB, 95 %",
+   "runs": [
+    {
+     "write_tps": 28.49,
+     "read_tps": 1107.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.52
+    },
+    {
+     "write_tps": 28.41,
+     "read_tps": 895.4,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.54
+    }
+   ],
+   "write_tps": 28.45
+  }
+ },
+ "ctx.llama3.1:8b.65536": {
+  "cmd": "measure llama3.1:8b {\"num_ctx\": 65536}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_ctx\": 65536\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 13387694079,\n   \"size_vram\": 13387694079,\n   \"context_length\": 65536\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    13 GB    100% GPU     65536      llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"12889 MiB, 15360 MiB, 74 %\",\n \"runs\": [\n  {\n   \"write_tps\": 29.48,\n   \"read_tps\": 1067.3,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.37\n  },\n  {\n   \"write_tps\": 29.02,\n   \"read_tps\": 882.6,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.45\n  }\n ],\n \"write_tps\": 29.25\n}",
+  "camera": false,
+  "at": "2026-12-30T14:19:34Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_ctx": 65536
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 13387694079,
+     "size_vram": 13387694079,
+     "context_length": 65536
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    13 GB    100% GPU     65536      llamacpp    9 minutes from now    \n",
+   "vram_loaded": "12889 MiB, 15360 MiB, 74 %",
+   "runs": [
+    {
+     "write_tps": 29.48,
+     "read_tps": 1067.3,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.37
+    },
+    {
+     "write_tps": 29.02,
+     "read_tps": 882.6,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.45
+    }
+   ],
+   "write_tps": 29.25
+  }
+ },
+ "ctx.llama3.1:8b.98304": {
+  "cmd": "measure llama3.1:8b {\"num_ctx\": 98304}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_ctx\": 98304\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 18680192694,\n   \"size_vram\": 14482858311,\n   \"context_length\": 98304\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    18 GB    22%/78% CPU/GPU    98304      llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"13933 MiB, 15360 MiB, 13 %\",\n \"runs\": [\n  {\n   \"write_tps\": 5.76,\n   \"read_tps\": 118.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 22.42\n  },\n  {\n   \"write_tps\": 5.6,\n   \"read_tps\": 143.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 23.03\n  }\n ],\n \"write_tps\": 5.68\n}",
+  "camera": false,
+  "at": "2026-12-30T14:20:34Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_ctx": 98304
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 18680192694,
+     "size_vram": 14482858311,
+     "context_length": 98304
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    18 GB    22%/78% CPU/GPU    98304      llamacpp    9 minutes from now    \n",
+   "vram_loaded": "13933 MiB, 15360 MiB, 13 %",
+   "runs": [
+    {
+     "write_tps": 5.76,
+     "read_tps": 118.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 22.42
+    },
+    {
+     "write_tps": 5.6,
+     "read_tps": 143.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 23.03
+    }
+   ],
+   "write_tps": 5.68
+  }
+ },
+ "ctx.llama3.1:8b.131072": {
+  "cmd": "measure llama3.1:8b {\"num_ctx\": 131072}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_ctx\": 131072\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 21378168257,\n   \"size_vram\": 14099436011,\n   \"context_length\": 131072\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    21 GB    34%/66% CPU/GPU    131072     llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"13567 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 3.33,\n   \"read_tps\": 84.6,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 38.78\n  },\n  {\n   \"write_tps\": 3.35,\n   \"read_tps\": 73.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 38.52\n  }\n ],\n \"write_tps\": 3.34\n}",
+  "camera": false,
+  "at": "2026-12-30T14:22:21Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_ctx": 131072
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 21378168257,
+     "size_vram": 14099436011,
+     "context_length": 131072
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    21 GB    34%/66% CPU/GPU    131072     llamacpp    9 minutes from now    \n",
+   "vram_loaded": "13567 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 3.33,
+     "read_tps": 84.6,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 38.78
+    },
+    {
+     "write_tps": 3.35,
+     "read_tps": 73.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 38.52
+    }
+   ],
+   "write_tps": 3.34
+  }
+ },
+ "ctx.llama3.1:8b.262144": {
+  "cmd": "measure llama3.1:8b {\"num_ctx\": 262144}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_ctx\": 262144\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 21378168257,\n   \"size_vram\": 14099436011,\n   \"context_length\": 131072\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    21 GB    34%/66% CPU/GPU    131072     llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"13567 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 3.24,\n   \"read_tps\": 83.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 39.77\n  },\n  {\n   \"write_tps\": 3.26,\n   \"read_tps\": 81.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 39.61\n  }\n ],\n \"write_tps\": 3.25\n}",
+  "camera": false,
+  "at": "2026-12-30T14:24:22Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_ctx": 262144
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 21378168257,
+     "size_vram": 14099436011,
+     "context_length": 131072
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    21 GB    34%/66% CPU/GPU    131072     llamacpp    9 minutes from now    \n",
+   "vram_loaded": "13567 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 3.24,
+     "read_tps": 83.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 39.77
+    },
+    {
+     "write_tps": 3.26,
+     "read_tps": 81.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 39.61
+    }
+   ],
+   "write_tps": 3.25
+  }
+ },
+ "ctx.gemma4:12b.4096": {
+  "cmd": "measure gemma4:12b {\"num_ctx\": 4096}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {\n  \"num_ctx\": 4096\n },\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1183936674,\n   \"size_vram\": 1183936674,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.2 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"8625 MiB, 15360 MiB, 65 %\",\n \"runs\": [\n  {\n   \"write_tps\": 22.92,\n   \"read_tps\": 239.7,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.72\n  },\n  {\n   \"write_tps\": 21.63,\n   \"read_tps\": 227.4,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 6.1\n  }\n ],\n \"write_tps\": 22.27\n}",
+  "camera": false,
+  "at": "2026-12-30T14:25:23Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {
+    "num_ctx": 4096
+   },
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1183936674,
+     "size_vram": 1183936674,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.2 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "8625 MiB, 15360 MiB, 65 %",
+   "runs": [
+    {
+     "write_tps": 22.92,
+     "read_tps": 239.7,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.72
+    },
+    {
+     "write_tps": 21.63,
+     "read_tps": 227.4,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 6.1
+    }
+   ],
+   "write_tps": 22.27
+  }
+ },
+ "ctx.gemma4:12b.8192": {
+  "cmd": "measure gemma4:12b {\"num_ctx\": 8192}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {\n  \"num_ctx\": 8192\n },\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1484898958,\n   \"size_vram\": 1484898958,\n   \"context_length\": 8192\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.5 GB    100% GPU     8192       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"8975 MiB, 15360 MiB, 55 %\",\n \"runs\": [\n  {\n   \"write_tps\": 25.58,\n   \"read_tps\": 250.6,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.13\n  },\n  {\n   \"write_tps\": 24.4,\n   \"read_tps\": 224.8,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.43\n  }\n ],\n \"write_tps\": 24.99\n}",
+  "camera": false,
+  "at": "2026-12-30T14:26:10Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {
+    "num_ctx": 8192
+   },
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1484898958,
+     "size_vram": 1484898958,
+     "context_length": 8192
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.5 GB    100% GPU     8192       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "8975 MiB, 15360 MiB, 55 %",
+   "runs": [
+    {
+     "write_tps": 25.58,
+     "read_tps": 250.6,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.13
+    },
+    {
+     "write_tps": 24.4,
+     "read_tps": 224.8,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.43
+    }
+   ],
+   "write_tps": 24.99
+  }
+ },
+ "ctx.gemma4:12b.16384": {
+  "cmd": "measure gemma4:12b {\"num_ctx\": 16384}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {\n  \"num_ctx\": 16384\n },\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1501676174,\n   \"size_vram\": 1501676174,\n   \"context_length\": 16384\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.5 GB    100% GPU     16384      llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"9119 MiB, 15360 MiB, 86 %\",\n \"runs\": [\n  {\n   \"write_tps\": 23.38,\n   \"read_tps\": 234.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.61\n  },\n  {\n   \"write_tps\": 21.98,\n   \"read_tps\": 217.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 6.0\n  }\n ],\n \"write_tps\": 22.68\n}",
+  "camera": false,
+  "at": "2026-12-30T14:26:57Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {
+    "num_ctx": 16384
+   },
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1501676174,
+     "size_vram": 1501676174,
+     "context_length": 16384
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.5 GB    100% GPU     16384      llamacpp    9 minutes from now    \n",
+   "vram_loaded": "9119 MiB, 15360 MiB, 86 %",
+   "runs": [
+    {
+     "write_tps": 23.38,
+     "read_tps": 234.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.61
+    },
+    {
+     "write_tps": 21.98,
+     "read_tps": 217.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 6.0
+    }
+   ],
+   "write_tps": 22.68
+  }
+ },
+ "ctx.gemma4:12b.32768": {
+  "cmd": "measure gemma4:12b {\"num_ctx\": 32768}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {\n  \"num_ctx\": 32768\n },\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1535230606,\n   \"size_vram\": 1535230606,\n   \"context_length\": 32768\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.5 GB    100% GPU     32768      llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"9407 MiB, 15360 MiB, 70 %\",\n \"runs\": [\n  {\n   \"write_tps\": 25.58,\n   \"read_tps\": 252.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.13\n  },\n  {\n   \"write_tps\": 24.3,\n   \"read_tps\": 223.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.46\n  }\n ],\n \"write_tps\": 24.94\n}",
+  "camera": false,
+  "at": "2026-12-30T14:27:44Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {
+    "num_ctx": 32768
+   },
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1535230606,
+     "size_vram": 1535230606,
+     "context_length": 32768
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.5 GB    100% GPU     32768      llamacpp    9 minutes from now    \n",
+   "vram_loaded": "9407 MiB, 15360 MiB, 70 %",
+   "runs": [
+    {
+     "write_tps": 25.58,
+     "read_tps": 252.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.13
+    },
+    {
+     "write_tps": 24.3,
+     "read_tps": 223.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.46
+    }
+   ],
+   "write_tps": 24.94
+  }
+ },
+ "ctx.gemma4:12b.65536": {
+  "cmd": "measure gemma4:12b {\"num_ctx\": 65536}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {\n  \"num_ctx\": 65536\n },\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1602339470,\n   \"size_vram\": 1602339470,\n   \"context_length\": 65536\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.6 GB    100% GPU     65536      llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"9983 MiB, 15360 MiB, 6 %\",\n \"runs\": [\n  {\n   \"write_tps\": 23.51,\n   \"read_tps\": 232.9,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.58\n  },\n  {\n   \"write_tps\": 22.2,\n   \"read_tps\": 215.1,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.97\n  }\n ],\n \"write_tps\": 22.86\n}",
+  "camera": false,
+  "at": "2026-12-30T14:28:27Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {
+    "num_ctx": 65536
+   },
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1602339470,
+     "size_vram": 1602339470,
+     "context_length": 65536
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.6 GB    100% GPU     65536      llamacpp    9 minutes from now    \n",
+   "vram_loaded": "9983 MiB, 15360 MiB, 6 %",
+   "runs": [
+    {
+     "write_tps": 23.51,
+     "read_tps": 232.9,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.58
+    },
+    {
+     "write_tps": 22.2,
+     "read_tps": 215.1,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.97
+    }
+   ],
+   "write_tps": 22.86
+  }
+ },
+ "ctx.gemma4:12b.98304": {
+  "cmd": "measure gemma4:12b {\"num_ctx\": 98304}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {\n  \"num_ctx\": 98304\n },\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1280405666,\n   \"size_vram\": 1280405666,\n   \"context_length\": 98304\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.3 GB    100% GPU     98304      llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"10189 MiB, 15360 MiB, 82 %\",\n \"runs\": [\n  {\n   \"write_tps\": 25.43,\n   \"read_tps\": 248.9,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.16\n  },\n  {\n   \"write_tps\": 24.21,\n   \"read_tps\": 223.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.48\n  }\n ],\n \"write_tps\": 24.82\n}",
+  "camera": false,
+  "at": "2026-12-30T14:29:09Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {
+    "num_ctx": 98304
+   },
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1280405666,
+     "size_vram": 1280405666,
+     "context_length": 98304
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.3 GB    100% GPU     98304      llamacpp    9 minutes from now    \n",
+   "vram_loaded": "10189 MiB, 15360 MiB, 82 %",
+   "runs": [
+    {
+     "write_tps": 25.43,
+     "read_tps": 248.9,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.16
+    },
+    {
+     "write_tps": 24.21,
+     "read_tps": 223.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.48
+    }
+   ],
+   "write_tps": 24.82
+  }
+ },
+ "ctx.gemma4:12b.131072": {
+  "cmd": "measure gemma4:12b {\"num_ctx\": 131072}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {\n  \"num_ctx\": 131072\n },\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1313960098,\n   \"size_vram\": 1313960098,\n   \"context_length\": 131072\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.3 GB    100% GPU     131072     llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"10731 MiB, 15360 MiB, 48 %\",\n \"runs\": [\n  {\n   \"write_tps\": 23.22,\n   \"read_tps\": 230.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.65\n  },\n  {\n   \"write_tps\": 21.84,\n   \"read_tps\": 211.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 6.05\n  }\n ],\n \"write_tps\": 22.53\n}",
+  "camera": false,
+  "at": "2026-12-30T14:30:01Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {
+    "num_ctx": 131072
+   },
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1313960098,
+     "size_vram": 1313960098,
+     "context_length": 131072
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.3 GB    100% GPU     131072     llamacpp    9 minutes from now    \n",
+   "vram_loaded": "10731 MiB, 15360 MiB, 48 %",
+   "runs": [
+    {
+     "write_tps": 23.22,
+     "read_tps": 230.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.65
+    },
+    {
+     "write_tps": 21.84,
+     "read_tps": 211.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 6.05
+    }
+   ],
+   "write_tps": 22.53
+  }
+ },
+ "ctx.gemma4:12b.262144": {
+  "cmd": "measure gemma4:12b {\"num_ctx\": 262144}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {\n  \"num_ctx\": 262144\n },\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1448177826,\n   \"size_vram\": 1448177826,\n   \"context_length\": 262144\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.4 GB    100% GPU     262144     llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"12907 MiB, 15360 MiB, 77 %\",\n \"runs\": [\n  {\n   \"write_tps\": 25.6,\n   \"read_tps\": 246.3,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.13\n  },\n  {\n   \"write_tps\": 24.55,\n   \"read_tps\": 221.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.4\n  }\n ],\n \"write_tps\": 25.08\n}",
+  "camera": false,
+  "at": "2026-12-30T14:30:40Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {
+    "num_ctx": 262144
+   },
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1448177826,
+     "size_vram": 1448177826,
+     "context_length": 262144
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.4 GB    100% GPU     262144     llamacpp    9 minutes from now    \n",
+   "vram_loaded": "12907 MiB, 15360 MiB, 77 %",
+   "runs": [
+    {
+     "write_tps": 25.6,
+     "read_tps": 246.3,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.13
+    },
+    {
+     "write_tps": 24.55,
+     "read_tps": 221.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.4
+    }
+   ],
+   "write_tps": 25.08
+  }
+ },
+ "serve.kv_q8": {
+  "cmd": "ollama serve   # OLLAMA_KV_CACHE_TYPE=q8_0 OLLAMA_FLASH_ATTENTION=1",
+  "out": "time=2026-12-30T14:30:40.382Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:30:46.374Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=CUDA compute=7.5 name=CUDA0 description=\"Tesla T4\" libdirs=ollama,cuda_v13 driver=13.0 pci_id=0000:00:04.0 type=discrete total=\"14.6 GiB\" available=\"14.5 GiB\"\ntime=2026-12-30T14:30:46.374Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"14.6 GiB\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:30:47Z"
+ },
+ "kv.llama3.1:8b.65536": {
+  "cmd": "measure llama3.1:8b {\"num_ctx\": 65536}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_ctx\": 65536\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 9544212152,\n   \"size_vram\": 9544212152,\n   \"context_length\": 65536\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    9.5 GB    100% GPU     65536      llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"9229 MiB, 15360 MiB, 61 %\",\n \"runs\": [\n  {\n   \"write_tps\": 26.33,\n   \"read_tps\": 956.7,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.89\n  },\n  {\n   \"write_tps\": 24.96,\n   \"read_tps\": 700.7,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.17\n  }\n ],\n \"write_tps\": 25.64\n}",
+  "camera": false,
+  "at": "2026-12-30T14:31:46Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_ctx": 65536
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 9544212152,
+     "size_vram": 9544212152,
+     "context_length": 65536
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    9.5 GB    100% GPU     65536      llamacpp    9 minutes from now    \n",
+   "vram_loaded": "9229 MiB, 15360 MiB, 61 %",
+   "runs": [
+    {
+     "write_tps": 26.33,
+     "read_tps": 956.7,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.89
+    },
+    {
+     "write_tps": 24.96,
+     "read_tps": 700.7,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.17
+    }
+   ],
+   "write_tps": 25.64
+  }
+ },
+ "kv.llama3.1:8b.131072": {
+  "cmd": "measure llama3.1:8b {\"num_ctx\": 131072}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_ctx\": 131072\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 15208944760,\n   \"size_vram\": 14312517139,\n   \"context_length\": 131072\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    15 GB    6%/94% CPU/GPU    131072     llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"13775 MiB, 15360 MiB, 49 %\",\n \"runs\": [\n  {\n   \"write_tps\": 21.66,\n   \"read_tps\": 531.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.96\n  },\n  {\n   \"write_tps\": 23.25,\n   \"read_tps\": 557.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.55\n  }\n ],\n \"write_tps\": 22.45\n}",
+  "camera": false,
+  "at": "2026-12-30T14:32:07Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_ctx": 131072
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 15208944760,
+     "size_vram": 14312517139,
+     "context_length": 131072
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    15 GB    6%/94% CPU/GPU    131072     llamacpp    9 minutes from now    \n",
+   "vram_loaded": "13775 MiB, 15360 MiB, 49 %",
+   "runs": [
+    {
+     "write_tps": 21.66,
+     "read_tps": 531.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.96
+    },
+    {
+     "write_tps": 23.25,
+     "read_tps": 557.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.55
+    }
+   ],
+   "write_tps": 22.45
+  }
+ },
+ "kv.gemma4:12b.65536": {
+  "cmd": "measure gemma4:12b {\"num_ctx\": 65536}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {\n  \"num_ctx\": 65536\n },\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1334742874,\n   \"size_vram\": 1334742874,\n   \"context_length\": 65536\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.3 GB    100% GPU     65536      llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"9275 MiB, 15360 MiB, 50 %\",\n \"runs\": [\n  {\n   \"write_tps\": 24.75,\n   \"read_tps\": 251.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.3\n  },\n  {\n   \"write_tps\": 24.18,\n   \"read_tps\": 236.7,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.46\n  }\n ],\n \"write_tps\": 24.46\n}",
+  "camera": false,
+  "at": "2026-12-30T14:33:01Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {
+    "num_ctx": 65536
+   },
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1334742874,
+     "size_vram": 1334742874,
+     "context_length": 65536
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.3 GB    100% GPU     65536      llamacpp    9 minutes from now    \n",
+   "vram_loaded": "9275 MiB, 15360 MiB, 50 %",
+   "runs": [
+    {
+     "write_tps": 24.75,
+     "read_tps": 251.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.3
+    },
+    {
+     "write_tps": 24.18,
+     "read_tps": 236.7,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.46
+    }
+   ],
+   "write_tps": 24.46
+  }
+ },
+ "kv.gemma4:12b.131072": {
+  "cmd": "measure gemma4:12b {\"num_ctx\": 131072}",
+  "out": "{\n \"model\": \"gemma4:12b\",\n \"opts\": {\n  \"num_ctx\": 131072\n },\n \"ps\": [\n  {\n   \"name\": \"gemma4:12b\",\n   \"size\": 1303264622,\n   \"size_vram\": 1303264622,\n   \"context_length\": 131072\n  }\n ],\n \"ps_text\": \"NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\ngemma4:12b    6114515d63c1    1.3 GB    100% GPU     131072     llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"9789 MiB, 15360 MiB, 71 %\",\n \"runs\": [\n  {\n   \"write_tps\": 22.91,\n   \"read_tps\": 248.9,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.72\n  },\n  {\n   \"write_tps\": 21.54,\n   \"read_tps\": 231.3,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 6.1\n  }\n ],\n \"write_tps\": 22.23\n}",
+  "camera": false,
+  "at": "2026-12-30T14:33:44Z",
+  "data": {
+   "model": "gemma4:12b",
+   "opts": {
+    "num_ctx": 131072
+   },
+   "ps": [
+    {
+     "name": "gemma4:12b",
+     "size": 1303264622,
+     "size_vram": 1303264622,
+     "context_length": 131072
+    }
+   ],
+   "ps_text": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:12b    6114515d63c1    1.3 GB    100% GPU     131072     llamacpp    9 minutes from now    \n",
+   "vram_loaded": "9789 MiB, 15360 MiB, 71 %",
+   "runs": [
+    {
+     "write_tps": 22.91,
+     "read_tps": 248.9,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.72
+    },
+    {
+     "write_tps": 21.54,
+     "read_tps": 231.3,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 6.1
+    }
+   ],
+   "write_tps": 22.23
+  }
+ },
+ "hog.smi": {
+  "cmd": "you@pc:~$ nvidia-smi",
+  "out": "Wed Dec 30 14:34:02 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   72C    P0             31W /   70W |   10361MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A           25826      C   /usr/bin/python3                      10358MiB |\n+-----------------------------------------------------------------------------------------+",
+  "camera": true,
+  "at": "2026-12-30T14:34:02Z",
+  "secs": 0.16
+ },
+ "hog.free": {
+  "cmd": "you@pc:~$ nvidia-smi --query-gpu=memory.used,memory.free --format=csv",
+  "out": "memory.used [MiB], memory.free [MiB]\n10361 MiB, 4552 MiB",
+  "camera": true,
+  "at": "2026-12-30T14:34:02Z",
+  "secs": 0.03
+ },
+ "hog.with": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 3884282018,\n   \"size_vram\": 3513568460,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    3.9 GB    10%/90% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"13831 MiB, 15360 MiB, 6 %\",\n \"runs\": [\n  {\n   \"write_tps\": 3.42,\n   \"read_tps\": 88.6,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 37.68\n  },\n  {\n   \"write_tps\": 3.51,\n   \"read_tps\": 87.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 36.8\n  }\n ],\n \"write_tps\": 3.46\n}",
+  "camera": false,
+  "at": "2026-12-30T14:35:50Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 3884282018,
+     "size_vram": 3513568460,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    3.9 GB    10%/90% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "13831 MiB, 15360 MiB, 6 %",
+   "runs": [
+    {
+     "write_tps": 3.42,
+     "read_tps": 88.6,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 37.68
+    },
+    {
+     "write_tps": 3.51,
+     "read_tps": 87.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 36.8
+    }
+   ],
+   "write_tps": 3.46
+  }
+ },
+ "hog.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    3.9 GB    10%/90% CPU/GPU    4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:35:50Z",
+  "secs": 0.04
+ },
+ "hog.ps_after_close": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    3.9 GB    10%/90% CPU/GPU    4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:35:53Z",
+  "secs": 0.06
+ },
+ "hog.not_reloaded": {
+  "cmd": "the other program is closed, the model was not loaded again",
+  "out": "[{\"write_tps\": 3.47, \"read_tps\": 71.4, \"tokens\": 128, \"load_s\": 0.0, \"total_s\": 37.24}, {\"write_tps\": 3.45, \"read_tps\": 91.0, \"tokens\": 128, \"load_s\": 0.0, \"total_s\": 37.33}]",
+  "camera": false,
+  "at": "2026-12-30T14:37:07Z",
+  "data": [
+   {
+    "write_tps": 3.47,
+    "read_tps": 71.4,
+    "tokens": 128,
+    "load_s": 0.0,
+    "total_s": 37.24
+   },
+   {
+    "write_tps": 3.45,
+    "read_tps": 91.0,
+    "tokens": 128,
+    "load_s": 0.0,
+    "total_s": 37.33
+   }
+  ]
+ },
+ "hog.stop": {
+  "cmd": "you@pc:~$ ollama stop llama3.1:8b",
+  "out": "",
+  "camera": true,
+  "at": "2026-12-30T14:37:07Z",
+  "secs": 0.05
+ },
+ "hog.without": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5271715839,\n   \"size_vram\": 5271715839,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5149 MiB, 15360 MiB, 81 %\",\n \"runs\": [\n  {\n   \"write_tps\": 25.94,\n   \"read_tps\": 1061.4,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.96\n  },\n  {\n   \"write_tps\": 24.85,\n   \"read_tps\": 858.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 5.2\n  }\n ],\n \"write_tps\": 25.4\n}",
+  "camera": false,
+  "at": "2026-12-30T14:37:26Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5271715839,
+     "size_vram": 5271715839,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5149 MiB, 15360 MiB, 81 %",
+   "runs": [
+    {
+     "write_tps": 25.94,
+     "read_tps": 1061.4,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.96
+    },
+    {
+     "write_tps": 24.85,
+     "read_tps": 858.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 5.2
+    }
+   ],
+   "write_tps": 25.4
+  }
+ },
+ "hog.ps_fixed": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:37:26Z",
+  "secs": 0.04
+ },
+ "serve.hidden.cuda_-1": {
+  "cmd": "ollama serve   # CUDA_VISIBLE_DEVICES=-1",
+  "out": "time=2026-12-30T14:37:26.462Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:37:26.462Z level=WARN source=runner.go:722 msg=\"user overrode visible devices\" CUDA_VISIBLE_DEVICES=-1\ntime=2026-12-30T14:37:26.462Z level=WARN source=runner.go:726 msg=\"if GPUs are not correctly discovered, unset and try again\"\ntime=2026-12-30T14:37:27.517Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"12.7 GiB\" available=\"12.4 GiB\"\ntime=2026-12-30T14:37:27.517Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"0 B\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:37:28Z"
+ },
+ "hidden.cuda_-1": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5584516545,\n   \"size_vram\": 0,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"0 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 1.34,\n   \"read_tps\": 33.3,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 96.45\n  }\n ],\n \"write_tps\": 1.34\n}",
+  "camera": false,
+  "at": "2026-12-30T14:39:31Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5584516545,
+     "size_vram": 0,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "0 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 1.34,
+     "read_tps": 33.3,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 96.45
+    }
+   ],
+   "write_tps": 1.34
+  }
+ },
+ "hidden.cuda_-1.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:39:31Z",
+  "secs": 0.04
+ },
+ "serve.hidden.cuda_empty_id": {
+  "cmd": "ollama serve   # CUDA_VISIBLE_DEVICES=3",
+  "out": "time=2026-12-30T14:39:31.800Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:39:31.800Z level=WARN source=runner.go:722 msg=\"user overrode visible devices\" CUDA_VISIBLE_DEVICES=3\ntime=2026-12-30T14:39:31.800Z level=WARN source=runner.go:726 msg=\"if GPUs are not correctly discovered, unset and try again\"\ntime=2026-12-30T14:39:33.186Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"12.7 GiB\" available=\"12.4 GiB\"\ntime=2026-12-30T14:39:33.186Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"0 B\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:39:34Z"
+ },
+ "hidden.cuda_empty_id": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5584516545,\n   \"size_vram\": 0,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"0 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 1.35,\n   \"read_tps\": 33.9,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 95.19\n  }\n ],\n \"write_tps\": 1.35\n}",
+  "camera": false,
+  "at": "2026-12-30T14:41:33Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5584516545,
+     "size_vram": 0,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "0 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 1.35,
+     "read_tps": 33.9,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 95.19
+    }
+   ],
+   "write_tps": 1.35
+  }
+ },
+ "hidden.cuda_empty_id.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:41:33Z",
+  "secs": 0.06
+ },
+ "serve.hidden.lib_cpu": {
+  "cmd": "ollama serve   # OLLAMA_LLM_LIBRARY=cpu",
+  "out": "time=2026-12-30T14:41:34.588Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:41:34.588Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"12.7 GiB\" available=\"12.4 GiB\"\ntime=2026-12-30T14:41:34.588Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"0 B\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:41:36Z"
+ },
+ "hidden.lib_cpu": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5584516545,\n   \"size_vram\": 0,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"0 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 1.35,\n   \"read_tps\": 29.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 95.47\n  }\n ],\n \"write_tps\": 1.35\n}",
+  "camera": false,
+  "at": "2026-12-30T14:43:34Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5584516545,
+     "size_vram": 0,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "0 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 1.35,
+     "read_tps": 29.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 95.47
+    }
+   ],
+   "write_tps": 1.35
+  }
+ },
+ "hidden.lib_cpu.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:43:34Z",
+  "secs": 0.04
+ },
+ "serve.hidden.lib_cpu_avx2": {
+  "cmd": "ollama serve   # OLLAMA_LLM_LIBRARY=cpu_avx2",
+  "out": "time=2026-12-30T14:43:35.154Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:43:35.154Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"12.7 GiB\" available=\"12.4 GiB\"\ntime=2026-12-30T14:43:35.154Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"0 B\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:43:36Z"
+ },
+ "hidden.lib_cpu_avx2": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5584516545,\n   \"size_vram\": 0,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"0 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 1.35,\n   \"read_tps\": 32.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 95.78\n  }\n ],\n \"write_tps\": 1.35\n}",
+  "camera": false,
+  "at": "2026-12-30T14:45:37Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5584516545,
+     "size_vram": 0,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "0 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 1.35,
+     "read_tps": 32.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 95.78
+    }
+   ],
+   "write_tps": 1.35
+  }
+ },
+ "hidden.lib_cpu_avx2.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:45:37Z",
+  "secs": 0.04
+ },
+ "numgpu.create": {
+  "cmd": "you@pc:~$ printf 'FROM llama3.1:8b\\nPARAMETER num_gpu 0\\n' > Modelfile && ollama create mymodel -f Modelfile 2>&1 | tail -1",
+  "out": "success ",
+  "camera": true,
+  "at": "2026-12-30T14:45:43Z",
+  "secs": 0.38
+ },
+ "numgpu.show": {
+  "cmd": "you@pc:~$ ollama show mymodel --parameters",
+  "out": "num_gpu                        0\nstop                           \"<|start_header_id|>\"\nstop                           \"<|end_header_id|>\"\nstop                           \"<|eot_id|>\"",
+  "camera": true,
+  "at": "2026-12-30T14:45:43Z",
+  "secs": 0.12
+ },
+ "numgpu.run": {
+  "cmd": "measure mymodel {}",
+  "out": "{\n \"model\": \"mymodel\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"mymodel:latest\",\n   \"size\": 5584516545,\n   \"size_vram\": 0,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME              ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nmymodel:latest    593f3b9cb053    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"0 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 1.36,\n   \"read_tps\": 35.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 94.82\n  }\n ],\n \"write_tps\": 1.36\n}",
+  "camera": false,
+  "at": "2026-12-30T14:47:45Z",
+  "data": {
+   "model": "mymodel",
+   "opts": {},
+   "ps": [
+    {
+     "name": "mymodel:latest",
+     "size": 5584516545,
+     "size_vram": 0,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME              ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nmymodel:latest    593f3b9cb053    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "0 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 1.36,
+     "read_tps": 35.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 94.82
+    }
+   ],
+   "write_tps": 1.36
+  }
+ },
+ "numgpu.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME              ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nmymodel:latest    593f3b9cb053    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:47:45Z",
+  "secs": 0.04
+ },
+ "lib.before": {
+  "cmd": "du -sh /usr/local/lib/ollama/*cuda* /usr/local/lib/ollama/vulkan; du -sh /usr/local/lib/ollama",
+  "out": "1.4G\t/usr/local/lib/ollama/cuda_v12\n1.1G\t/usr/local/lib/ollama/cuda_v13\n12M\t/usr/local/lib/ollama/vulkan\n2.6G\t/usr/local/lib/ollama",
+  "camera": false,
+  "at": "2026-12-30T14:47:45Z",
+  "code": 0
+ },
+ "lib.move": {
+  "cmd": "mkdir -p /content/aside && mv /usr/local/lib/ollama/*cuda* /usr/local/lib/ollama/vulkan /content/aside/; ls /usr/local/lib/ollama | head -40",
+  "out": "CPP_HTTPLIB_LICENSE\nDLPACK_LICENSE\nFMT_LICENSE\nGO_LICENSE\nlibggml-base.so\nlibggml-base.so.1\nlibggml-base.so.1.3.0\nlibggml-cpu-alderlake.so\nlibggml-cpu-cannonlake.so\nlibggml-cpu-cascadelake.so\nlibggml-cpu-cooperlake.so\nlibggml-cpu-haswell.so\nlibggml-cpu-icelake.so\nlibggml-cpu-ivybridge.so\nlibggml-cpu-piledriver.so\nlibggml-cpu-sandybridge.so\nlibggml-cpu-sapphirerapids.so\nlibggml-cpu-skylakex.so\nlibggml-cpu-sse42.so\nlibggml-cpu-x64.so\nlibggml-cpu-zen4.so\nlibggml.so\nlibggml.so.1\nlibggml.so.1.3.0\nlibgomp.so.1\nlibgomp.so.1.0.0\nlibllama-common.so\nlibllama-common.so.1\nlibllama-common.so.1.2.0\nlibllama-quantize-impl.so\nlibllama-server-impl.so\nlibllama.so\nlibllama.so.1\nlibllama.so.1.2.0\nlibmtmd.so\nlibmtmd.so.1\nlibmtmd.so.1.2.0\nLLAMA_CPP_LICENSE\nLLAMA_CPP_VENDORS_LICENSE\nllama-quantize",
+  "camera": false,
+  "at": "2026-12-30T14:47:45Z",
+  "code": 0
+ },
+ "serve.nolib": {
+  "cmd": "ollama serve   # no settings",
+  "out": "time=2026-12-30T14:47:46.035Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:47:46.128Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"12.7 GiB\" available=\"12.4 GiB\"\ntime=2026-12-30T14:47:46.128Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"0 B\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:47:47Z"
+ },
+ "nolib": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5584516545,\n   \"size_vram\": 0,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"0 MiB, 15360 MiB, 0 %\",\n \"runs\": [\n  {\n   \"write_tps\": 1.36,\n   \"read_tps\": 28.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 94.64\n  }\n ],\n \"write_tps\": 1.36\n}",
+  "camera": false,
+  "at": "2026-12-30T14:49:45Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5584516545,
+     "size_vram": 0,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "0 MiB, 15360 MiB, 0 %",
+   "runs": [
+    {
+     "write_tps": 1.36,
+     "read_tps": 28.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 94.64
+    }
+   ],
+   "write_tps": 1.36
+  }
+ },
+ "nolib.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:49:46Z",
+  "secs": 0.04
+ },
+ "nolib.smi": {
+  "cmd": "you@pc:~$ nvidia-smi --query-gpu=name,driver_version,memory.used --format=csv",
+  "out": "name, driver_version, memory.used [MiB]\nTesla T4, 580.82.07, 0 MiB",
+  "camera": true,
+  "at": "2026-12-30T14:49:46Z",
+  "secs": 0.03
+ },
+ "lib.back": {
+  "cmd": "mv /content/aside/* /usr/local/lib/ollama/; ls /usr/local/lib/ollama | grep -i 'cuda\\|vulkan'",
+  "out": "cuda_v12\ncuda_v13\nvulkan",
+  "camera": false,
+  "at": "2026-12-30T14:49:46Z",
+  "code": 0
+ },
+ "docker.none": {
+  "cmd": "docker info",
+  "out": "Docker does not run on this machine",
+  "camera": false,
+  "at": "2026-12-30T14:49:53Z"
+ },
+ "nodev.list": {
+  "cmd": "ls -l /dev/nvidia*",
+  "out": "('/dev/nvidia-uvm', 241, 0, 438)\n('/dev/nvidia-uvm-tools', 241, 1, 438)\n('/dev/nvidia0', 195, 0, 438)\n('/dev/nvidiactl', 195, 255, 438)",
+  "camera": false,
+  "at": "2026-12-30T14:49:53Z"
+ },
+ "nodev.nvidia_smi": {
+  "cmd": "you@pc:~$ nvidia-smi",
+  "out": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+  "camera": true,
+  "at": "2026-12-30T14:49:53Z",
+  "secs": 0.01
+ },
+ "serve.nodev": {
+  "cmd": "ollama serve   # no settings",
+  "out": "time=2026-12-30T14:49:53.182Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:49:57.192Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=CUDA compute=7.5 name=CUDA0 description=\"Tesla T4\" libdirs=ollama,cuda_v13 driver=13.0 pci_id=0000:00:04.0 type=discrete total=\"14.6 GiB\" available=\"14.5 GiB\"\ntime=2026-12-30T14:49:57.192Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"14.6 GiB\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:49:58Z"
+ },
+ "nodev.speed": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5271715839,\n   \"size_vram\": 5271715839,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5149 MiB, 15360 MiB, 96 %\",\n \"runs\": [\n  {\n   \"write_tps\": 40.14,\n   \"read_tps\": 1113.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.21\n  }\n ],\n \"write_tps\": 40.14\n}",
+  "camera": false,
+  "at": "2026-12-30T14:50:09Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5271715839,
+     "size_vram": 5271715839,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5149 MiB, 15360 MiB, 96 %",
+   "runs": [
+    {
+     "write_tps": 40.14,
+     "read_tps": 1113.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.21
+    }
+   ],
+   "write_tps": 40.14
+  }
+ },
+ "nodev.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:50:09Z",
+  "secs": 0.04
+ },
+ "nodev.smi_back": {
+  "cmd": "you@pc:~$ nvidia-smi --query-gpu=name,driver_version --format=csv",
+  "out": "name, driver_version\nTesla T4, 580.82.07",
+  "camera": true,
+  "at": "2026-12-30T14:50:09Z",
+  "secs": 0.03
+ },
+ "nodev.no_restart": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5271715839,\n   \"size_vram\": 5271715839,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5149 MiB, 15360 MiB, 87 %\",\n \"runs\": [\n  {\n   \"write_tps\": 39.32,\n   \"read_tps\": 1094.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.28\n  }\n ],\n \"write_tps\": 39.32\n}",
+  "camera": false,
+  "at": "2026-12-30T14:50:18Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5271715839,
+     "size_vram": 5271715839,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5149 MiB, 15360 MiB, 87 %",
+   "runs": [
+    {
+     "write_tps": 39.32,
+     "read_tps": 1094.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.28
+    }
+   ],
+   "write_tps": 39.32
+  }
+ },
+ "nodev.no_restart.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:50:18Z",
+  "secs": 0.07
+ },
+ "nodev.restarted": {
+  "cmd": "measure llama3.1:8b {}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5271715839,\n   \"size_vram\": 5271715839,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5149 MiB, 15360 MiB, 90 %\",\n \"runs\": [\n  {\n   \"write_tps\": 38.47,\n   \"read_tps\": 1108.4,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.35\n  }\n ],\n \"write_tps\": 38.47\n}",
+  "camera": false,
+  "at": "2026-12-30T14:50:33Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5271715839,
+     "size_vram": 5271715839,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5149 MiB, 15360 MiB, 90 %",
+   "runs": [
+    {
+     "write_tps": 38.47,
+     "read_tps": 1108.4,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.35
+    }
+   ],
+   "write_tps": 38.47
+  }
+ },
+ "nodev.restarted.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T14:50:33Z",
+  "secs": 0.08
+ },
+ "serve.cast_slow": {
+  "cmd": "ollama serve   # CUDA_VISIBLE_DEVICES=-1 OLLAMA_VULKAN=0",
+  "out": "time=2026-12-30T15:06:40.901Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T15:06:40.901Z level=WARN source=runner.go:722 msg=\"user overrode visible devices\" CUDA_VISIBLE_DEVICES=-1\ntime=2026-12-30T15:06:40.901Z level=WARN source=runner.go:726 msg=\"if GPUs are not correctly discovered, unset and try again\"\ntime=2026-12-30T15:06:41.911Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"12.7 GiB\" available=\"12.4 GiB\"\ntime=2026-12-30T15:06:41.911Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"0 B\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T15:06:42Z"
+ },
+ "serve.cast_fast": {
+  "cmd": "ollama serve   # no settings",
+  "out": "time=2026-12-30T14:55:35.742Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:55:39.898Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=CUDA compute=7.5 name=CUDA0 description=\"Tesla T4\" libdirs=ollama,cuda_v13 driver=13.0 pci_id=0000:00:04.0 type=discrete total=\"14.6 GiB\" available=\"14.5 GiB\"\ntime=2026-12-30T14:55:39.898Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"14.6 GiB\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:55:40Z"
+ },
+ "serve.cast_ctx": {
+  "cmd": "ollama serve   # no settings",
+  "out": "time=2026-12-30T14:56:15.333Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:56:19.188Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=CUDA compute=7.5 name=CUDA0 description=\"Tesla T4\" libdirs=ollama,cuda_v13 driver=13.0 pci_id=0000:00:04.0 type=discrete total=\"14.6 GiB\" available=\"14.5 GiB\"\ntime=2026-12-30T14:56:19.188Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"14.6 GiB\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:56:20Z"
+ },
+ "serve.toobig": {
+  "cmd": "ollama serve   # no settings",
+  "out": "time=2026-12-30T14:57:47.358Z level=INFO source=runner.go:60 msg=\"discovering available GPUs...\"\ntime=2026-12-30T14:57:53.104Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=CUDA compute=7.5 name=CUDA0 description=\"Tesla T4\" libdirs=ollama,cuda_v13 driver=13.0 pci_id=0000:00:04.0 type=discrete total=\"14.6 GiB\" available=\"14.5 GiB\"\ntime=2026-12-30T14:57:53.104Z level=INFO source=routes.go:2649 msg=\"vram-based default context\" total_vram=\"14.6 GiB\" default_num_ctx=4096",
+  "camera": false,
+  "at": "2026-12-30T14:57:54Z"
+ },
+ "toobig.pull.mistral-small3.2:24b": {
+  "cmd": "ollama pull mistral-small3.2:24b 2>&1 | tail -1 | cut -c1-200; ollama list",
+  "out": "success \u001b[K\u001b[?25h\u001b[?2026l\nNAME                    ID              SIZE      MODIFIED               \nmistral-small3.2:24b    5a408ab55df5    15 GB     Less than a second ago    \nmymodel:latest          593f3b9cb053    4.9 GB    15 minutes ago            \ngemma4:26b              001e5dafc3c7    18 GB     About an hour ago         \ngpt-oss:20b             f38aa0c53da5    13 GB     About an hour ago         \ngemma4:12b              6114515d63c1    8.0 GB    About an hour ago         \nllama3.1:8b             46e0c10c039e    4.9 GB    About an hour ago         ",
+  "camera": false,
+  "at": "2026-12-30T15:00:51Z",
+  "code": 0
+ },
+ "toobig.mistral-small3.2:24b": {
+  "cmd": "measure mistral-small3.2:24b {}",
+  "out": "{\n \"model\": \"mistral-small3.2:24b\",\n \"opts\": {},\n \"ps\": [\n  {\n   \"name\": \"mistral-small3.2:24b\",\n   \"size\": 14203790292,\n   \"size_vram\": 13692357835,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME                    ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              \\nmistral-small3.2:24b    5a408ab55df5    14 GB    4%/96% CPU/GPU    4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"14009 MiB, 15360 MiB, 35 %\",\n \"runs\": [\n  {\n   \"write_tps\": 3.16,\n   \"read_tps\": 1545.2,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 40.87\n  },\n  {\n   \"write_tps\": 3.14,\n   \"read_tps\": 1710.6,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 41.05\n  }\n ],\n \"write_tps\": 3.15\n}",
+  "camera": false,
+  "at": "2026-12-30T15:03:20Z",
+  "data": {
+   "model": "mistral-small3.2:24b",
+   "opts": {},
+   "ps": [
+    {
+     "name": "mistral-small3.2:24b",
+     "size": 14203790292,
+     "size_vram": 13692357835,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME                    ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              \nmistral-small3.2:24b    5a408ab55df5    14 GB    4%/96% CPU/GPU    4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "14009 MiB, 15360 MiB, 35 %",
+   "runs": [
+    {
+     "write_tps": 3.16,
+     "read_tps": 1545.2,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 40.87
+    },
+    {
+     "write_tps": 3.14,
+     "read_tps": 1710.6,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 41.05
+    }
+   ],
+   "write_tps": 3.15
+  }
+ },
+ "toobig.mistral-small3.2:24b.temps": {
+  "cmd": "nvidia-smi --query-gpu=temperature.gpu,clocks.sm,power.draw,utilization.gpu --format=csv,noheader   # every second during the measurement",
+  "out": "0.0 s  49, 300 MHz, 9.96 W, 0 %\n1.1 s  49, 300 MHz, 9.86 W, 0 %\n2.1 s  49, 300 MHz, 9.76 W, 0 %\n3.2 s  50, 1005 MHz, 28.23 W, 0 %\n4.3 s  50, 1110 MHz, 28.42 W, 18 %\n5.3 s  50, 585 MHz, 27.25 W, 0 %\n6.3 s  51, 585 MHz, 27.15 W, 4 %\n7.4 s  51, 585 MHz, 27.25 W, 2 %\n8.4 s  51, 585 MHz, 27.25 W, 2 %\n9.5 s  51, 585 MHz, 27.24 W, 3 %\n10.5 s  51, 585 MHz, 27.34 W, 4 %\n11.5 s  51, 585 MHz, 27.35 W, 2 %\n12.6 s  52, 585 MHz, 27.55 W, 3 %\n13.6 s  52, 585 MHz, 27.35 W, 2 %\n14.7 s  52, 585 MHz, 27.34 W, 2 %\n15.7 s  52, 585 MHz, 27.34 W, 2 %\n16.8 s  52, 585 MHz, 27.43 W, 2 %\n17.8 s  52, 585 MHz, 27.73 W, 2 %\n18.9 s  52, 585 MHz, 27.53 W, 2 %\n19.9 s  52, 585 MHz, 27.53 W, 2 %\n20.9 s  52, 585 MHz, 27.53 W, 2 %\n22.0 s  53, 585 MHz, 27.63 W, 2 %\n23.0 s  53, 585 MHz, 27.53 W, 2 %\n24.1 s  53, 585 MHz, 27.53 W, 2 %\n25.1 s  53, 585 MHz, 27.53 W, 2 %\n26.2 s  53, 585 MHz, 27.53 W, 2 %\n27.2 s  53, 585 MHz, 27.55 W, 2 %\n28.3 s  53, 585 MHz, 27.63 W, 2 %\n29.3 s  53, 585 MHz, 27.63 W, 2 %\n30.4 s  53, 585 MHz, 27.63 W, 2 %\n31.4 s  53, 585 MHz, 27.63 W, 2 %\n32.5 s  54, 585 MHz, 27.63 W, 2 %\n33.5 s  54, 585 MHz, 27.63 W, 2 %\n34.5 s  54, 585 MHz, 27.73 W, 2 %\n35.6 s  54, 585 MHz, 27.63 W, 2 %\n36.6 s  54, 585 MHz, 27.73 W, 2 %\n37.7 s  54, 585 MHz, 27.75 W, 2 %\n38.7 s  54, 585 MHz, 27.73 W, 2 %\n39.8 s  54, 585 MHz, 27.83 W, 2 %\n40.8 s  54, 585 MHz, 27.83 W, 2 %\n41.8 s  54, 585 MHz, 27.83 W, 2 %\n42.9 s  54, 585 MHz, 27.93 W, 2 %\n44.0 s  55, 585 MHz, 27.93 W, 2 %\n45.0 s  55, 585 MHz, 28.13 W, 2 %\n46.0 s  55, 585 MHz, 27.93 W, 2 %\n47.1 s  55, 585 MHz, 27.93 W, 2 %\n48.1 s  55, 585 MHz, 27.83 W, 2 %\n49.2 s  55, 585 MHz, 27.93 W, 2 %\n50.2 s  55, 585 MHz, 28.23 W, 2 %\n51.3 s  55, 585 MHz, 27.93 W, 0 %\n52.3 s  55, 585 MHz, 27.93 W, 0 %\n53.4 s  55, 585 MHz, 27.93 W, 0 %\n54.4 s  55, 585 MHz, 28.03 W, 0 %\n55.5 s  56, 585 MHz, 27.93 W, 0 %\n56.6 s  56, 615 MHz, 28.13 W, 3 %\n57.6 s  56, 615 MHz, 28.13 W, 2 %\n58.6 s  56, 585 MHz, 28.32 W, 2 %\n59.7 s  56, 585 MHz, 28.03 W, 1 %\n60.7 s  57, 690 MHz, 34.12 W, 25 %\n61.8 s  60, 1200 MHz, 69.12 W, 100 %\n62.8 s  58, 1380 MHz, 32.06 W, 0 %\n63.9 s  57, 1380 MHz, 32.06 W, 0 %\n64.9 s  58, 1005 MHz, 28.92 W, 29 %\n65.9 s  58, 1005 MHz, 76.22 W, 0 %\n67.0 s  59, 600 MHz, 60.10 W, 21 %\n68.1 s  59, 600 MHz, 67.69 W, 0 %\n69.2 s  59, 600 MHz, 65.93 W, 0 %\n70.2 s  59, 600 MHz, 34.22 W, 40 %\n71.3 s  58, 600 MHz, 28.52 W, 36 %\n72.3 s  60, 585 MHz, 67.10 W, 0 %\n73.4 s  59, 600 MHz, 28.52 W, 39 %\n74.4 s  59, 600 MHz, 28.52 W, 39 %\n75.4 s  59, 600 MHz, 28.72 W, 0 %\n76.5 s  59, 600 MHz, 28.62 W, 10 %\n77.5 s  60, 600 MHz, 53.38 W, 17 %\n78.6 s  60, 600 MHz, 28.62 W, 39 %\n79.6 s  60, 585 MHz, 28.72 W, 37 %\n80.7 s  61, 600 MHz, 67.79 W, 40 %\n81.8 s  60, 600 MHz, 63.61 W, 24 %\n82.8 s  60, 585 MHz, 66.61 W, 0 %\n83.9 s  60, 600 MHz, 32.46 W, 39 %\n85.0 s  60, 600 MHz, 33.92 W, 39 %\n86.0 s  60, 600 MHz, 28.92 W, 40 %\n87.0 s  61, 600 MHz, 68.72 W, 1 %\n88.1 s  61, 585 MHz, 29.61 W, 26 %\n89.1 s  61, 600 MHz, 53.05 W, 39 %\n90.2 s  61, 600 MHz, 30.00 W, 39 %\n91.3 s  61, 600 MHz, 29.02 W, 39 %\n92.3 s  62, 600 MHz, 68.28 W, 7 %\n93.4 s  61, 600 MHz, 29.12 W, 22 %\n94.4 s  61, 600 MHz, 29.12 W, 0 %\n95.5 s  62, 585 MHz, 28.92 W, 14 %\n96.6 s  62, 600 MHz, 64.20 W, 24 %\n97.6 s  62, 585 MHz, 64.30 W, 24 %\n98.7 s  62, 585 MHz, 45.37 W, 4 %\n99.7 s  62, 600 MHz, 29.21 W, 38 %\n100.8 s  63, 600 MHz, 29.12 W, 39 %\n101.8 s  62, 600 MHz, 29.51 W, 40 %\n102.9 s  62, 600 MHz, 29.12 W, 19 %\n103.9 s  63, 585 MHz, 47.60 W, 13 %\n104.9 s  63, 600 MHz, 29.21 W, 39 %\n106.0 s  63, 600 MHz, 29.21 W, 39 %\n107.0 s  63, 600 MHz, 68.04 W, 5 %\n108.1 s  63, 600 MHz, 29.31 W, 18 %\n109.1 s  63, 585 MHz, 29.41 W, 3 %\n110.2 s  63, 600 MHz, 29.41 W, 35 %\n111.3 s  64, 585 MHz, 68.08 W, 28 %\n112.4 s  64, 600 MHz, 34.22 W, 7 %\n113.5 s  64, 600 MHz, 29.40 W, 7 %\n114.5 s  64, 600 MHz, 29.41 W, 2 %\n115.6 s  64, 600 MHz, 43.23 W, 39 %\n116.6 s  64, 585 MHz, 29.51 W, 40 %\n117.7 s  65, 570 MHz, 67.55 W, 9 %\n118.7 s  64, 600 MHz, 30.28 W, 21 %\n119.7 s  65, 600 MHz, 66.12 W, 20 %\n120.8 s  65, 585 MHz, 30.98 W, 40 %\n121.8 s  64, 600 MHz, 29.61 W, 40 %\n122.9 s  64, 600 MHz, 29.61 W, 3 %\n123.9 s  65, 585 MHz, 29.91 W, 40 %\n125.0 s  65, 585 MHz, 29.61 W, 0 %\n126.1 s  65, 600 MHz, 29.61 W, 15 %\n127.2 s  66, 570 MHz, 69.26 W, 35 %\n128.2 s  65, 600 MHz, 30.19 W, 40 %\n129.3 s  65, 600 MHz, 29.69 W, 22 %\n130.3 s  66, 600 MHz, 37.75 W, 6 %\n131.3 s  66, 600 MHz, 29.81 W, 40 %\n132.4 s  66, 600 MHz, 29.79 W, 40 %\n133.4 s  66, 600 MHz, 30.00 W, 40 %\n134.5 s  66, 585 MHz, 29.81 W, 7 %\n135.5 s  66, 600 MHz, 68.38 W, 28 %\n136.5 s  66, 600 MHz, 30.00 W, 40 %\n137.6 s  66, 600 MHz, 29.99 W, 41 %\n138.7 s  66, 600 MHz, 30.00 W, 8 %\n139.8 s  67, 570 MHz, 30.00 W, 24 %\n140.9 s  67, 570 MHz, 67.49 W, 24 %\n141.9 s  67, 600 MHz, 69.51 W, 38 %\n143.0 s  67, 600 MHz, 30.09 W, 40 %\n144.0 s  68, 555 MHz, 63.91 W, 17 %\n145.1 s  67, 600 MHz, 33.33 W, 12 %\n146.1 s  67, 600 MHz, 48.88 W, 10 %\n147.1 s  67, 600 MHz, 41.35 W, 40 %\n148.2 s  67, 600 MHz, 30.28 W, 40 %",
+  "camera": false,
+  "at": "2026-12-30T15:03:21Z",
+  "data": [
+   [
+    0.0,
+    "49, 300 MHz, 9.96 W, 0 %"
+   ],
+   [
+    1.1,
+    "49, 300 MHz, 9.86 W, 0 %"
+   ],
+   [
+    2.1,
+    "49, 300 MHz, 9.76 W, 0 %"
+   ],
+   [
+    3.2,
+    "50, 1005 MHz, 28.23 W, 0 %"
+   ],
+   [
+    4.3,
+    "50, 1110 MHz, 28.42 W, 18 %"
+   ],
+   [
+    5.3,
+    "50, 585 MHz, 27.25 W, 0 %"
+   ],
+   [
+    6.3,
+    "51, 585 MHz, 27.15 W, 4 %"
+   ],
+   [
+    7.4,
+    "51, 585 MHz, 27.25 W, 2 %"
+   ],
+   [
+    8.4,
+    "51, 585 MHz, 27.25 W, 2 %"
+   ],
+   [
+    9.5,
+    "51, 585 MHz, 27.24 W, 3 %"
+   ],
+   [
+    10.5,
+    "51, 585 MHz, 27.34 W, 4 %"
+   ],
+   [
+    11.5,
+    "51, 585 MHz, 27.35 W, 2 %"
+   ],
+   [
+    12.6,
+    "52, 585 MHz, 27.55 W, 3 %"
+   ],
+   [
+    13.6,
+    "52, 585 MHz, 27.35 W, 2 %"
+   ],
+   [
+    14.7,
+    "52, 585 MHz, 27.34 W, 2 %"
+   ],
+   [
+    15.7,
+    "52, 585 MHz, 27.34 W, 2 %"
+   ],
+   [
+    16.8,
+    "52, 585 MHz, 27.43 W, 2 %"
+   ],
+   [
+    17.8,
+    "52, 585 MHz, 27.73 W, 2 %"
+   ],
+   [
+    18.9,
+    "52, 585 MHz, 27.53 W, 2 %"
+   ],
+   [
+    19.9,
+    "52, 585 MHz, 27.53 W, 2 %"
+   ],
+   [
+    20.9,
+    "52, 585 MHz, 27.53 W, 2 %"
+   ],
+   [
+    22.0,
+    "53, 585 MHz, 27.63 W, 2 %"
+   ],
+   [
+    23.0,
+    "53, 585 MHz, 27.53 W, 2 %"
+   ],
+   [
+    24.1,
+    "53, 585 MHz, 27.53 W, 2 %"
+   ],
+   [
+    25.1,
+    "53, 585 MHz, 27.53 W, 2 %"
+   ],
+   [
+    26.2,
+    "53, 585 MHz, 27.53 W, 2 %"
+   ],
+   [
+    27.2,
+    "53, 585 MHz, 27.55 W, 2 %"
+   ],
+   [
+    28.3,
+    "53, 585 MHz, 27.63 W, 2 %"
+   ],
+   [
+    29.3,
+    "53, 585 MHz, 27.63 W, 2 %"
+   ],
+   [
+    30.4,
+    "53, 585 MHz, 27.63 W, 2 %"
+   ],
+   [
+    31.4,
+    "53, 585 MHz, 27.63 W, 2 %"
+   ],
+   [
+    32.5,
+    "54, 585 MHz, 27.63 W, 2 %"
+   ],
+   [
+    33.5,
+    "54, 585 MHz, 27.63 W, 2 %"
+   ],
+   [
+    34.5,
+    "54, 585 MHz, 27.73 W, 2 %"
+   ],
+   [
+    35.6,
+    "54, 585 MHz, 27.63 W, 2 %"
+   ],
+   [
+    36.6,
+    "54, 585 MHz, 27.73 W, 2 %"
+   ],
+   [
+    37.7,
+    "54, 585 MHz, 27.75 W, 2 %"
+   ],
+   [
+    38.7,
+    "54, 585 MHz, 27.73 W, 2 %"
+   ],
+   [
+    39.8,
+    "54, 585 MHz, 27.83 W, 2 %"
+   ],
+   [
+    40.8,
+    "54, 585 MHz, 27.83 W, 2 %"
+   ],
+   [
+    41.8,
+    "54, 585 MHz, 27.83 W, 2 %"
+   ],
+   [
+    42.9,
+    "54, 585 MHz, 27.93 W, 2 %"
+   ],
+   [
+    44.0,
+    "55, 585 MHz, 27.93 W, 2 %"
+   ],
+   [
+    45.0,
+    "55, 585 MHz, 28.13 W, 2 %"
+   ],
+   [
+    46.0,
+    "55, 585 MHz, 27.93 W, 2 %"
+   ],
+   [
+    47.1,
+    "55, 585 MHz, 27.93 W, 2 %"
+   ],
+   [
+    48.1,
+    "55, 585 MHz, 27.83 W, 2 %"
+   ],
+   [
+    49.2,
+    "55, 585 MHz, 27.93 W, 2 %"
+   ],
+   [
+    50.2,
+    "55, 585 MHz, 28.23 W, 2 %"
+   ],
+   [
+    51.3,
+    "55, 585 MHz, 27.93 W, 0 %"
+   ],
+   [
+    52.3,
+    "55, 585 MHz, 27.93 W, 0 %"
+   ],
+   [
+    53.4,
+    "55, 585 MHz, 27.93 W, 0 %"
+   ],
+   [
+    54.4,
+    "55, 585 MHz, 28.03 W, 0 %"
+   ],
+   [
+    55.5,
+    "56, 585 MHz, 27.93 W, 0 %"
+   ],
+   [
+    56.6,
+    "56, 615 MHz, 28.13 W, 3 %"
+   ],
+   [
+    57.6,
+    "56, 615 MHz, 28.13 W, 2 %"
+   ],
+   [
+    58.6,
+    "56, 585 MHz, 28.32 W, 2 %"
+   ],
+   [
+    59.7,
+    "56, 585 MHz, 28.03 W, 1 %"
+   ],
+   [
+    60.7,
+    "57, 690 MHz, 34.12 W, 25 %"
+   ],
+   [
+    61.8,
+    "60, 1200 MHz, 69.12 W, 100 %"
+   ],
+   [
+    62.8,
+    "58, 1380 MHz, 32.06 W, 0 %"
+   ],
+   [
+    63.9,
+    "57, 1380 MHz, 32.06 W, 0 %"
+   ],
+   [
+    64.9,
+    "58, 1005 MHz, 28.92 W, 29 %"
+   ],
+   [
+    65.9,
+    "58, 1005 MHz, 76.22 W, 0 %"
+   ],
+   [
+    67.0,
+    "59, 600 MHz, 60.10 W, 21 %"
+   ],
+   [
+    68.1,
+    "59, 600 MHz, 67.69 W, 0 %"
+   ],
+   [
+    69.2,
+    "59, 600 MHz, 65.93 W, 0 %"
+   ],
+   [
+    70.2,
+    "59, 600 MHz, 34.22 W, 40 %"
+   ],
+   [
+    71.3,
+    "58, 600 MHz, 28.52 W, 36 %"
+   ],
+   [
+    72.3,
+    "60, 585 MHz, 67.10 W, 0 %"
+   ],
+   [
+    73.4,
+    "59, 600 MHz, 28.52 W, 39 %"
+   ],
+   [
+    74.4,
+    "59, 600 MHz, 28.52 W, 39 %"
+   ],
+   [
+    75.4,
+    "59, 600 MHz, 28.72 W, 0 %"
+   ],
+   [
+    76.5,
+    "59, 600 MHz, 28.62 W, 10 %"
+   ],
+   [
+    77.5,
+    "60, 600 MHz, 53.38 W, 17 %"
+   ],
+   [
+    78.6,
+    "60, 600 MHz, 28.62 W, 39 %"
+   ],
+   [
+    79.6,
+    "60, 585 MHz, 28.72 W, 37 %"
+   ],
+   [
+    80.7,
+    "61, 600 MHz, 67.79 W, 40 %"
+   ],
+   [
+    81.8,
+    "60, 600 MHz, 63.61 W, 24 %"
+   ],
+   [
+    82.8,
+    "60, 585 MHz, 66.61 W, 0 %"
+   ],
+   [
+    83.9,
+    "60, 600 MHz, 32.46 W, 39 %"
+   ],
+   [
+    85.0,
+    "60, 600 MHz, 33.92 W, 39 %"
+   ],
+   [
+    86.0,
+    "60, 600 MHz, 28.92 W, 40 %"
+   ],
+   [
+    87.0,
+    "61, 600 MHz, 68.72 W, 1 %"
+   ],
+   [
+    88.1,
+    "61, 585 MHz, 29.61 W, 26 %"
+   ],
+   [
+    89.1,
+    "61, 600 MHz, 53.05 W, 39 %"
+   ],
+   [
+    90.2,
+    "61, 600 MHz, 30.00 W, 39 %"
+   ],
+   [
+    91.3,
+    "61, 600 MHz, 29.02 W, 39 %"
+   ],
+   [
+    92.3,
+    "62, 600 MHz, 68.28 W, 7 %"
+   ],
+   [
+    93.4,
+    "61, 600 MHz, 29.12 W, 22 %"
+   ],
+   [
+    94.4,
+    "61, 600 MHz, 29.12 W, 0 %"
+   ],
+   [
+    95.5,
+    "62, 585 MHz, 28.92 W, 14 %"
+   ],
+   [
+    96.6,
+    "62, 600 MHz, 64.20 W, 24 %"
+   ],
+   [
+    97.6,
+    "62, 585 MHz, 64.30 W, 24 %"
+   ],
+   [
+    98.7,
+    "62, 585 MHz, 45.37 W, 4 %"
+   ],
+   [
+    99.7,
+    "62, 600 MHz, 29.21 W, 38 %"
+   ],
+   [
+    100.8,
+    "63, 600 MHz, 29.12 W, 39 %"
+   ],
+   [
+    101.8,
+    "62, 600 MHz, 29.51 W, 40 %"
+   ],
+   [
+    102.9,
+    "62, 600 MHz, 29.12 W, 19 %"
+   ],
+   [
+    103.9,
+    "63, 585 MHz, 47.60 W, 13 %"
+   ],
+   [
+    104.9,
+    "63, 600 MHz, 29.21 W, 39 %"
+   ],
+   [
+    106.0,
+    "63, 600 MHz, 29.21 W, 39 %"
+   ],
+   [
+    107.0,
+    "63, 600 MHz, 68.04 W, 5 %"
+   ],
+   [
+    108.1,
+    "63, 600 MHz, 29.31 W, 18 %"
+   ],
+   [
+    109.1,
+    "63, 585 MHz, 29.41 W, 3 %"
+   ],
+   [
+    110.2,
+    "63, 600 MHz, 29.41 W, 35 %"
+   ],
+   [
+    111.3,
+    "64, 585 MHz, 68.08 W, 28 %"
+   ],
+   [
+    112.4,
+    "64, 600 MHz, 34.22 W, 7 %"
+   ],
+   [
+    113.5,
+    "64, 600 MHz, 29.40 W, 7 %"
+   ],
+   [
+    114.5,
+    "64, 600 MHz, 29.41 W, 2 %"
+   ],
+   [
+    115.6,
+    "64, 600 MHz, 43.23 W, 39 %"
+   ],
+   [
+    116.6,
+    "64, 585 MHz, 29.51 W, 40 %"
+   ],
+   [
+    117.7,
+    "65, 570 MHz, 67.55 W, 9 %"
+   ],
+   [
+    118.7,
+    "64, 600 MHz, 30.28 W, 21 %"
+   ],
+   [
+    119.7,
+    "65, 600 MHz, 66.12 W, 20 %"
+   ],
+   [
+    120.8,
+    "65, 585 MHz, 30.98 W, 40 %"
+   ],
+   [
+    121.8,
+    "64, 600 MHz, 29.61 W, 40 %"
+   ],
+   [
+    122.9,
+    "64, 600 MHz, 29.61 W, 3 %"
+   ],
+   [
+    123.9,
+    "65, 585 MHz, 29.91 W, 40 %"
+   ],
+   [
+    125.0,
+    "65, 585 MHz, 29.61 W, 0 %"
+   ],
+   [
+    126.1,
+    "65, 600 MHz, 29.61 W, 15 %"
+   ],
+   [
+    127.2,
+    "66, 570 MHz, 69.26 W, 35 %"
+   ],
+   [
+    128.2,
+    "65, 600 MHz, 30.19 W, 40 %"
+   ],
+   [
+    129.3,
+    "65, 600 MHz, 29.69 W, 22 %"
+   ],
+   [
+    130.3,
+    "66, 600 MHz, 37.75 W, 6 %"
+   ],
+   [
+    131.3,
+    "66, 600 MHz, 29.81 W, 40 %"
+   ],
+   [
+    132.4,
+    "66, 600 MHz, 29.79 W, 40 %"
+   ],
+   [
+    133.4,
+    "66, 600 MHz, 30.00 W, 40 %"
+   ],
+   [
+    134.5,
+    "66, 585 MHz, 29.81 W, 7 %"
+   ],
+   [
+    135.5,
+    "66, 600 MHz, 68.38 W, 28 %"
+   ],
+   [
+    136.5,
+    "66, 600 MHz, 30.00 W, 40 %"
+   ],
+   [
+    137.6,
+    "66, 600 MHz, 29.99 W, 41 %"
+   ],
+   [
+    138.7,
+    "66, 600 MHz, 30.00 W, 8 %"
+   ],
+   [
+    139.8,
+    "67, 570 MHz, 30.00 W, 24 %"
+   ],
+   [
+    140.9,
+    "67, 570 MHz, 67.49 W, 24 %"
+   ],
+   [
+    141.9,
+    "67, 600 MHz, 69.51 W, 38 %"
+   ],
+   [
+    143.0,
+    "67, 600 MHz, 30.09 W, 40 %"
+   ],
+   [
+    144.0,
+    "68, 555 MHz, 63.91 W, 17 %"
+   ],
+   [
+    145.1,
+    "67, 600 MHz, 33.33 W, 12 %"
+   ],
+   [
+    146.1,
+    "67, 600 MHz, 48.88 W, 10 %"
+   ],
+   [
+    147.1,
+    "67, 600 MHz, 41.35 W, 40 %"
+   ],
+   [
+    148.2,
+    "67, 600 MHz, 30.28 W, 40 %"
+   ]
+  ]
+ },
+ "toobig.mistral-small3.2:24b.temp": {
+  "cmd": "nvidia-smi --query-gpu=temperature.gpu,clocks.sm --format=csv",
+  "out": "temperature.gpu, clocks.current.sm [MHz]\n67, 600 MHz",
+  "camera": false,
+  "at": "2026-12-30T15:03:21Z",
+  "code": 0
+ },
+ "toobig.mistral-small3.2:24b.ps": {
+  "cmd": "you@pc:~$ ollama ps",
+  "out": "NAME                    ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              \nmistral-small3.2:24b    5a408ab55df5    14 GB    4%/96% CPU/GPU    4096       llamacpp    9 minutes from now    ",
+  "camera": true,
+  "at": "2026-12-30T15:03:21Z",
+  "secs": 0.04
+ },
+ "toobig.mistral-small3.2:24b.list": {
+  "cmd": "you@pc:~$ ollama list",
+  "out": "NAME                    ID              SIZE      MODIFIED          \nmistral-small3.2:24b    5a408ab55df5    15 GB     2 minutes ago        \nmymodel:latest          593f3b9cb053    4.9 GB    17 minutes ago       \ngemma4:26b              001e5dafc3c7    18 GB     About an hour ago    \ngpt-oss:20b             f38aa0c53da5    13 GB     About an hour ago    \ngemma4:12b              6114515d63c1    8.0 GB    About an hour ago    \nllama3.1:8b             46e0c10c039e    4.9 GB    About an hour ago    ",
+  "camera": true,
+  "at": "2026-12-30T15:03:21Z",
+  "secs": 0.06
+ },
+ "toobig.mistral-small3.2:24b.log": {
+  "cmd": "grep -iE 'offload' /content/p264/serverlogs/toobig.log | tail -6 | cut -c1-260",
+  "out": "load_tensors: offloading output layer to GPU\nload_tensors: offloading 36 repeating layers to GPU\nload_tensors: offloaded 37/41 layers to GPU",
+  "camera": false,
+  "at": "2026-12-30T15:03:21Z",
+  "code": 0
+ },
+ "toobig.mistral-small3.2:24b.check": {
+  "cmd": "is the ollama ps line honest?",
+  "out": "{\"disk\": 15177384862, \"ps_size\": 14203790292, \"ps_on_card\": 13692357835, \"nvidia_smi_used\": 14689501184, \"split\": true, \"honest\": true}",
+  "camera": false,
+  "at": "2026-12-30T15:03:21Z"
+ },
+ "toobig.pick": {
+  "cmd": "the first with an honest split",
+  "out": "mistral-small3.2:24b",
+  "camera": false,
+  "at": "2026-12-30T15:03:21Z"
+ },
+ "warm.33": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 33}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 33\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5271715839,\n   \"size_vram\": 5271715839,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5149 MiB, 15360 MiB, 90 %\",\n \"runs\": [\n  {\n   \"write_tps\": 31.82,\n   \"read_tps\": 1102.8,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.05\n  },\n  {\n   \"write_tps\": 31.12,\n   \"read_tps\": 888.5,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.15\n  },\n  {\n   \"write_tps\": 30.49,\n   \"read_tps\": 834.1,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 4.23\n  }\n ],\n \"write_tps\": 31.14\n}",
+  "camera": false,
+  "at": "2026-12-30T15:03:43Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 33
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5271715839,
+     "size_vram": 5271715839,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5149 MiB, 15360 MiB, 90 %",
+   "runs": [
+    {
+     "write_tps": 31.82,
+     "read_tps": 1102.8,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.05
+    },
+    {
+     "write_tps": 31.12,
+     "read_tps": 888.5,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.15
+    },
+    {
+     "write_tps": 30.49,
+     "read_tps": 834.1,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 4.23
+    }
+   ],
+   "write_tps": 31.14
+  }
+ },
+ "warm.33.temps": {
+  "cmd": "nvidia-smi --query-gpu=temperature.gpu,clocks.sm,power.draw,utilization.gpu --format=csv,noheader   # every second during the measurement",
+  "out": "0.0 s  67, 600 MHz, 30.19 W, 0 %\n1.0 s  67, 600 MHz, 30.09 W, 0 %\n2.1 s  67, 585 MHz, 30.78 W, 0 %\n3.2 s  68, 1590 MHz, 39.90 W, 1 %\n4.3 s  68, 1590 MHz, 39.90 W, 2 %\n5.4 s  68, 975 MHz, 31.67 W, 0 %\n6.5 s  67, 690 MHz, 30.28 W, 0 %\n7.5 s  67, 585 MHz, 30.68 W, 28 %\n8.6 s  67, 585 MHz, 30.19 W, 7 %\n9.6 s  70, 675 MHz, 50.13 W, 63 %\n10.6 s  70, 705 MHz, 64.87 W, 98 %\n11.7 s  71, 630 MHz, 69.85 W, 98 %\n12.7 s  71, 600 MHz, 68.93 W, 98 %\n13.8 s  72, 600 MHz, 64.28 W, 97 %\n14.8 s  72, 555 MHz, 67.40 W, 98 %\n15.8 s  72, 600 MHz, 61.75 W, 95 %\n16.9 s  73, 570 MHz, 65.30 W, 97 %\n18.0 s  73, 645 MHz, 65.85 W, 97 %\n19.1 s  73, 615 MHz, 66.96 W, 98 %\n20.2 s  73, 585 MHz, 66.85 W, 97 %\n21.3 s  74, 570 MHz, 65.49 W, 98 %",
+  "camera": false,
+  "at": "2026-12-30T15:03:43Z",
+  "data": [
+   [
+    0.0,
+    "67, 600 MHz, 30.19 W, 0 %"
+   ],
+   [
+    1.0,
+    "67, 600 MHz, 30.09 W, 0 %"
+   ],
+   [
+    2.1,
+    "67, 585 MHz, 30.78 W, 0 %"
+   ],
+   [
+    3.2,
+    "68, 1590 MHz, 39.90 W, 1 %"
+   ],
+   [
+    4.3,
+    "68, 1590 MHz, 39.90 W, 2 %"
+   ],
+   [
+    5.4,
+    "68, 975 MHz, 31.67 W, 0 %"
+   ],
+   [
+    6.5,
+    "67, 690 MHz, 30.28 W, 0 %"
+   ],
+   [
+    7.5,
+    "67, 585 MHz, 30.68 W, 28 %"
+   ],
+   [
+    8.6,
+    "67, 585 MHz, 30.19 W, 7 %"
+   ],
+   [
+    9.6,
+    "70, 675 MHz, 50.13 W, 63 %"
+   ],
+   [
+    10.6,
+    "70, 705 MHz, 64.87 W, 98 %"
+   ],
+   [
+    11.7,
+    "71, 630 MHz, 69.85 W, 98 %"
+   ],
+   [
+    12.7,
+    "71, 600 MHz, 68.93 W, 98 %"
+   ],
+   [
+    13.8,
+    "72, 600 MHz, 64.28 W, 97 %"
+   ],
+   [
+    14.8,
+    "72, 555 MHz, 67.40 W, 98 %"
+   ],
+   [
+    15.8,
+    "72, 600 MHz, 61.75 W, 95 %"
+   ],
+   [
+    16.9,
+    "73, 570 MHz, 65.30 W, 97 %"
+   ],
+   [
+    18.0,
+    "73, 645 MHz, 65.85 W, 97 %"
+   ],
+   [
+    19.1,
+    "73, 615 MHz, 66.96 W, 98 %"
+   ],
+   [
+    20.2,
+    "73, 585 MHz, 66.85 W, 97 %"
+   ],
+   [
+    21.3,
+    "74, 570 MHz, 65.49 W, 98 %"
+   ]
+  ]
+ },
+ "warm.33.temp": {
+  "cmd": "nvidia-smi --query-gpu=temperature.gpu,clocks.sm --format=csv",
+  "out": "temperature.gpu, clocks.current.sm [MHz]\n72, 945 MHz",
+  "camera": false,
+  "at": "2026-12-30T15:03:43Z",
+  "code": 0
+ },
+ "cool.before.temp": {
+  "cmd": "nvidia-smi --query-gpu=temperature.gpu,clocks.sm --format=csv",
+  "out": "temperature.gpu, clocks.current.sm [MHz]\n55, 300 MHz",
+  "camera": false,
+  "at": "2026-12-30T15:06:14Z",
+  "code": 0
+ },
+ "cool.33": {
+  "cmd": "measure llama3.1:8b {\"num_gpu\": 33}",
+  "out": "{\n \"model\": \"llama3.1:8b\",\n \"opts\": {\n  \"num_gpu\": 33\n },\n \"ps\": [\n  {\n   \"name\": \"llama3.1:8b\",\n   \"size\": 5271715839,\n   \"size_vram\": 5271715839,\n   \"context_length\": 4096\n  }\n ],\n \"ps_text\": \"NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \\nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \\n\",\n \"vram_loaded\": \"5149 MiB, 15360 MiB, 94 %\",\n \"runs\": [\n  {\n   \"write_tps\": 36.33,\n   \"read_tps\": 1105.0,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.55\n  },\n  {\n   \"write_tps\": 35.74,\n   \"read_tps\": 937.8,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.62\n  },\n  {\n   \"write_tps\": 34.7,\n   \"read_tps\": 889.6,\n   \"tokens\": 128,\n   \"load_s\": 0.0,\n   \"total_s\": 3.72\n  }\n ],\n \"write_tps\": 35.59\n}",
+  "camera": false,
+  "at": "2026-12-30T15:06:31Z",
+  "data": {
+   "model": "llama3.1:8b",
+   "opts": {
+    "num_gpu": 33
+   },
+   "ps": [
+    {
+     "name": "llama3.1:8b",
+     "size": 5271715839,
+     "size_vram": 5271715839,
+     "context_length": 4096
+    }
+   ],
+   "ps_text": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.1:8b    46e0c10c039e    5.3 GB    100% GPU     4096       llamacpp    9 minutes from now    \n",
+   "vram_loaded": "5149 MiB, 15360 MiB, 94 %",
+   "runs": [
+    {
+     "write_tps": 36.33,
+     "read_tps": 1105.0,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.55
+    },
+    {
+     "write_tps": 35.74,
+     "read_tps": 937.8,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.62
+    },
+    {
+     "write_tps": 34.7,
+     "read_tps": 889.6,
+     "tokens": 128,
+     "load_s": 0.0,
+     "total_s": 3.72
+    }
+   ],
+   "write_tps": 35.59
+  }
+ },
+ "cool.33.temps": {
+  "cmd": "nvidia-smi --query-gpu=temperature.gpu,clocks.sm,power.draw,utilization.gpu --format=csv,noheader   # every second during the measurement",
+  "out": "0.0 s  55, 300 MHz, 11.15 W, 0 %\n1.0 s  55, 300 MHz, 12.24 W, 0 %\n2.1 s  56, 750 MHz, 28.72 W, 0 %\n3.1 s  57, 1170 MHz, 31.87 W, 0 %\n4.2 s  57, 1170 MHz, 30.58 W, 5 %\n5.2 s  57, 900 MHz, 29.02 W, 30 %\n6.3 s  59, 690 MHz, 61.89 W, 32 %\n7.4 s  60, 735 MHz, 68.29 W, 96 %\n8.5 s  61, 765 MHz, 68.14 W, 96 %\n9.6 s  62, 735 MHz, 69.37 W, 96 %\n10.7 s  62, 660 MHz, 69.94 W, 98 %\n11.7 s  63, 750 MHz, 66.63 W, 98 %\n12.8 s  63, 765 MHz, 67.02 W, 98 %\n13.8 s  64, 750 MHz, 58.03 W, 98 %\n14.8 s  64, 675 MHz, 68.49 W, 98 %\n15.9 s  64, 660 MHz, 67.16 W, 98 %\n16.9 s  65, 645 MHz, 69.36 W, 98 %",
+  "camera": false,
+  "at": "2026-12-30T15:06:32Z",
+  "data": [
+   [
+    0.0,
+    "55, 300 MHz, 11.15 W, 0 %"
+   ],
+   [
+    1.0,
+    "55, 300 MHz, 12.24 W, 0 %"
+   ],
+   [
+    2.1,
+    "56, 750 MHz, 28.72 W, 0 %"
+   ],
+   [
+    3.1,
+    "57, 1170 MHz, 31.87 W, 0 %"
+   ],
+   [
+    4.2,
+    "57, 1170 MHz, 30.58 W, 5 %"
+   ],
+   [
+    5.2,
+    "57, 900 MHz, 29.02 W, 30 %"
+   ],
+   [
+    6.3,
+    "59, 690 MHz, 61.89 W, 32 %"
+   ],
+   [
+    7.4,
+    "60, 735 MHz, 68.29 W, 96 %"
+   ],
+   [
+    8.5,
+    "61, 765 MHz, 68.14 W, 96 %"
+   ],
+   [
+    9.6,
+    "62, 735 MHz, 69.37 W, 96 %"
+   ],
+   [
+    10.7,
+    "62, 660 MHz, 69.94 W, 98 %"
+   ],
+   [
+    11.7,
+    "63, 750 MHz, 66.63 W, 98 %"
+   ],
+   [
+    12.8,
+    "63, 765 MHz, 67.02 W, 98 %"
+   ],
+   [
+    13.8,
+    "64, 750 MHz, 58.03 W, 98 %"
+   ],
+   [
+    14.8,
+    "64, 675 MHz, 68.49 W, 98 %"
+   ],
+   [
+    15.9,
+    "64, 660 MHz, 67.16 W, 98 %"
+   ],
+   [
+    16.9,
+    "65, 645 MHz, 69.36 W, 98 %"
+   ]
+  ]
+ },
+ "cool.33.temp": {
+  "cmd": "nvidia-smi --query-gpu=temperature.gpu,clocks.sm --format=csv",
+  "out": "temperature.gpu, clocks.current.sm [MHz]\n63, 1110 MHz",
+  "camera": false,
+  "at": "2026-12-30T15:06:32Z",
+  "code": 0
+ }
+}

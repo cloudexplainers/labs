@@ -1,0 +1,72 @@
+{
+ "svc.log": {
+  "cmd": "you@pc:~$ journalctl -u ollama | grep \"inference compute\" | tail -1",
+  "out": "Dec 30 13:47:07 pc ollama[802]: time=2026-12-30T13:47:07.907Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"15.7 GiB\" available=\"15.2 GiB\"",
+  "camera": true
+ },
+ "svc.cat": {
+  "cmd": "you@pc:~$ systemctl cat ollama | tail -3",
+  "out": "# /etc/systemd/system/ollama.service.d/override.conf\n[Service]\nEnvironment=CUDA_VISIBLE_DEVICES=-1",
+  "camera": true
+ },
+ "svc.show": {
+  "cmd": "you@pc:~$ systemctl show ollama -p Environment",
+  "out": "Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin CUDA_VISIBLE_DEVICES=-1",
+  "camera": true
+ },
+ "svc.grep": {
+  "cmd": "you@pc:~$ systemctl cat ollama | grep -E 'CUDA|OLLAMA_LLM'",
+  "out": "Environment=CUDA_VISIBLE_DEVICES=-1",
+  "camera": true
+ },
+ "svc.revert": {
+  "cmd": "you@pc:~$ sudo systemctl revert ollama",
+  "out": "Removed \"/etc/systemd/system/ollama.service.d/override.conf\".\nRemoved \"/etc/systemd/system/ollama.service.d\".",
+  "camera": true
+ },
+ "svc.restart": {
+  "cmd": "you@pc:~$ sudo systemctl restart ollama",
+  "out": "",
+  "camera": true
+ },
+ "svc.after": {
+  "cmd": "you@pc:~$ systemctl cat ollama | grep -E 'CUDA|OLLAMA_LLM'",
+  "out": "",
+  "camera": true
+ },
+ "svc.active": {
+  "cmd": "you@pc:~$ systemctl is-active ollama",
+  "out": "active",
+  "camera": true
+ },
+ "svc.nosmi": {
+  "cmd": "you@pc:~$ nvidia-smi",
+  "out": "bash: nvidia-smi: command not found",
+  "camera": true
+ },
+ "docker.run": {
+  "cmd": "you@pc:~$ docker run -d -v ollama:/root/.ollama --network host --name ollama ollama/ollama",
+  "out": "aacf2012c79d76e5939a830ce08de1e30ee45e9b1a5a377c1a430cf0959896ad",
+  "camera": true
+ },
+ "docker.log": {
+  "cmd": "you@pc:~$ docker logs ollama 2>&1 | grep \"inference compute\"",
+  "out": "time=2026-12-30T13:47:18.566Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"15.7 GiB\" available=\"15.0 GiB\"",
+  "camera": true
+ },
+ "docker.smi": {
+  "cmd": "you@pc:~$ docker exec ollama nvidia-smi",
+  "out": "OCI runtime exec failed: exec failed: unable to start container process: exec: \"nvidia-smi\": executable file not found in $PATH",
+  "camera": true
+ },
+ "docker.rm": {
+  "cmd": "you@pc:~$ docker rm -f ollama",
+  "out": "ollama",
+  "camera": true
+ },
+ "docker.notoolkit": {
+  "cmd": "you@pc:~$ docker run --rm --gpus all ubuntu:24.04 nvidia-smi",
+  "out": "docker: Error response from daemon: failed to discover GPU vendor from CDI: no known GPU vendor found\n\nRun 'docker run --help' for more information",
+  "camera": true
+ }
+}
