@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [How the Linux Kernel Works](https://youtu.be/QrOg-HXzq-s) | [page](https://cloudexplainers.com/how-the-linux-kernel-works/) | [linux-kernel-works](linux-kernel-works/) |
 | [How to Fix Ollama Not Using Your GPU](https://youtu.be/SXIXcuZGHaM) | [page](https://cloudexplainers.com/how-to-fix-ollama-not-using-your-gpu/) | [ollama-not-using-gpu](ollama-not-using-gpu/) |
 | [Gemini vs Claude: Which One Should You Use?](https://youtu.be/mdrjCKaRtXw) | [page](https://cloudexplainers.com/gemini-vs-claude-which-one-should-you-use/) | [gemini-vs-claude](gemini-vs-claude/) |
 | [MCP vs API vs CLI: Which One Should You Use?](https://youtu.be/1PAQkeT1Y8M) | [page](https://cloudexplainers.com/mcp-vs-api-vs-cli-which-one-should-you-use/) | [mcp-vs-api-vs-cli](mcp-vs-api-vs-cli/) |
