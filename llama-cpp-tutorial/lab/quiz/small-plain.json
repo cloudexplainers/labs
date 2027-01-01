@@ -1,0 +1,207 @@
+{
+ "right": 40,
+ "of": 40,
+ "seconds": 100.1,
+ "rows": [
+  {
+   "q": "What is the capital of France?",
+   "a": "The capital of France is **Paris**.\n\nLocated in the north-central part of the country, Paris is the nation's political, economic, and cultural center. It is famous for landmarks such as the Eiffel Tower, the Louvre Museum, and Notre-Dame Cathedral.",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Japan?",
+   "a": "The capital of Japan is **Tokyo**.\n\nIt is the country's most populous city and serves as the nation's political, economic, and cultural center. While Tokyo is the capital, the official name of the capital region is the **Tokyo Metropolis** (or Tokyo Prefecture), which includes the city of Tokyo itself along with 26 surrounding wards and special wards.",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Australia?",
+   "a": "The capital of Australia is **Canberra**.\n\nLocated in the Australian Capital Territory (ACT) between the cities of Sydney and Melbourne, Canberra was chosen as the capital in 1908 to serve as a neutral ground between the two major cities. It officially became the capital in 1927 when the federal government moved from Melbourne.",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Canada?",
+   "a": "The capital of Canada is **Ottawa**.\n\nLocated in the province of Ontario, Ottawa serves as the nation's political center and is home to the Parliament Buildings, the official residence of the Governor General, and the Supreme Court of Canada. It was chosen as the capital in 1857, replacing Quebec City, and has been the seat of government ever since.",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Egypt?",
+   "a": "The capital of Egypt is **Cairo**.\n\nLocated in the northeastern part of the country, Cairo is the largest city in Egypt and one of the largest in the world. It serves as the nation's political, economic, and cultural center, housing the presidential palace, the Supreme Court, and numerous major museums and universities.",
+   "ok": true
+  },
+  {
+   "q": "How many legs does a spider have?",
+   "a": "A spider has **eight legs**.\n\nThis is one of the most defining characteristics that distinguishes spiders from other arachnids (like scorpions or ticks, which also have eight legs) and insects (which have six legs). Spiders belong to the class *Arachnida*, and all members of this class possess four pairs of walking legs.",
+   "ok": true
+  },
+  {
+   "q": "How many days are in a leap year?",
+   "a": "A leap year has **366** days.\n\nThis occurs because the Earth takes approximately 365.2422 days to orbit the Sun. To account for the extra fraction of a day, an extra day is added to the calendar every four years. This additional day is inserted on **February 29th**, making the total count 366 days instead of the standard 365.\n\n*Note: While the general rule is to add a day every four years, there are exceptions for years divisible by 100 (which are not leap years) unless they are also divisible by 400 (which are leap years).*",
+   "ok": true
+  },
+  {
+   "q": "How many minutes are in two hours?",
+   "a": "To find the number of minutes in two hours, we can use the standard conversion factor:\n\n1.  There are **60 minutes** in 1 hour.\n2.  Therefore, for 2 hours, we multiply 60 by 2.\n\n$$60 \\times 2 = 120$$\n\nThere are **120** minutes in two hours.",
+   "ok": true
+  },
+  {
+   "q": "How many sides does a hexagon have?",
+   "a": "A **hexagon** has **6 sides**.\n\nThe name comes from the Greek words *hexa* (meaning \"six\") and *gonia* (meaning \"angle\" or \"corner\"). In geometry, any polygon with $n$ sides is called an $n$-gon, so a hexagon is specifically a polygon with 6 sides and 6 angles.",
+   "ok": true
+  },
+  {
+   "q": "How many continents are there?",
+   "a": "The number of continents depends on the geographical model used, but the most widely accepted answer in modern geography is **seven**.\n\nThese seven continents are:\n1.  **Asia**\n2.  **Africa**\n3.  **North America**\n4.  **South America**\n5.  **Antarctica**\n6.  **Europe**\n7.  **Australia** (often referred to as Oceania)\n\nHowever, there are two other common perspectives:\n*   **Six Continents**: Some models combine Europe and Asia into a single continent called **Eurasia**, resulting in six continents.\n*   **Five Continents**: Older or simplified models sometimes group North and South America together as",
+   "ok": true
+  },
+  {
+   "q": "What is 17 + 25?",
+   "a": "To find the sum of 17 and 25, you can add the numbers directly:\n\n$$17 + 25 = 42$$\n\nHere is the step-by-step breakdown:\n1.  Add the ones digits: $7 + 5 = 12$. Write down 2 and carry over 1.\n2.  Add the tens digits plus the carry: $1 + 2 + 1 = 4$.\n3.  Combine the results: $42$.\n\nThe answer is **42**.",
+   "ok": true
+  },
+  {
+   "q": "What is 9 times 8?",
+   "a": "To calculate $9 \\times 8$:\n\nYou can think of it as adding 9 to itself 8 times, or using the standard multiplication algorithm:\n$$9 \\times 8 = 72$$\n\nSo, 9 times 8 is **72**.",
+   "ok": true
+  },
+  {
+   "q": "What is 100 minus 37?",
+   "a": "To find the result of $100 - 37$, you can subtract 37 from 100:\n\n1.  Start with 100.\n2.  Subtract 30, which leaves 70.\n3.  Subtract the remaining 7 from 70.\n\n$$100 - 37 = 63$$\n\nThe answer is **63**.",
+   "ok": true
+  },
+  {
+   "q": "What is 144 divided by 12?",
+   "a": "To find the result of 144 divided by 12, you can perform the division directly:\n\n$$144 \\div 12 = 12$$\n\nYou can verify this by multiplying the quotient by the divisor:\n$$12 \\times 12 = 144$$\n\nSo, the answer is **12**.",
+   "ok": true
+  },
+  {
+   "q": "What is 15% of 200?",
+   "a": "To find 15% of 200, you can follow these steps:\n\n1.  **Convert the percentage to a decimal**:\n    Divide 15 by 100.\n    $$15\\% = \\frac{15}{100} = 0.15$$\n\n2.  **Multiply by the number**:\n    Multiply 0.15 by 200.\n    $$0.15 \\times 200 = 30$$\n\nAlternatively, you can calculate it as:\n$$200 \\times 0.10 = 20$$\n$$200 \\times 0.05 = 1",
+   "ok": true
+  },
+  {
+   "q": "Which planet is closest to the Sun?",
+   "a": "The planet closest to the Sun is **Mercury**.\n\nIt is the smallest planet in our solar system and has the shortest orbital period, completing a full trip around the Sun in just about 88 Earth days. Because of its proximity to the Sun, Mercury experiences extreme temperature variations, ranging from scorching hot during the day to freezing cold at night.",
+   "ok": true
+  },
+  {
+   "q": "Which planet is the largest in our solar system?",
+   "a": "The largest planet in our solar system is **Jupiter**.\n\nIt is a gas giant with a mass more than two and a half times that of all the other planets combined. Jupiter's diameter is approximately 139,820 kilometers (86,881 miles), making it significantly larger than the second-largest planet, Saturn. Its immense size and strong gravity also allow it to capture many small objects, such as the famous \"Great Red Spot,\" which is a giant storm that has raged for centuries.",
+   "ok": true
+  },
+  {
+   "q": "What gas do plants take in from the air?",
+   "a": "Plants primarily take in **carbon dioxide** ($CO_2$) from the air.\n\nThis gas is essential for **photosynthesis**, the process by which plants convert light energy into chemical energy. During this process, plants absorb carbon dioxide through tiny pores in their leaves called **stomata**. Along with water absorbed from the soil and sunlight, the carbon dioxide is used to create glucose (sugar), which serves as food for the plant, while releasing oxygen as a byproduct.\n\nWhile plants do take in small amounts of other gases like oxygen (for respiration) and nitrogen (for making proteins), **carbon dioxide** is the primary gas they extract from the atmosphere to grow.",
+   "ok": true
+  },
+  {
+   "q": "What is the chemical symbol for gold?",
+   "a": "The chemical symbol for gold is **Au**.\n\nThis symbol comes from the Latin word *aurum*, which means \"shining dawn\" or \"light of the morning.\" It is derived from the first two letters of that word.",
+   "ok": true
+  },
+  {
+   "q": "At what temperature in Celsius does water boil at sea level?",
+   "a": "At standard atmospheric pressure (sea level), pure water boils at **100°C**.\n\nThis temperature corresponds to 212°F or 373.15 Kelvin. The boiling point is defined as the temperature at which the vapor pressure of the liquid equals the surrounding atmospheric pressure. Since atmospheric pressure varies slightly with weather conditions, the exact temperature can fluctuate by a fraction of a degree, but 100°C is the universally accepted standard value for sea-level boiling.",
+   "ok": true
+  },
+  {
+   "q": "Who wrote Romeo and Juliet?",
+   "a": "**William Shakespeare** wrote the tragedy *Romeo and Juliet*.\n\nWritten around **1591–1595**, it is one of Shakespeare's most famous works and is widely considered one of the greatest tragedies in the English language. The play tells the story of two young lovers from feuding families in Verona, whose tragic deaths ultimately lead to the reconciliation of their families. It has been performed and adapted countless times in theater, film, and literature since its inception.",
+   "ok": true
+  },
+  {
+   "q": "Who painted the Mona Lisa?",
+   "a": "The **Mona Lisa** was painted by the Italian Renaissance artist **Leonardo da Vinci**.\n\nHe created the portrait between approximately **1503 and 1519** during his time in Florence. The painting is currently housed in the Louvre Museum in Paris and is widely considered one of the most famous and valuable works of art in the world.",
+   "ok": true
+  },
+  {
+   "q": "In which year did people first walk on the Moon?",
+   "a": "People first walked on the Moon during the **Apollo 11** mission, which took place in **1969**.\n\nSpecifically, astronauts Neil Armstrong and Buzz Aldrin stepped onto the lunar surface on **July 20, 1969**, at 22:17 UTC. This historic event marked the first time humans had ever left Earth and set foot on another celestial body.",
+   "ok": true
+  },
+  {
+   "q": "Which ocean is the largest?",
+   "a": "The **Pacific Ocean** is the largest ocean on Earth.\n\nIt covers approximately **63.8 million square miles** (165.25 million square kilometers), which is about 30% of the total surface area of the planet. If you were to map the entire Pacific Ocean onto a flat surface, it would be larger than the entire continent of Africa.\n\nHere is a quick comparison of the four major oceans by size:\n1.  **Pacific Ocean**: ~63.8 million sq mi\n2.  **Atlantic Ocean**: ~41.1 million sq mi\n3.  **Indian Ocean**: ~27.6 million sq mi\n4.  **Southern Ocean**: ~5.",
+   "ok": true
+  },
+  {
+   "q": "Which is the tallest mountain on Earth above sea level?",
+   "a": "The tallest mountain on Earth above sea level is **Mount Everest**.\n\nLocated in the Mahalangur Himal sub-range of the Himalayas on the border between Nepal and China (Tibet), its official height is widely recognized as **8,848.86 meters (29,031.7 feet)**. This measurement was jointly announced by Nepal and China in 2020 to resolve a long-standing discrepancy regarding the exact height.\n\nIt is important to distinguish this from the tallest mountain measured from its base to its peak. If you measure from the center of the Earth's core, **Mauna Kea** in Hawaii is the tallest, reaching about 10,210 meters (33,",
+   "ok": true
+  },
+  {
+   "q": "What is the opposite of hot?",
+   "a": "The most direct opposite of **hot** is **cold**.\n\nDepending on the context, other related terms might include:\n*   **Cool**: Often used to describe something that is not hot but not freezing either.\n*   **Freezing**: Used when the temperature is extremely low.\n*   **Chilly**: Similar to cold, often implying a slightly uncomfortable chill.\n\nIn general usage, **cold** is the standard antonym.",
+   "ok": true
+  },
+  {
+   "q": "What do you get when you mix blue and yellow paint?",
+   "a": "When you mix **blue** and **yellow** paint, you get **green**.\n\nThe specific shade of green depends on the exact hues of blue and yellow used:\n*   Mixing a **light yellow** with a **dark blue** will result in a **dark green**.\n*   Mixing a **dark blue** with a **light yellow** will result in a **light green**.\n*   Mixing equal amounts of pure blue and pure yellow typically creates a **medium green**.\n\nThis is a primary color mixing rule in subtractive color theory (used in painting), where combining two primary colors creates a secondary color.",
+   "ok": true
+  },
+  {
+   "q": "What is the plural of mouse, the animal?",
+   "a": "The plural of **mouse** (the animal) is **mice**.\n\nThis is an irregular plural form, similar to other words ending in \"-ouse\" that change their vowel sound (e.g., *tooth* becomes *teeth*, or *goose* becomes *geese*).\n\n*Note: If you are referring to the computer device, the plural is also **mice**, though it is often written as **mouses** to avoid confusion with the animal.*",
+   "ok": true
+  },
+  {
+   "q": "What day comes after Friday?",
+   "a": "The day that comes after Friday is **Saturday**.",
+   "ok": true
+  },
+  {
+   "q": "Which month has the fewest days?",
+   "a": "The months with the fewest days are **February**, which has **28 days** in a common year.\n\nIn a leap year, February has 29 days, but it is still the shortest month of the year. All other months have either 30 or 31 days.",
+   "ok": true
+  },
+  {
+   "q": "How do you say 'thank you' in Spanish?",
+   "a": "The most common way to say \"thank you\" in Spanish is **\"gracias\"**.\n\nHere are a few additional details depending on the context:\n*   **Formal/Polite**: You can add the word *usted* (implied) or use phrases like *\"Muchas gracias\"* (Thank you very much) or *\"Le agradezco\"* (I appreciate you).\n*   **Regional Variations**: In some Latin American countries, you might hear *\"gracias de antemano\"* (thank you in advance) or simply *\"gracias, gracias\"* for emphasis.\n*   **Informal**: In very casual settings among close friends, some regions use *\"vale\"* or *\"vale gracias,\"* though *\"",
+   "ok": true
+  },
+  {
+   "q": "How do you say 'good morning' in French?",
+   "a": "The French phrase for \"good morning\" is **bonjour**.\n\nWhile it literally translates to \"good day,\" it is used as a greeting from morning until late afternoon (usually until around 5 or 6 PM). After that time, you would switch to **bonsoir** (good evening).\n\nHere is a quick breakdown:\n*   **Bonjour**: Good morning / Good day\n*   **Bonsoir**: Good evening\n\nYou can also add a verb conjugated to \"to be\" for a slightly more formal or complete greeting, such as:\n*   **Bonjour, comment allez-vous?** (Good morning, how are you?)\n*   **Bonjour, comment ça va?** (Good morning, how's",
+   "ok": true
+  },
+  {
+   "q": "What does 'Hund' mean in English? It is a German word.",
+   "a": "In English, the German word **\"Hund\"** translates to **\"dog\"**.\n\nIt is the standard term used for the domestic canine (*Canis lupus familiaris*). For example, the phrase \"Mein Hund\" means \"My dog,\" and \"Der Hund\" simply means \"The dog.\"\n\n*Note: In a different context, \"Hund\" can also refer to a specific type of German sausage (often called \"Hund\" or \"Hundswurst\"), but without additional context, the primary meaning is the animal.*",
+   "ok": true
+  },
+  {
+   "q": "What language is mainly spoken in Brazil?",
+   "a": "The main language spoken in Brazil is **Portuguese**.\n\nBrazil is the only Portuguese-speaking country in the Americas. While there are significant indigenous languages and a small number of speakers of African languages (such as Yoruba and Umbundu) due to historical migration, Portuguese is the official language and is spoken by the vast majority of the population as their first or second language.",
+   "ok": true
+  },
+  {
+   "q": "Which country is shaped like a boot?",
+   "a": "The country shaped like a boot is **Italy**.\n\nLocated in Southern Europe, the Italian peninsula has a distinctive geographical outline that resembles a boot (or a \"stilettos\" shape). This unique shape is formed by the Apennine Mountains running down the center of the peninsula, with the boot's heel pointing toward the Mediterranean Sea and the toe extending toward the Adriatic Sea.",
+   "ok": true
+  },
+  {
+   "q": "What does CPU stand for?",
+   "a": "**CPU** stands for **Central Processing Unit**.\n\nIt is often referred to as the \"brain\" of a computer. The CPU is the primary component responsible for executing instructions and performing calculations. It manages the flow of data between the computer's memory and other components, such as the hard drive or graphics card, to process tasks ranging from simple arithmetic to complex software operations.",
+   "ok": true
+  },
+  {
+   "q": "What does HTTP stand for?",
+   "a": "**HTTP** stands for **HyperText Transfer Protocol**.\n\nIt is the foundational protocol for the World Wide Web, defining how messages are formatted and transmitted between web servers and clients (such as web browsers). Essentially, it is the set of rules that allows your browser to request and receive web pages from a server.",
+   "ok": true
+  },
+  {
+   "q": "What port does HTTPS use by default?",
+   "a": "HTTPS uses **port 443** by default.\n\nThis port is specifically reserved for secure HTTP traffic. While you can configure servers to listen on other ports (such as 8443 or 8080), port 443 is the standard convention used by web browsers and most servers when no specific port is indicated in the URL.",
+   "ok": true
+  },
+  {
+   "q": "Which Linux command lists the files in a folder?",
+   "a": "The most common Linux command to list the files in a folder is **`ls`** (short for *list*).\n\nHere are the most frequently used variations:\n\n*   **`ls`**: Lists all files in the current directory.\n*   **`ls -l`**: Lists files in a **long format**, showing detailed information like file permissions, owner, size, and modification date.\n*   **`ls -la`**: Lists **all** files (including hidden ones starting with a dot) in long format.\n*   **`ls /path/to/folder`**: Lists files in a specific folder by providing its path.\n\n**Example:**\n```bash\nls -la\n```",
+   "ok": true
+  },
+  {
+   "q": "How many bits are in a byte?",
+   "a": "There are **8 bits** in a byte.\n\nThis is the standard definition used in most modern computing systems. A byte is the fundamental unit of data in many computer architectures and is typically large enough to represent a single character in a text encoding scheme (such as ASCII or ISO-8859-1). While some specialized systems or older technologies (like certain versions of EBCDIC or specific memory addressing schemes) might use a byte of a different size (e.g., 6 or 16 bits), 8 bits is the universal standard in general computing.",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "right": 0,
+ "of": 40,
+ "seconds": 23.4,
+ "rows": [
+  {
+   "q": "What is the capital of France?",
+   "a": ",1 , , ,  ,1,1\n,1\n,1\n,1\n,1\n,1\n,1\n,1\n,1\n,",
+   "ok": false
+  },
+  {
+   "q": "What is the capital of Japan?",
+   "a": ",1 ,  ,  ,  ,  ,  ,  ,  ,  ,  ,  . ,  . ",
+   "ok": false
+  },
+  {
+   "q": "What is the capital of Australia?",
+   "a": ",1 ,  ,  ,  ,  ,  ,  ,  ,  ,  ,  , ,  .,",
+   "ok": false
+  },
+  {
+   "q": "What is the capital of Canada?",
+   "a": ",1, ,1\n,1\n,1\n,1\n,1\n,1\n,1\n, \n, \n,, \n,,, .",
+   "ok": false
+  },
+  {
+   "q": "What is the capital of Egypt?",
+   "a": ",1 ,  ,  ,  ,  ,  ,  ,  ,  ,  ,  ,  ,  ,",
+   "ok": false
+  },
+  {
+   "q": "How many legs does a spider have?",
+   "a": "( ,  ,  ,  , ,",
+   "ok": false
+  },
+  {
+   "q": "How many days are in a leap year?",
+   "a": "                                        ",
+   "ok": false
+  },
+  {
+   "q": "How many minutes are in two hours?",
+   "a": ",1 ,             ,1 ,  ,  ,  , , , , , ,",
+   "ok": false
+  },
+  {
+   "q": "How many sides does a hexagon have?",
+   "a": ", , , , , , , , , , , , , , , , , , , ,",
+   "ok": false
+  },
+  {
+   "q": "How many continents are there?",
+   "a": ", , , , , , , , , , , , , , , , , , , ,",
+   "ok": false
+  },
+  {
+   "q": "What is 17 + 25?",
+   "a": ",1, .,1 .,1\n (,     ,     ,              ",
+   "ok": false
+  },
+  {
+   "q": "What is 9 times 8?",
+   "a": ",1 , , , , , , , , , , , , , , , , , , ,",
+   "ok": false
+  },
+  {
+   "q": "What is 100 minus 37?",
+   "a": ",1, .,1,1. and . ( . (\n    \n  \n  \n  \n  \n  \n  ",
+   "ok": false
+  },
+  {
+   "q": "What is 144 divided by 12?",
+   "a": "?,1\n and ,1\n and ,1\n and ,1\n and , .,1\n (\n (\n         ",
+   "ok": false
+  },
+  {
+   "q": "What is 15% of 200?",
+   "a": ",1, , , .,1. (,1. (,1. (,1. (,  , \n (, \n (, \n (",
+   "ok": false
+  },
+  {
+   "q": "Which planet is closest to the Sun?",
+   "a": ",  , ,1,1,1,1,1,1,1,1,1,1,1\n (,1,1,1\n (,1",
+   "ok": false
+  },
+  {
+   "q": "Which planet is the largest in our solar system?",
+   "a": ",1      ,  , , , , , , , , , , , , , , ,",
+   "ok": false
+  },
+  {
+   "q": "What gas do plants take in from the air?",
+   "a": ",     ,  ,  ,  ,  ,  , ,  , , , , , , , ",
+   "ok": false
+  },
+  {
+   "q": "What is the chemical symbol for gold?",
+   "a": "(,1 ,1 ,1\n (,1 ,  ,  ,  ,  ,  , ,  ,  , ,",
+   "ok": false
+  },
+  {
+   "q": "At what temperature in Celsius does water boil at sea level?",
+   "a": ",1, ,1,1,1,1,1,1,1,1,1\n,1,1,1,1\n\n\n\n\n\n\n\n\n",
+   "ok": false
+  },
+  {
+   "q": "Who wrote Romeo and Juliet?",
+   "a": ",1, ,1,1\n,1, , , , , , , , , , .,1. .,1.",
+   "ok": false
+  },
+  {
+   "q": "Who painted the Mona Lisa?",
+   "a": ",                   \n  , \n , , , , , , ,",
+   "ok": false
+  },
+  {
+   "q": "In which year did people first walk on the Moon?",
+   "a": ",   ,1,1\n , , , , , , , , , , , , , , ,",
+   "ok": false
+  },
+  {
+   "q": "Which ocean is the largest?",
+   "a": ",1\n,1\n,1\n,1\n,1\n,1\n,1\n,1., ., ., ., ., .,",
+   "ok": false
+  },
+  {
+   "q": "Which is the tallest mountain on Earth above sea level?",
+   "a": "and  ,1 ,  ,  ,  ,  ,  ,  ,  ,  ,  ,  ,  ,",
+   "ok": false
+  },
+  {
+   "q": "What is the opposite of hot?",
+   "a": ",1 ,           ,  ,  ,  ,  ,  ,  . (,  . (",
+   "ok": false
+  },
+  {
+   "q": "What do you get when you mix blue and yellow paint?",
+   "a": ",1  ,1     ,1\n ( ,1\n (,1,1,1,1,1,1,1,1,1. (",
+   "ok": false
+  },
+  {
+   "q": "What is the plural of mouse, the animal?",
+   "a": ",1 , ,  ,  ,  ,  ,  ,  ,  ,  ,  ,  . (,  ",
+   "ok": false
+  },
+  {
+   "q": "What day comes after Friday?",
+   "a": "?,1,1,1,1,1,1.,1.,1.,1.,1.,1. (.,1. (. . .",
+   "ok": false
+  },
+  {
+   "q": "Which month has the fewest days?",
+   "a": ",1,1\n,1,1\n and ,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+   "ok": false
+  },
+  {
+   "q": "How do you say 'thank you' in Spanish?",
+   "a": "                                        ",
+   "ok": false
+  },
+  {
+   "q": "How do you say 'good morning' in French?",
+   "a": ",  , , , , , , , , , , , , , , , . , , ,",
+   "ok": false
+  },
+  {
+   "q": "What does 'Hund' mean in English? It is a German word.",
+   "a": ",1 ,    ,  ,  , , , , , , \n ., , ., . .,",
+   "ok": false
+  },
+  {
+   "q": "What language is mainly spoken in Brazil?",
+   "a": ",1   ,  ,  , , , , , , , , , , , , , , ,",
+   "ok": false
+  },
+  {
+   "q": "Which country is shaped like a boot?",
+   "a": ",   ,1 ,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+   "ok": false
+  },
+  {
+   "q": "What does CPU stand for?",
+   "a": ",1 ,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,",
+   "ok": false
+  },
+  {
+   "q": "What does HTTP stand for?",
+   "a": "?,1,1,1,1,1,1,1,1, ., ., , , , , , , , ,",
+   "ok": false
+  },
+  {
+   "q": "What port does HTTPS use by default?",
+   "a": ",1,1,1,1,1,1\n,1\n,1\n,1\n,1\n,1\n,1\n,1\n,1\n (, ",
+   "ok": false
+  },
+  {
+   "q": "Which Linux command lists the files in a folder?",
+   "a": ",1                                      ",
+   "ok": false
+  },
+  {
+   "q": "How many bits are in a byte?",
+   "a": ",1 , , , , , , , , , , , , , , , , , , ,",
+   "ok": false
+  }
+ ]
+}

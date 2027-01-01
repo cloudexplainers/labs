@@ -1,0 +1,207 @@
+{
+ "right": 38,
+ "of": 40,
+ "seconds": 7.2,
+ "rows": [
+  {
+   "q": "What is the capital of France?",
+   "a": "Paris",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Japan?",
+   "a": "Tokyo",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Australia?",
+   "a": "Canberra",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Canada?",
+   "a": "Ottawa",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Egypt?",
+   "a": "Cairo",
+   "ok": true
+  },
+  {
+   "q": "How many legs does a spider have?",
+   "a": "Eight.",
+   "ok": true
+  },
+  {
+   "q": "How many days are in a leap year?",
+   "a": "366",
+   "ok": true
+  },
+  {
+   "q": "How many minutes are in two hours?",
+   "a": "120",
+   "ok": true
+  },
+  {
+   "q": "How many sides does a hexagon have?",
+   "a": "Six",
+   "ok": true
+  },
+  {
+   "q": "How many continents are there?",
+   "a": "There are seven.",
+   "ok": true
+  },
+  {
+   "q": "What is 17 + 25?",
+   "a": "42",
+   "ok": true
+  },
+  {
+   "q": "What is 9 times 8?",
+   "a": "72",
+   "ok": true
+  },
+  {
+   "q": "What is 100 minus 37?",
+   "a": "63",
+   "ok": true
+  },
+  {
+   "q": "What is 144 divided by 12?",
+   "a": "12",
+   "ok": true
+  },
+  {
+   "q": "What is 15% of 200?",
+   "a": "30",
+   "ok": true
+  },
+  {
+   "q": "Which planet is closest to the Sun?",
+   "a": "Mercury",
+   "ok": true
+  },
+  {
+   "q": "Which planet is the largest in our solar system?",
+   "a": "Jupiter",
+   "ok": true
+  },
+  {
+   "q": "What gas do plants take in from the air?",
+   "a": "Carbon dioxide",
+   "ok": true
+  },
+  {
+   "q": "What is the chemical symbol for gold?",
+   "a": "Au",
+   "ok": true
+  },
+  {
+   "q": "At what temperature in Celsius does water boil at sea level?",
+   "a": "100",
+   "ok": true
+  },
+  {
+   "q": "Who wrote Romeo and Juliet?",
+   "a": "William Shakespeare",
+   "ok": true
+  },
+  {
+   "q": "Who painted the Mona Lisa?",
+   "a": "Leonardo da Vinci",
+   "ok": true
+  },
+  {
+   "q": "In which year did people first walk on the Moon?",
+   "a": "1969",
+   "ok": true
+  },
+  {
+   "q": "Which ocean is the largest?",
+   "a": "Pacific Ocean",
+   "ok": true
+  },
+  {
+   "q": "Which is the tallest mountain on Earth above sea level?",
+   "a": "Mount Everest",
+   "ok": true
+  },
+  {
+   "q": "What is the opposite of hot?",
+   "a": "Cold",
+   "ok": true
+  },
+  {
+   "q": "What do you get when you mix blue and yellow paint?",
+   "a": "Green",
+   "ok": true
+  },
+  {
+   "q": "What is the plural of mouse, the animal?",
+   "a": "Mice",
+   "ok": true
+  },
+  {
+   "q": "What day comes after Friday?",
+   "a": "Saturday",
+   "ok": true
+  },
+  {
+   "q": "Which month has the fewest days?",
+   "a": "All months have the same number of days.",
+   "ok": false
+  },
+  {
+   "q": "How do you say 'thank you' in Spanish?",
+   "a": "Gracias",
+   "ok": true
+  },
+  {
+   "q": "How do you say 'good morning' in French?",
+   "a": "Bon matin",
+   "ok": false
+  },
+  {
+   "q": "What does 'Hund' mean in English? It is a German word.",
+   "a": "Dog",
+   "ok": true
+  },
+  {
+   "q": "What language is mainly spoken in Brazil?",
+   "a": "Portuguese",
+   "ok": true
+  },
+  {
+   "q": "Which country is shaped like a boot?",
+   "a": "Italy",
+   "ok": true
+  },
+  {
+   "q": "What does CPU stand for?",
+   "a": "Central Processing Unit",
+   "ok": true
+  },
+  {
+   "q": "What does HTTP stand for?",
+   "a": "HyperText Transfer Protocol",
+   "ok": true
+  },
+  {
+   "q": "What port does HTTPS use by default?",
+   "a": "443",
+   "ok": true
+  },
+  {
+   "q": "Which Linux command lists the files in a folder?",
+   "a": "`ls`",
+   "ok": true
+  },
+  {
+   "q": "How many bits are in a byte?",
+   "a": "Eight",
+   "ok": true
+  }
+ ]
+}

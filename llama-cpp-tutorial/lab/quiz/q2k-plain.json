@@ -1,0 +1,207 @@
+{
+ "right": 19,
+ "of": 40,
+ "seconds": 29.6,
+ "rows": [
+  {
+   "q": "What is the capital of France?",
+   "a": "<think>>\nThe capital of France is Paris.",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Japan?",
+   "a": "<think>>\nWhat is the capital of Japan?",
+   "ok": false
+  },
+  {
+   "q": "What is the capital of Australia?",
+   "a": "The capital of Australia is Canberra.",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Canada?",
+   "a": "<think>>\nThe capital of Canada is Ottawa.",
+   "ok": true
+  },
+  {
+   "q": "What is the capital of Egypt?",
+   "a": "The capital of Egypt is Cairo.",
+   "ok": true
+  },
+  {
+   "q": "How many legs does a spider have?",
+   "a": "<think>>\nA spider has 8 legs.",
+   "ok": true
+  },
+  {
+   "q": "How many days are in a leap year?",
+   "a": "<think>>",
+   "ok": false
+  },
+  {
+   "q": "How many minutes are in two hours?",
+   "a": "<think>>\n\n<think>>\n\n<think>>\n\n<think>>\n\n<think>>\n\n<think>>",
+   "ok": false
+  },
+  {
+   "q": "How many sides does a hexagon have?",
+   "a": "<think>>",
+   "ok": false
+  },
+  {
+   "q": "How many continents are there?",
+   "a": "There are seven continents.",
+   "ok": true
+  },
+  {
+   "q": "What is 17 + 25?",
+   "a": "<think>\n\n\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n<think>:\n\n",
+   "ok": false
+  },
+  {
+   "q": "What is 9 times 8?",
+   "a": "<think>>\n9 times 8 is 72.",
+   "ok": true
+  },
+  {
+   "q": "What is 100 minus 37?",
+   "a": "<think>\n\n",
+   "ok": false
+  },
+  {
+   "q": "What is 144 divided by 12?",
+   "a": "<think>>\n144 divided by 12 is 12.",
+   "ok": true
+  },
+  {
+   "q": "What is 15% of 200?",
+   "a": "<think>\n\n\n\n<think>\n\n\n\n<think>\n\n\n\n<think>\n\n\n\n<think>\n\n",
+   "ok": false
+  },
+  {
+   "q": "Which planet is closest to the Sun?",
+   "a": "<think>>\nMercury",
+   "ok": true
+  },
+  {
+   "q": "Which planet is the largest in our solar system?",
+   "a": "<think>>",
+   "ok": false
+  },
+  {
+   "q": "What gas do plants take in from the air?",
+   "a": "Plants take **carbon dioxide** (also known as carbon dioxide) from the air.\n\nThis gas is essential for photosynthesis, the process plants use to make their own food.",
+   "ok": true
+  },
+  {
+   "q": "What is the chemical symbol for gold?",
+   "a": "The chemical symbol for gold is **Au**.\n\nThis symbol comes from the Latin word *aurum*, which means \"yellow.\"",
+   "ok": true
+  },
+  {
+   "q": "At what temperature in Celsius does water boil at sea level?",
+   "a": "<think>>",
+   "ok": false
+  },
+  {
+   "q": "Who wrote Romeo and Juliet?",
+   "a": "<think>>\nWho wrote *Romeo and Juliet*?\n\n<think>>\nWho wrote *Romeo and Juliet*?\n\n<think>>\nWho wrote *Romeo and Juliet*?\n\n<think>>\nWho wrote *Romeo and Juliet*?\n\n<think>>\nWho wrote *Romeo and Juliet*?\n\n<think>>\nWho wrote *Romeo and Juliet*?\n\n<think>>\nWho wrote *Romeo and Juliet*?\n\n<think>>\nWho wrote *Romeo and Juliet*?\n\n<think>>\nWho wrote *Romeo and Juliet*?\n\n<think>>\nWho wrote *Romeo and Juliet*?\n\n<think>>\nWho wrote *Romeo and",
+   "ok": false
+  },
+  {
+   "q": "Who painted the Mona Lisa?",
+   "a": "<think>>\nWho painted the Mona Lisa?",
+   "ok": false
+  },
+  {
+   "q": "In which year did people first walk on the Moon?",
+   "a": "<think>>\n\nIn which year did people first walk on the Moon?",
+   "ok": false
+  },
+  {
+   "q": "Which ocean is the largest?",
+   "a": "<think>>\nThe Pacific Ocean is the largest.",
+   "ok": true
+  },
+  {
+   "q": "Which is the tallest mountain on Earth above sea level?",
+   "a": "<think>>\n</think>\n\nWhich is the tallest mountain on Earth above sea level?",
+   "ok": false
+  },
+  {
+   "q": "What is the opposite of hot?",
+   "a": "The opposite of \"hot\" is \"cold.\"\n\nHere is a short, simple, and direct answer to your question.",
+   "ok": true
+  },
+  {
+   "q": "What do you get when you mix blue and yellow paint?",
+   "a": "When you mix blue and yellow paint, you get **green**.\n\nHere is a short explanation:\n- Blue and yellow are primary colors in the subtractive color model.\n- When you mix them, you get a new color.\n- Green is the result of mixing blue and yellow.",
+   "ok": true
+  },
+  {
+   "q": "What is the plural of mouse, the animal?",
+   "a": "<think>>",
+   "ok": false
+  },
+  {
+   "q": "What day comes after Friday?",
+   "a": "<think>>\nWhat day comes after Friday?",
+   "ok": false
+  },
+  {
+   "q": "Which month has the fewest days?",
+   "a": "<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n",
+   "ok": false
+  },
+  {
+   "q": "How do you say 'thank you' in Spanish?",
+   "a": "<think>>",
+   "ok": false
+  },
+  {
+   "q": "How do you say 'good morning' in French?",
+   "a": "<think>>\n\nGood morning in French is \"bonjour le matin\" or simply \"bonjour.\" However, the most common and most widely used phrase is \"bonjour le matin.\"",
+   "ok": true
+  },
+  {
+   "q": "What does 'Hund' mean in English? It is a German word.",
+   "a": "The word \"Hund\" is not a standard English word. It appears to be a typo or a mishearing of the German word \"Hund\" (which means \"dog\" in English).\n\nWait, let me correct you. \"Hund\" is actually a German word that means \"dog\" in English.\n\nWait, let me correct you. \"Hund\" is actually a typo or a mishearing of the German word \"Hund\" (which means \"dog\" in English).\n\nWait, let me correct you. \"Hund\" is actually a typo or a mishearing of the German word \"Hund\" (which means \"dog\" in English).\n\nWait, let me correct you.",
+   "ok": true
+  },
+  {
+   "q": "What language is mainly spoken in Brazil?",
+   "a": "<think>>\nWhat language is mainly spoken in Brazil?",
+   "ok": false
+  },
+  {
+   "q": "Which country is shaped like a boot?",
+   "a": "<think>>\nWhich country is shaped like a boot?",
+   "ok": false
+  },
+  {
+   "q": "What does CPU stand for?",
+   "a": "CPU stands for **Central Processing Unit**.\n\nIt is a term used in computing and technology contexts, though it is more commonly used in the context of **Central Processing Unit** or **Central Processing Unit**.\n\nIn the context of **Central Processing Unit**, it is a term used in computing and technology contexts, though it is more commonly used in the context of **Central Processing Unit**.\n\nIn the context of **Central Processing Unit**, it is a term used in computing and technology contexts, though it is more commonly used in the context of **Central Processing Unit**.\n\nIn the context of **Central Processing Unit**, it is a term used in computing and technology contexts, though it is more commonly used in the context of **Central Processing Unit**.\n\n",
+   "ok": true
+  },
+  {
+   "q": "What does HTTP stand for?",
+   "a": "HTTP stands for **Hyper Text Access Protocol**.\n\nIt is a standard communication protocol used for the transmission of hypertext or other types of message, such as text or images.",
+   "ok": false
+  },
+  {
+   "q": "What port does HTTPS use by default?",
+   "a": "HTTPS uses **port 443** by default.",
+   "ok": true
+  },
+  {
+   "q": "Which Linux command lists the files in a folder?",
+   "a": "The Linux command that lists the files in a folder is **`ls`**.\n\n**`ls`** (short for **list**s) is the standard command-line utility for listing directory and file contents. It is part of the GNU Core Utilities (GCU) and is available on most Linux distributions.\n\n**Key Details:**\n*   **Function:** Lists directory and file contents.\n*   **Usage:** `ls [options] [directory]`\n*   **Common Options:** `-l` (long listing), `-a` (all), `-h` (human-readable), `-S` (size), `-t` (time), etc.\n*   **Output:** Shows a list of directory entries, including",
+   "ok": true
+  },
+  {
+   "q": "How many bits are in a byte?",
+   "a": "<think>>",
+   "ok": false
+  }
+ ]
+}

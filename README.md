@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [llama.cpp: Full Tutorial for Beginners](https://youtu.be/7IwCH6heuBQ) | [page](https://cloudexplainers.com/llama-cpp-full-tutorial-for-beginners/) | [llama-cpp-tutorial](llama-cpp-tutorial/) |
 | [Tailscale vs WireGuard: Which One Should You Use?](https://youtu.be/-rmZBDq6_0c) | [page](https://cloudexplainers.com/tailscale-vs-wireguard-which-one-should-you-use/) | [tailscale-vs-wireguard](tailscale-vs-wireguard/) |
 | [Proxmox Homelab: Full Tutorial for Beginners](https://youtu.be/gRJeXjF4t4A) | [page](https://cloudexplainers.com/proxmox-homelab-full-tutorial-for-beginners/) | [proxmox-homelab-tutorial](proxmox-homelab-tutorial/) |
 | [How the Linux Kernel Works](https://youtu.be/QrOg-HXzq-s) | [page](https://cloudexplainers.com/how-the-linux-kernel-works/) | [linux-kernel-works](linux-kernel-works/) |
