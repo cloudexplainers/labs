@@ -1,0 +1,90 @@
+[
+ {
+  "action": "type",
+  "selector": "input[type=password]",
+  "text": "lab-login-1",
+  "id": "pw",
+  "after": 0.2
+ },
+ {
+  "action": "press",
+  "key": "Enter",
+  "id": "login",
+  "after": 3.0
+ },
+ {
+  "action": "click",
+  "selector": "button:has-text('Add')",
+  "id": "add",
+  "after": 1.2
+ },
+ {
+  "action": "type",
+  "selector": ".modal [data-name=name] input",
+  "text": "WireGuard",
+  "id": "name",
+  "after": 0.6
+ },
+ {
+  "action": "click",
+  "selector": ".modal [data-name=proto] .cbi-dropdown",
+  "id": "proto",
+  "after": 0.7
+ },
+ {
+  "action": "click",
+  "selector": ".modal [data-name=proto] ul.dropdown li[data-value=tcp]",
+  "id": "tcp",
+  "after": 0.6
+ },
+ {
+  "action": "click",
+  "selector": ".modal [data-name=proto] .cbi-dropdown .more, .modal h4",
+  "id": "protoshut",
+  "after": 0.5
+ },
+ {
+  "action": "type",
+  "selector": ".modal [data-name=src_dport] input",
+  "text": "51820",
+  "id": "port",
+  "after": 0.7
+ },
+ {
+  "action": "click",
+  "selector": ".modal [data-name=dest_ip] .cbi-dropdown",
+  "id": "ip",
+  "after": 0.8
+ },
+ {
+  "action": "click",
+  "selector": ".modal [data-name=dest_ip] ul.dropdown li[data-value='192.168.1.20']",
+  "id": "server",
+  "after": 0.8
+ },
+ {
+  "action": "type",
+  "selector": ".modal [data-name=dest_port] input",
+  "text": "51820",
+  "id": "inport",
+  "after": 0.8
+ },
+ {
+  "action": "click",
+  "selector": ".modal button:has-text('Save')",
+  "id": "save",
+  "after": 1.6
+ },
+ {
+  "action": "click",
+  "selector": "button:has-text('Save & Apply'), .cbi-page-actions .cbi-button-apply",
+  "id": "apply",
+  "after": 6.0
+ },
+ {
+  "action": "mark",
+  "selector": "[data-sid] >> nth=0",
+  "id": "done",
+  "after": 1.0
+ }
+]

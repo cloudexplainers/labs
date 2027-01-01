@@ -1,0 +1,7 @@
+[Unit]
+Description=Headscale (the lab's sign-in server)
+[Service]
+ExecStart=/usr/local/bin/headscale serve
+Restart=always
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Our photos, on the home server
+[Service]
+ExecStart=/usr/bin/python3 /srv/photos/server.py
+Restart=always
+[Install]
+WantedBy=multi-user.target

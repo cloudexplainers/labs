@@ -1,0 +1,6 @@
+[Unit]
+Description=The lab's "what is my IP" page
+[Service]
+ExecStart=/usr/bin/python3 /srv/photos/whatismyip.py
+[Install]
+WantedBy=multi-user.target
