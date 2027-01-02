@@ -4,6 +4,7 @@ The lab files and every command from [Cloud Explainers](https://www.youtube.com/
 
 | Video | Written version | Lab |
 | --- | --- | --- |
+| [Paperless-ngx: Full Tutorial for Beginners](https://youtu.be/hluAMOX58rQ) | [page](https://cloudexplainers.com/paperless-ngx-full-tutorial-for-beginners/) | [paperless-ngx-tutorial](paperless-ngx-tutorial/) |
 | [Why Are People Rewriting Code in Rust?](https://youtu.be/6g5RDqrZnoI) | [page](https://cloudexplainers.com/why-are-people-rewriting-code-in-rust/) | [rust-rewrite](rust-rewrite/) |
 | [llama.cpp: Full Tutorial for Beginners](https://youtu.be/7IwCH6heuBQ) | [page](https://cloudexplainers.com/llama-cpp-full-tutorial-for-beginners/) | [llama-cpp-tutorial](llama-cpp-tutorial/) |
 | [Tailscale vs WireGuard: Which One Should You Use?](https://youtu.be/-rmZBDq6_0c) | [page](https://cloudexplainers.com/tailscale-vs-wireguard-which-one-should-you-use/) | [tailscale-vs-wireguard](tailscale-vs-wireguard/) |

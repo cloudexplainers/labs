@@ -1,0 +1,326 @@
+[
+ {
+  "file": "scan-0001",
+  "who": "Hilltop Water",
+  "what": "Bill",
+  "date": "2026-04-20"
+ },
+ {
+  "file": "scan-0002",
+  "who": "Riverside Electric",
+  "what": "Bill",
+  "date": "2026-09-14"
+ },
+ {
+  "file": "scan-0003",
+  "who": "Slice House",
+  "what": "Menu",
+  "date": "2026-06-20"
+ },
+ {
+  "file": "scan-0004",
+  "who": "Hilltop Grocery",
+  "what": "Receipt",
+  "date": "2026-12-23"
+ },
+ {
+  "file": "scan-0005",
+  "who": "Bluebird Mobile",
+  "what": "Bill",
+  "date": "2026-08-03"
+ },
+ {
+  "file": "scan-0006",
+  "who": "City Library",
+  "what": "Letter",
+  "date": "2026-03-26"
+ },
+ {
+  "file": "scan-0007",
+  "who": "City Tax Office",
+  "what": "Letter",
+  "date": "2026-04-02"
+ },
+ {
+  "file": "scan-0008",
+  "who": "First Harbor Bank",
+  "what": "Statement",
+  "date": "2026-08-31"
+ },
+ {
+  "file": "scan-0009",
+  "who": "Maple Street Dental",
+  "what": "Letter",
+  "date": "2026-04-09"
+ },
+ {
+  "file": "scan-0010",
+  "who": "Northside Car Insurance",
+  "what": "Letter",
+  "date": "2026-01-20"
+ },
+ {
+  "file": "scan-0011",
+  "who": "Maple Street Dental",
+  "what": "Letter",
+  "date": "2026-05-27"
+ },
+ {
+  "file": "scan-0012",
+  "who": "Hilltop Grocery",
+  "what": "Receipt",
+  "date": "2026-04-18"
+ },
+ {
+  "file": "scan-0013",
+  "who": "Slice House",
+  "what": "Menu",
+  "date": "2026-10-10"
+ },
+ {
+  "file": "scan-0014",
+  "who": "Northside Car Insurance",
+  "what": "Letter",
+  "date": "2026-02-21"
+ },
+ {
+  "file": "scan-0015",
+  "who": "Northside Car Insurance",
+  "what": "Letter",
+  "date": "2026-08-11"
+ },
+ {
+  "file": "scan-0016",
+  "who": "River Road Apartments",
+  "what": "Letter",
+  "date": "2026-06-15"
+ },
+ {
+  "file": "scan-0017",
+  "who": "Bluebird Mobile",
+  "what": "Bill",
+  "date": "2026-12-03"
+ },
+ {
+  "file": "scan-0018",
+  "who": "Riverside Electric",
+  "what": "Bill",
+  "date": "2026-12-14"
+ },
+ {
+  "file": "scan-0019",
+  "who": "Hilltop Grocery",
+  "what": "Receipt",
+  "date": "2026-09-30"
+ },
+ {
+  "file": "scan-0020",
+  "who": "Hilltop Water",
+  "what": "Bill",
+  "date": "2026-01-20"
+ },
+ {
+  "file": "scan-0021",
+  "who": "Riverside Electric",
+  "what": "Bill",
+  "date": "2026-11-12"
+ },
+ {
+  "file": "scan-0022",
+  "who": "First Harbor Bank",
+  "what": "Statement",
+  "date": "2026-03-31"
+ },
+ {
+  "file": "scan-0023",
+  "who": "Hilltop Grocery",
+  "what": "Receipt",
+  "date": "2026-08-22"
+ },
+ {
+  "file": "scan-0024",
+  "who": "City Library",
+  "what": "Letter",
+  "date": "2026-09-09"
+ },
+ {
+  "file": "scan-0025",
+  "who": "Hilltop Grocery",
+  "what": "Receipt",
+  "date": "2026-06-02"
+ },
+ {
+  "file": "scan-0026",
+  "who": "Riverside Electric",
+  "what": "Bill",
+  "date": "2026-01-12"
+ },
+ {
+  "file": "scan-0027",
+  "who": "Fern Street Vet",
+  "what": "Letter",
+  "date": "2026-12-09"
+ },
+ {
+  "file": "scan-0028",
+  "who": "Northside Car Insurance",
+  "what": "Letter",
+  "date": "2026-12-18"
+ },
+ {
+  "file": "scan-0029",
+  "who": "First Harbor Bank",
+  "what": "Statement",
+  "date": "2026-05-31"
+ },
+ {
+  "file": "scan-0030",
+  "who": "Hilltop Water",
+  "what": "Bill",
+  "date": "2026-07-20"
+ },
+ {
+  "file": "scan-0031",
+  "who": "Corner Appliances",
+  "what": "Receipt",
+  "date": "2025-03-14"
+ },
+ {
+  "file": "scan-0032",
+  "who": "Bluebird Mobile",
+  "what": "Bill",
+  "date": "2026-04-03"
+ },
+ {
+  "file": "scan-0033",
+  "who": "Riverside Electric",
+  "what": "Bill",
+  "date": "2026-02-12"
+ },
+ {
+  "file": "scan-0034",
+  "who": "River Road Apartments",
+  "what": "Contract",
+  "date": "2025-08-01"
+ },
+ {
+  "file": "scan-0035",
+  "who": "Hilltop Water",
+  "what": "Bill",
+  "date": "2026-10-20"
+ },
+ {
+  "file": "scan-0036",
+  "who": "Corner Appliances",
+  "what": "Receipt",
+  "date": "2024-11-29"
+ },
+ {
+  "file": "scan-0037",
+  "who": "Pedal and Co",
+  "what": "Receipt",
+  "date": "2026-08-20"
+ },
+ {
+  "file": "scan-0038",
+  "who": "Pedal and Co",
+  "what": "Receipt",
+  "date": "2026-05-23"
+ },
+ {
+  "file": "scan-0039",
+  "who": "First Harbor Bank",
+  "what": "Statement",
+  "date": "2026-10-31"
+ },
+ {
+  "file": "scan-0040",
+  "who": "Slice House",
+  "what": "Menu",
+  "date": "2026-02-01"
+ },
+ {
+  "file": "scan-0041",
+  "who": "Hilltop Grocery",
+  "what": "Receipt",
+  "date": "2026-11-07"
+ },
+ {
+  "file": "scan-0042",
+  "who": "First Harbor Bank",
+  "what": "Statement",
+  "date": "2026-12-31"
+ },
+ {
+  "file": "scan-0043",
+  "who": "Riverside Electric",
+  "what": "Bill",
+  "date": "2026-07-13"
+ },
+ {
+  "file": "scan-0044",
+  "who": "Hilltop Grocery",
+  "what": "Receipt",
+  "date": "2026-03-02"
+ },
+ {
+  "file": "scan-0045",
+  "who": "Riverside Electric",
+  "what": "Bill",
+  "date": "2026-03-12"
+ },
+ {
+  "file": "scan-0046",
+  "who": "Corner Appliances",
+  "what": "Receipt",
+  "date": "2026-07-08"
+ },
+ {
+  "file": "scan-0047",
+  "who": "Bluebird Mobile",
+  "what": "Bill",
+  "date": "2026-10-05"
+ },
+ {
+  "file": "scan-0048",
+  "who": "Maple Street Dental",
+  "what": "Letter",
+  "date": "2026-11-04"
+ },
+ {
+  "file": "scan-0049",
+  "who": "Bluebird Mobile",
+  "what": "Bill",
+  "date": "2026-02-03"
+ },
+ {
+  "file": "scan-0050",
+  "who": "First Harbor Bank",
+  "what": "Statement",
+  "date": "2026-01-31"
+ },
+ {
+  "file": "scan-0051",
+  "who": "Bluebird Mobile",
+  "what": "Bill",
+  "date": "2026-06-03"
+ },
+ {
+  "file": "scan-0052",
+  "who": "Fern Street Vet",
+  "what": "Receipt",
+  "date": "2026-02-17"
+ },
+ {
+  "file": "scan-0053",
+  "who": "Riverside Electric",
+  "what": "Bill",
+  "date": "2026-05-12"
+ },
+ {
+  "file": "scan-0054",
+  "who": "River Road Apartments",
+  "what": "Letter",
+  "date": "2026-11-20"
+ }
+]
