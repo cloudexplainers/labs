@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Inter","DejaVu Sans",sans-serif;background:#f6f1e4;color:#1d2430;height:100vh;padding:22px 24px}
+h1{margin:0 0 14px;font-size:44px;letter-spacing:-.02em}.me{float:right;font-size:26px;font-weight:700;background:#1d2430;color:#fff;border-radius:99px;padding:8px 18px;margin-top:2px}
+#pin{background:#ffd166;border-radius:18px;padding:16px 20px;margin-bottom:18px;min-height:132px}#pin b{display:block;font-size:24px;margin-bottom:6px;color:#6b4e00}#pin span{font-size:46px;font-weight:700;line-height:1.15}
+form{display:flex;gap:10px;margin-bottom:18px}input{flex:1;min-width:0;font-size:34px;font-weight:600;font-family:inherit;padding:14px 18px;border:3px solid #cdc4ab;border-radius:14px;background:#fff}
+button{font-size:30px;font-weight:700;font-family:inherit;border:0;border-radius:14px;background:#1d2430;color:#fff;padding:12px 20px}
+li{list-style:none;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:12px;font-size:38px;font-weight:700;letter-spacing:-.02em}li span{flex:1}li button{font-size:26px;padding:12px 16px}li .d{background:#c8402f}ul{padding:0;margin:0}
+</style>
+<h1>Notes <span class="me"></span></h1>
+<div id="pin"><b>PINNED</b><span></span></div>
+<form><input placeholder="New note"><button>Save</button></form>
+<ul></ul>
+<script>
+const me = location.pathname === "/you" ? 1 : 2, $ = (q) => document.querySelector(q);
+$(".me").textContent = me === 1 ? "You" : "Someone else"; if (me === 2) $("#pin").style.display = "none";
+const go = async (path, body) => { await fetch(path, { method: "POST", body }); };
+let last = "";
+const draw = (s) => { $("#pin span").textContent = s.pin || "\u2014"; $("ul").innerHTML = ""; s.notes.forEach((n) => { const li = document.createElement("li"), t = document.createElement("span"); t.textContent = n.text; li.append(t); if (me === 1) { const p = document.createElement("button"); p.textContent = "Pin"; p.className = "p"; p.onclick = () => go("/pin/" + n.id); li.append(p); } const d = document.createElement("button"); d.textContent = "Delete"; d.className = "d"; d.onclick = () => go("/delete/" + n.id); li.append(d); $("ul").append(li); }); };
+$("form").onsubmit = (e) => { e.preventDefault(); go("/save/" + me, $("input").value); $("input").value = ""; };
+setInterval(async () => { const t = await (await fetch("/state/" + me)).text(); if (t !== last) { last = t; draw(JSON.parse(t)); } }, 150);
+</script>

@@ -1,0 +1,56 @@
+[
+ {
+  "action": "wait",
+  "seconds": 0.8
+ },
+ {
+  "action": "type",
+  "selector": "iframe[name=you] >> internal:control=enter-frame >> input",
+  "text": "Buy milk",
+  "id": "write",
+  "after": 0.5
+ },
+ {
+  "action": "press",
+  "key": "Enter",
+  "id": "save",
+  "after": 1.6
+ },
+ {
+  "action": "click",
+  "selector": "iframe[name=you] >> internal:control=enter-frame >> .p",
+  "id": "pin",
+  "after": 2.2
+ },
+ {
+  "action": "click",
+  "selector": "iframe[name=you] >> internal:control=enter-frame >> .d",
+  "id": "delete",
+  "after": 2.2
+ },
+ {
+  "action": "mark",
+  "selector": "iframe[name=you] >> internal:control=enter-frame >> #pin",
+  "id": "ghost",
+  "after": 1.6
+ },
+ {
+  "action": "type",
+  "selector": "iframe[name=them] >> internal:control=enter-frame >> input",
+  "text": "Door code: 4815",
+  "id": "stranger",
+  "after": 0.8
+ },
+ {
+  "action": "press",
+  "key": "Enter",
+  "id": "saved",
+  "after": 1.4
+ },
+ {
+  "action": "mark",
+  "selector": "iframe[name=you] >> internal:control=enter-frame >> #pin",
+  "id": "leak",
+  "after": 4.0
+ }
+]
